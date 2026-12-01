@@ -2,7 +2,7 @@
 name: product-film
 description: "Make product films in code with Remotion — launch videos, muted landing-page hero loops, and promo or social cuts — built from the product's real tokens, components, locked logo files, and voice, cut to the beat, and verified frame by frame before anything ships. Use when the user mentions 'launch video,' 'product film,' 'launch film,' 'hero loop,' 'landing page video,' 'hero video,' 'background video loop,' 'promo video,' 'promo cut,' 'social cut,' 'video ad cut,' 'teaser,' 'demo reel,' 'explainer video,' 'animate our logo for the video,' 'end card,' or 'Remotion.' Not UI motion on a live page (that's motion-design) and not static ads or graphics (that's collateral-design)."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Product Film
@@ -29,7 +29,7 @@ Open `.agents/brand.md` and `.agents/design.md`. A film can't be on-brand if the
 Seven steps, in order. The beat sheet and the style frames are checkpoints — nothing gets built in full until both pass.
 
 1. **Quick discovery.** Just enough to ask good questions: the product's tokens (colors, type, radius, the easing the UI already uses), its components and which ones run their own clock, the **logo** — the locked files and any logo motion already recorded in `.agents/design.md` — the landing page as it actually renders, the real features and their screens, and `.agents/brand.md` + `.agents/design.md`. → [references/story-and-beats.md](references/story-and-beats.md) → Discovery.
-2. **Interview.** Two short rounds. **The brief:** where it plays (landing loop, launch, social), length, format, sound or silent, which features must appear. **The ingredients:** what carries the brand (end-card logo, wordmark, UI only), how words appear, how scenes connect, what else goes in (cursor, partner logos, proof). Offer options named from what discovery found, never generic ones; don't ask what the code already answers.
+2. **Reference pull, then interview.** First pull 2–3 similar launch films and note each one's technique, length and why it fits in `brief.md`; they set technique and pacing, are never copied shot for shot, and the brand's tokens win (→ [references/story-and-beats.md](references/story-and-beats.md) → Reference Pull). Then the interview: two short rounds. **The brief:** where it plays (landing loop, launch, social), length, format, sound or silent, which features must appear. **The ingredients:** what carries the brand (end-card logo, wordmark, UI only), how words appear, how scenes connect, what else goes in (cursor, partner logos, proof). Offer options named from what discovery and the references found, never generic ones; don't ask what the code already answers.
 3. **Message-first beat sheet → the brand owner.** The message, then the words, then the beats: what the viewer should know at each bar, the line on screen, the real UI that proves it. Planned on the music's measured grid. The brand owner approves the message before motion is designed. → [references/story-and-beats.md](references/story-and-beats.md).
 4. **Three style frames → the brand lead, then the brand owner.** Rendered stills from the real Remotion project: the opening, one feature scene, and the strongest moment (or the end card). The **brand lead gives the on-brand verdict on all three first**; only frames that pass go to the brand owner. Fold every note into the film's brief before building.
 5. **Build.** One Remotion composition per film, scenes as pure functions of time, cues on the bar grid, timing and easing from the brand's tokens. → [references/engine.md](references/engine.md).
@@ -78,7 +78,7 @@ Full rules, with the reasoning and the review checks: [references/brand-in-motio
 
 - [ ] Front door run: `.agents/design.md`, locked logo files, and approved copy exist — or routed to `creative-direction` / `logo-design` / `copywriting`
 - [ ] Remotion licensing confirmed with the brand owner before standardizing on it
-- [ ] Discovery, then the two-round interview; options drawn from the real product
+- [ ] Discovery, then the reference pull (2–3 films, links in `brief.md`), then the two-round interview; options drawn from the real product and the references
 - [ ] Message-first beat sheet approved by the brand owner before motion is built
 - [ ] Three style frames: brand lead's on-brand verdict first, then the brand owner
 - [ ] Every frame a pure function of time — no CSS transitions/keyframes, timers, `Date.now()`, or carried state; clocked components twinned
@@ -104,4 +104,4 @@ Full rules, with the reasoning and the review checks: [references/brand-in-motio
 - `web-design` — places the hero loop on the page (poster, reduced-motion, pause control, performance budget)
 - `creative-direction` — the system; route back if it's missing or moving
 - marketing library: `copywriting` (the words come first)
-- references: [story-and-beats.md](references/story-and-beats.md) (discovery, interview, beat sheet, music grid, scenes and transitions); [engine.md](references/engine.md) (the Remotion workspace, pure-function scenes, twins); [brand-in-motion.md](references/brand-in-motion.md) (logo, motif, color, content truth, sign-off); [render-and-verify.md](references/render-and-verify.md) (review loop, render, decode-and-check, hero loop delivery)
+- references: [story-and-beats.md](references/story-and-beats.md) (discovery, reference pull, interview, beat sheet, music grid, scenes and transitions); [engine.md](references/engine.md) (the Remotion workspace, pure-function scenes, twins); [brand-in-motion.md](references/brand-in-motion.md) (logo, motif, color, content truth, sign-off); [render-and-verify.md](references/render-and-verify.md) (review loop, render, decode-and-check, hero loop delivery)
