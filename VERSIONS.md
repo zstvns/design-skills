@@ -7,13 +7,13 @@ Current versions of all skills. Agents can compare against local versions to che
 | Skill | Version | Status | Last Updated |
 |-------|---------|--------|--------------|
 | brand | 1.29.0 | Built | 2026-10-28 |
-| design-principles | 1.12.0 | Built | 2026-11-18 |
+| design-principles | 1.12.1 | Built | 2026-12-01 |
 | brand-strategy | 1.12.2 | Built | 2026-10-28 |
 | creative-direction | 1.21.0 | Built | 2026-11-25 |
 | art-direction | 1.3.0 | Built | 2026-11-18 |
 | logo-design | 1.13.1 | Built | 2026-11-25 |
 | design-system | 1.0.1 | Built | 2026-11-25 |
-| web-design | 1.13.1 | Built | 2026-11-25 |
+| web-design | 1.14.0 | Built | 2026-12-01 |
 | collateral-design | 1.15.1 | Built | 2026-11-18 |
 | motion-design | 1.6.2 | Built | 2026-11-18 |
 | product-film | 1.0.0 | Built | 2026-11-18 |
@@ -28,3 +28,5 @@ Current versions of all skills. Agents can compare against local versions to che
 - **logo-design 1.13.1** — wordmark licensing points at FaceTypes as the go-to free source and at the official-source licence check, not a blanket 'OFL Google fonts' assumption.
 - **design-system 1.0.1** — typography foundations record self-hosted font files and point at FaceTypes / type-sources when a role still needs sourcing.
 - **web-design 1.13.1** — craft floor and ship check: self-host brand faces (WOFF2, `@font-face`, preload); no production dependency on a third-party font stylesheet.
+- **web-design 1.14.0** — independent review before shipping: after the self-check, a fresh reviewer gets only the URL or screenshots, the brief and the competitors (never the plan); a UX walkthrough reviewer for flows; findings sorted real issue / tool glitch / guess; the builder still does save → refresh → read-back; no reviewer means "not independently reviewed"; small named tweaks skip it. New `references/independent-review.md`, adapted from Oil UI (MIT).
+- **design-principles 1.12.1** — Judge Your Own Work points at the fresh-reviewer step for built sites.

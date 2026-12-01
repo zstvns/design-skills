@@ -2,7 +2,7 @@
 name: web-design
 description: "Apply a brand's defined visual system to a real, conversion-focused website — designing and building it in custom code, with real copy given its proper emphasis. Use when the user mentions 'website design,' 'design my site,' 'build a landing page,' 'homepage,' 'marketing site,' 'product page,' 'pricing page,' 'redesign our website,' 'hero section,' or wants to ship a site. This is where the approved identity becomes a live, shipped surface — not a mockup, working code."
 metadata:
-  version: 1.13.1
+  version: 1.14.0
 ---
 
 # Web Design
@@ -136,6 +136,7 @@ Run your own build through the same gauntlet the audit runs — **adversarially,
 
   **Never mark Passed anything you could not fully test** — an unverified item is not a pass. Screen-reader flow is always Needs manual testing. What to check per item, how to test it on the rendered page, and the report format: [references/accessibility-report.md](references/accessibility-report.md). For the full interface/accessibility compliance pass, use `web-design-guidelines`.
 - **Motion check — watch it, don't screenshot it.** Static captures cannot audit motion. Play the page back: does the timing/easing match the brand's character, or did you default to a generic ease? Is anything on `linear`, queuing instead of overlapping, or janking on a layout property? Toggle `prefers-reduced-motion` and confirm the page is calm and usable.
+- **Independent review — a fresh reviewer, not you.** Once the self-check passes, hand a fresh agent **only** the URL or screenshots, the brief and the competitor set — never your plan, your code or your reasoning — and add a UX walkthrough for any real flow. Sort each finding as a **real issue**, a **tool glitch** or a **guess** before acting. You still run save → refresh → read-back yourself. No reviewer available: say **"not independently reviewed."** Small named tweaks skip it. → [references/independent-review.md](references/independent-review.md)
 - **Copy check.** Does the layout give the words their proper emphasis, or did the design bury the message?
 - **Agent parity.** AI agents and crawlers get the same page visitors see. No hidden text, no content swapped by user agent, user-writable content (reviews, CMS entries, form-fed text) sanitized before it's published, and the real content present in the server-rendered HTML — not only after client JS runs. View the raw HTML response with JS off and confirm the copy is there. (Principle: [agent security is product security](https://webflow.com/blog/agent-security-is-product-security).)
 
@@ -163,6 +164,7 @@ Run your own build through the same gauntlet the audit runs — **adversarially,
 - [ ] **Motion floor met** — named easing with `ease-out` as workhorse (no raw `linear`), UI transitions under ~300ms, press feedback, entrances overlap/stagger rather than queue, `transform`/`opacity` only, reveals hierarchical not uniform, `prefers-reduced-motion` honored
 - [ ] **Tabbed through every interactive piece on the rendered page** — each one built on a headless behavior library, not hand-rolled ARIA (see [references/tooling.md](references/tooling.md) → Interactive behaviors)
 - [ ] **Focus confirmed to return to the trigger after each popup or dialog closes**
+- [ ] **Independent review run** on the rendered page (fresh reviewer, no plan; UX walkthrough if there is a flow; findings sorted real / glitch / guess) — or the delivery says "not independently reviewed"; small named tweaks exempt
 - [ ] Adversarial self-audit on the *rendered* page (web-slop tropes listed, not "none"); responsive + accessibility pass; spelling/grammar + OG image checked
 - [ ] **Agent parity** — agents and crawlers get the page visitors get: no hidden text or UA-swapped content, user-writable content sanitized, real content in the server-rendered HTML
 
