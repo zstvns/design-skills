@@ -16,7 +16,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | web-design | 1.13.1 | Built | 2026-11-25 |
 | collateral-design | 1.15.1 | Built | 2026-11-18 |
 | motion-design | 1.6.2 | Built | 2026-11-18 |
-| product-film | 1.0.0 | Built | 2026-11-18 |
+| product-film | 1.1.0 | Built | 2026-12-01 |
 | design-critique | — | Planned | — |
 | email-design | — | Folded into `collateral-design` | — |
 | social-design | — | Folded into `collateral-design` | — |
@@ -28,3 +28,4 @@ Current versions of all skills. Agents can compare against local versions to che
 - **logo-design 1.13.1** — wordmark licensing points at FaceTypes as the go-to free source and at the official-source licence check, not a blanket 'OFL Google fonts' assumption.
 - **design-system 1.0.1** — typography foundations record self-hosted font files and point at FaceTypes / type-sources when a role still needs sourcing.
 - **web-design 1.13.1** — craft floor and ship check: self-host brand faces (WOFF2, `@font-face`, preload); no production dependency on a third-party font stylesheet.
+- **product-film 1.1.0** — new "Reference pull" step between Discovery and Interview Round 2: pull 2–3 similar launch films (Retriever's launch video library), note each one's technique, length and why it fits in `brief.md`, and use them to name the Round 2 options. References set technique and pacing, are never copied shot for shot, and the brand tokens win.

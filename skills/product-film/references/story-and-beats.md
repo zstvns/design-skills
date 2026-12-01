@@ -1,4 +1,4 @@
-# Story and Beats — Discovery, Interview, the Beat Sheet
+# Story and Beats — Discovery, Reference Pull, Interview, the Beat Sheet
 
 The film is judged against the product's own look and the brand's own words. Learn both before drawing a frame, then plan the film as a message on a grid.
 
@@ -19,9 +19,23 @@ Read-only, and only until you can name the real options. Write what you find, wi
 
 Ask only for what the code and the docs can't answer.
 
+## Reference Pull
+
+After discovery and before Round 2, look at films that already solved a problem like yours. You can't name good options for how scenes connect or how words appear from the product's own code alone; real films make the options concrete.
+
+1. **Pull 2–3 launch films** of similar products, lengths and formats. A good source is [Retriever's launch video library](https://retriever.run/launch-videos): 350+ product launch videos posted on X, each tagged by visual technique (UI animation, kinetic type, 3D, illustration) and product type, filterable by length and by likes. Each card opens the original post on X; nothing is hosted there and each film belongs to its publisher. If the library is unreachable, ask the user for one or two films they like, or say "no references pulled" in the brief and name options from discovery alone.
+2. **Match on what you can build.** Films here are built in code from the product's own UI, tokens and motif. Prefer references whose technique is UI animation or kinetic type; a 3D or illustration reference can set pacing and structure, never the look.
+3. **Write each one into `brief.md`:** the link, the technique tag, the length, and one line on why it fits and what to take from it (the opening, the pacing, how scenes connect, how the end card lands).
+4. **Say how much you saw.** You usually can't watch a film. Work from the card (tag, length, the post text) and anything you can read about it, say so in the brief, and let the user confirm the pick; never describe frames you did not see.
+5. **Name the Round 2 options from them.** "How do scenes connect?" becomes "one element travels into the next scene, as in the first reference · clean cuts on the beat, as in the second," with a recommendation first.
+
+**References set technique and pacing: length, where the first motion lands, how many features, how scenes connect, how the end card resolves.** They never set the shots, the copy, the colors, the type or the logo treatment. Don't copy a film shot for shot. The brand's tokens, voice and locked logo win every time: a reference that implies a move this brand bans (a logo morph, glow or particle burst) is dropped, not adapted.
+
+Reference library credit: Retriever, via [Emma Guetta's post](https://x.com/emmaguetta/status/2126010222728696065).
+
 ## Interview
 
-Two short rounds, options named from discovery, a recommendation first.
+Two short rounds, options named from discovery and the reference pull, a recommendation first.
 
 **Round 1 — the brief**
 
