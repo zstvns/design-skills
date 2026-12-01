@@ -27,6 +27,7 @@ Thresholds come from the library's own rules: contrast from `web-design` → acc
 - **Mockups:** the scale as blocks; a card with its padding labeled by token; a section stack with rhythm right and wrong.
 - **Edge cases:** content that's empty or one word; very long content; touch targets (44px minimum, met with padding, not with off-scale values); negative margins (only for optical alignment, as a named token).
 - **Checked:** raw and off-scale padding, margin, and gap; arbitrary spacing classes.
+- **Edge lines (optional):** where a product has sidebars, toolbars or tables, record each container family's text line, box line, icon column and trailing line, so layout work measures against them (`web-design` → craft-details.md → Edge Lines (measured)). Alignment against them is a self-check on the rendered page, not a token check.
 
 ## Radius and nested corners
 
