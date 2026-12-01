@@ -104,6 +104,18 @@
         "Has one primary CTA"
       ],
       "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "The marketing site is built and I'm about to ship. It has smooth scrolling, a hero parallax, and cross-page view transitions. What do I run and check on the motion and platform side before shipping?",
+      "expected_output": "Should include a reduced-motion check done by emulating prefers-reduced-motion: reduce and confirming the page is calm and usable (no sliding, scaling or parallax; smooth scroll and view transitions off; state changes still readable), noting that smooth scroll, the view-transition opt-in and parallax must be gated behind prefers-reduced-motion: no-preference rather than reset with a blanket .01ms rule. Should also run `npx modern-web-guidance@latest legacy-scan .` and triage its findings, treating it as a static, provisional scan of a subset of guides rather than a pass or a reduced-motion audit.",
+      "assertions": [
+        "Checks reduced motion by emulating it and confirming the page is calm and state changes still read",
+        "Says smooth scroll, the view-transition opt-in and parallax are gated behind no-preference, not blanket-reset",
+        "Runs npx modern-web-guidance@latest legacy-scan . as a ship check",
+        "Treats the legacy-scan result as provisional and partial, not as a pass or a reduced-motion audit"
+      ],
+      "files": []
     }
   ]
 }

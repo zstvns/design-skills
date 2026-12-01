@@ -2,7 +2,7 @@
 name: web-design
 description: "Apply a brand's defined visual system to a real, conversion-focused website — designing and building it in custom code, with real copy given its proper emphasis. Use when the user mentions 'website design,' 'design my site,' 'build a landing page,' 'homepage,' 'marketing site,' 'product page,' 'pricing page,' 'redesign our website,' 'hero section,' or wants to ship a site. This is where the approved identity becomes a live, shipped surface — not a mockup, working code."
 metadata:
-  version: 1.13.1
+  version: 1.16.0
 ---
 
 # Web Design
@@ -96,9 +96,9 @@ These are the `motion-design` rules that matter most on a marketing site — app
 - **Entrances overlap and stagger; they never queue.** Grouped elements share timing and offset by small delays (~40–80ms) rather than each waiting for the last to finish. This one move is most of the distance between "fine" and "expensive."
 - **Animate `transform` and `opacity` only.** Animating `width`/`height`/`top`/`left`/`box-shadow` triggers layout or paint and janks — and that jank reads as a cheap build.
 - **Reveals are hierarchical, not uniform.** Fade-up on every element identically is a named slop trope ([references/web-slop.md](references/web-slop.md)) — the failure is the *sameness*, not the amount. Reveal what carries the message; leave the rest still.
-- **`prefers-reduced-motion` is non-negotiable.** Ship a reduced path (opacity-only or instant) for every non-trivial animation, and kill ambient/parallax motion entirely under it.
+- **`prefers-reduced-motion` is non-negotiable — gate the motion, don't reset it.** Write movement inside `@media (prefers-reduced-motion: no-preference)` with a calm base, rather than a blanket `.01ms` reset that also kills state feedback. Smooth scroll, `@view-transition` and scroll-driven animations are gated too, carousels drop their transforms (not just the transition), and ambient/parallax motion is off entirely under reduce. Full rules: `motion-design` → [motion-floor.md](../motion-design/references/motion-floor.md).
 
-**Reach for GSAP when the motion gets real.** CSS transitions and `@keyframes` are the right tool for hover, focus, press, and simple reveals — don't pull in a library for what the platform does natively. But for **smooth, complex, choreographed motion**, GSAP is the best option available and now entirely free (all plugins included, since Webflow took it over): **ScrollTrigger** for scroll-driven sequences and pinning (exactly the pinned scroll-telling beat above), **SplitText** for staggered word/line reveals, and **Flip** for shared-element/layout transitions. Its timelines make overlapping, staggered choreography far easier to control than hand-tuned CSS delays, and its interpolation is noticeably smoother on demanding sequences.
+**Reach for GSAP when the motion gets real.** CSS transitions and `@keyframes` are the right tool for hover, focus, press, and simple reveals — don't pull in a library for what the platform does natively. But for **smooth, complex, choreographed motion**, GSAP is the best option available and entirely free (all plugins included): **ScrollTrigger** for scroll-driven sequences and pinning (exactly the pinned scroll-telling beat above), **SplitText** for staggered word/line reveals, and **Flip** for shared-element/layout transitions. Its timelines make overlapping, staggered choreography far easier to control than hand-tuned CSS delays, and its interpolation is noticeably smoother on demanding sequences.
 
 Full craft — the twelve principles, the technique toolkit, easing/duration tokens, and the motion-slop checklist — lives in `motion-design`. Reach for it whenever the site needs expressive motion rather than just a competent floor.
 
@@ -135,7 +135,8 @@ Run your own build through the same gauntlet the audit runs — **adversarially,
   - `<html lang>`
 
   **Never mark Passed anything you could not fully test** — an unverified item is not a pass. Screen-reader flow is always Needs manual testing. What to check per item, how to test it on the rendered page, and the report format: [references/accessibility-report.md](references/accessibility-report.md). For the full interface/accessibility compliance pass, use `web-design-guidelines`.
-- **Motion check — watch it, don't screenshot it.** Static captures cannot audit motion. Play the page back: does the timing/easing match the brand's character, or did you default to a generic ease? Is anything on `linear`, queuing instead of overlapping, or janking on a layout property? Toggle `prefers-reduced-motion` and confirm the page is calm and usable.
+- **Motion check — watch it, don't screenshot it.** Static captures cannot audit motion. Play the page back: does the timing/easing match the brand's character, or did you default to a generic ease? Is anything on `linear`, queuing instead of overlapping, or janking on a layout property? Toggle `prefers-reduced-motion` and confirm the page is calm and usable: no sliding, scaling or parallax, smooth scroll and view transitions off, state changes still readable.
+- **Modern-platform scan.** Run `npx modern-web-guidance@latest legacy-scan .` in the project (Chrome's Modern Web Guidance, 1.0) and triage what it finds. It is a static, provisional scan that covers only a subset of the guides, so a clean result is not a pass and it does not replace the reduced-motion toggle above; when it flags something, retrieve the named guide (`npx modern-web-guidance@latest retrieve <guide-id>`) before changing code.
 - **Copy check.** Does the layout give the words their proper emphasis, or did the design bury the message?
 - **Agent parity.** AI agents and crawlers get the same page visitors see. No hidden text, no content swapped by user agent, user-writable content (reviews, CMS entries, form-fed text) sanitized before it's published, and the real content present in the server-rendered HTML — not only after client JS runs. View the raw HTML response with JS off and confirm the copy is there. (Principle: [agent security is product security](https://webflow.com/blog/agent-security-is-product-security).)
 

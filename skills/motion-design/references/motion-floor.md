@@ -61,28 +61,46 @@ The browser can animate `transform` and `opacity` on the compositor thread witho
 - `filter` (blur, saturate) is GPU-accelerated but heavier than transform/opacity — fine for a hover or two, costly if animated on many elements at once.
 - Use `will-change` **sparingly and temporarily** — on a handful of elements about to animate, not as a blanket. Overusing it wastes memory and can *cause* the jank it's meant to prevent.
 
-## `prefers-reduced-motion` is non-negotiable
+## `prefers-reduced-motion` is non-negotiable — gate the motion, don't reset it
 
-Vestibular disorders and motion sensitivity are real; large or continuous motion can make people physically ill. Every non-trivial animation needs a reduced path — usually opacity-only or instant. This is a defect if omitted, not a nicety.
+Vestibular disorders and motion sensitivity are real; large or continuous motion can make people physically ill. Every non-trivial animation needs a reduced path. This is a defect if omitted, not a nicety. Reduced motion means **calmer, not broken**: kill movement, keep the feedback that tells people what changed.
+
+**Don't ship the blanket reset.** The popular `*, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important }` under `prefers-reduced-motion: reduce` is a trap: it also wipes the plain state transitions (a color or opacity change on focus, validation, a toggle, a disclosure) that communicate that something happened, it leaves any `transform` in place, and it has to out-shout every rule with `!important`. If you inherit one, replace it with the gating below rather than copying it.
+
+**Write motion inside the gate.** The base styles are the calm version: the finished state, no movement. Add movement only for people who haven't asked for less:
 
 ```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* Base: calm. State changes keep a quiet opacity/color transition. */
+.card { transition: opacity var(--dur-base) var(--ease-standard); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: opacity var(--dur-base) var(--ease-standard),
+                      transform var(--dur-base) var(--ease-out); }
+  .card:hover { transform: translateY(-2px); }
+  .reveal { animation: rise var(--dur-slow) var(--ease-out) both; }
 }
 ```
 
-A blanket reset like the above is a safe floor. Better: keep meaningful *opacity* transitions (they don't cause motion sickness) and kill only the *movement* — reduced-motion means calmer, not necessarily zero feedback. Kill ambient/parallax/looping motion entirely under reduced-motion; those are the worst offenders.
+Anything that must stay visible when motion is off (a reveal's final state) belongs in the base styles, so an un-gated element never ends up hidden.
+
+Models are good at the basic gate and routinely get these newer features wrong. Handle each one deliberately:
+
+- **Smooth scroll.** Only `html { scroll-behavior: smooth }` inside `@media (prefers-reduced-motion: no-preference)`, never unconditionally on the root. For `scrollTo({ behavior: 'smooth' })` and `scrollIntoView`, check `matchMedia('(prefers-reduced-motion: no-preference)')` first and fall back to `'auto'`.
+- **View transitions.** Gate the cross-document opt-in itself: `@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }`. Don't enable it everywhere and then try to cancel the `::view-transition-*` animations when reduce is on. For same-document `startViewTransition()`, skip the call (apply the change directly) when reduce is on.
+- **Scroll-driven animations.** `animation-timeline: scroll()` / `view()` need the same gate: put the timeline and its keyframes inside `no-preference`, with the element's resting state in the base styles. A scroll-linked reveal with no reduced-motion check is a defect.
+- **Carousels and scroll-snap strips.** Don't just zero the transition durations. If items scale or shift while scrolling (a focus-scale, a parallax offset), remove those `transform`s as well, or the items jump in size as the strip moves. Put the transform under `no-preference`; keep any opacity or active-state change.
+- **Ambient, parallax and looping motion** (drifting gradients, marquees, autoplaying loops): off entirely under reduce, with a static state or a pause control, not a faster loop.
+- **JS-driven motion** (GSAP, Lottie, `requestAnimationFrame`): a library bypasses the CSS gate, so check `matchMedia` in JS and skip or shorten the timeline (see Tooling below).
+
+**Check it the way a user would.** Emulate `prefers-reduced-motion: reduce` (DevTools → Rendering, or the OS setting) and: scroll the page, follow an in-page link, navigate between pages, scroll each carousel, tab through the interactive pieces. Confirm nothing slides, scales or parallaxes, and that state changes (focus, hover, error, open and closed) still read. Then flip it back to `no-preference` and confirm the motion is intact.
+
+Sources: Chrome's [Top 10 things AI gets wrong in web development](https://developer.chrome.com/blog/top-10-things-ai-gets-wrong-in-web-dev) (the reduced-motion mistakes above) and [Modern Web Guidance 1.0](https://developer.chrome.com/blog/modern-web-guidance-v1). `npx modern-web-guidance@latest legacy-scan .` is a static scan for some legacy patterns in a codebase, not a reduced-motion audit; the emulation check above is the test.
 
 ## Tooling — CSS first, GSAP when it gets real
 
 **CSS is the right tool for state motion.** Hover, focus, press, disclosure, and single-property reveals should be plain `transition` / `@keyframes`; scroll-driven CSS animations (`animation-timeline: scroll()/view()`) cover many reveal cases with no library at all. Don't add a dependency for what the platform does natively.
 
-**GSAP is the best option for smooth, complex, choreographed motion** — and it's now entirely free, every plugin included (Webflow took over stewardship and removed the paid tiers). Reach for it when the sequence outgrows CSS:
+**GSAP is the best option for smooth, complex, choreographed motion** — and it's entirely free, every plugin included. Reach for it when the sequence outgrows CSS:
 
 - **Timelines** — the core win. Overlapping, staggered, multi-element choreography with real control over relative timing (`position` parameters, `stagger` configs) instead of hand-tuned `transition-delay` chains that break the moment you reorder anything.
 - **ScrollTrigger** — scroll-driven sequences, **pinning** a section while content advances, scrubbing an animation to scroll position. This is the tool for a scroll-telling beat.
@@ -90,7 +108,7 @@ A blanket reset like the above is a safe floor. Better: keep meaningful *opacity
 - **Flip** — FLIP-based shared-element and layout transitions; the practical way to do the transform & morph technique (card → detail view) without animating layout properties.
 - **Smoothness** — GSAP's interpolation and its single rAF loop are noticeably steadier than many hand-rolled or competing implementations on demanding sequences.
 
-The principles don't change with the tool: everything above still applies — `transform`/`opacity` where possible, durations from the scale, curves from the easing system (GSAP has its own eases; map them to the same intent), and **`prefers-reduced-motion` still honored** — check it in JS (`matchMedia('(prefers-reduced-motion: reduce)')`) and skip or shorten the timeline, since a library bypasses the CSS media-query reset.
+The principles don't change with the tool: everything above still applies — `transform`/`opacity` where possible, durations from the scale, curves from the easing system (GSAP has its own eases; map them to the same intent), and **`prefers-reduced-motion` still honored** — check it in JS (`matchMedia('(prefers-reduced-motion: reduce)')`) and skip or shorten the timeline, since a library bypasses the CSS gate.
 
 ## The motion-slop checklist (what to catch in your own build)
 
@@ -102,7 +120,7 @@ Extends `design-principles` → ai-slop's Motion section. If the page does these
 - **Sequential (not overlapping) entrances** — elements queuing one-after-another like a slideshow.
 - **Uniform durations regardless of element size** — a tiny toggle and a full-screen panel taking the same time.
 - **Janky layout-property animations** — visible stutter from animating `width`/`top`/`box-shadow`.
-- **No reduced-motion path** — the animation can't be turned down.
+- **No reduced-motion path** — the animation can't be turned down. Or a blanket `.01ms` reset, an unconditional `scroll-behavior: smooth`, an ungated `@view-transition`, or a scroll-driven animation with no check.
 - **Motion that fights the message** — a busy hero animation competing with the headline and CTA (`web-design` → calm the motif in the hero).
 
 The root of every item is the same as all slop: a default substituted for a decision. Name each one you find on your own rendered page and cut or fix it.
