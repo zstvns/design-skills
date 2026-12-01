@@ -4,7 +4,7 @@ The companion to [ai-slop.md](ai-slop.md)'s Type section. This is the field guid
 
 ## House bans (owner override only)
 
-These families are **banned by default** in every project that uses these skills. A FaceTypes listing, a wave-law argument, or a muse-traced justification does **not** lift them:
+These families are **banned by default** in every project that uses these skills. A FaceTypes listing, a wave-law argument, or a muse-traced justification does **not** lift them. The ban covers faces *we choose*; when a client's existing brand or locked wordmark already uses one, a brand audit flags it as a finding (the logo is equity, not scripture) — don't silently swap it or refuse the work, and treat a replacement as a brand change (brand lead, then the owner):
 
 - **Space Grotesk**
 - **Fraunces**

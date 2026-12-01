@@ -49,7 +49,7 @@ Space Grotesk, Fraunces, Instrument (any cut), and Cormorant (any cut) are house
 
 ```json
 "allowBannedTypefaces": [
-  { "family": "Cormorant Garamond", "reason": "Owner override recorded in .agents/foundations/typography.md — [why it is allowed here]" }
+  { "family": "<Banned family>", "reason": "Owner override recorded in .agents/foundations/typography.md — [why it is allowed here]" }
 ]
 ```
 
