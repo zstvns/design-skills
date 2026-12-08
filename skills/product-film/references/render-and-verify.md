@@ -26,7 +26,7 @@ Stills hide most of what goes wrong in code-driven scenes (shaders, WebGL, effec
 - **The build you render is the build you approved.** Before rendering or publishing, confirm the version folder is the approved one, and look in the built output (`dist/` or equivalent) for the look and version settings that are substituted at build time. An unknown key falls back silently to a different look.
 - **When an effect seems to do nothing, paint its mask in false colour** (up to three masks as red, green and blue) before tuning any number. You often find the mask is empty, or a variable doesn't mean what its name suggests.
 
-Adapted from the testing notes in [threejs-cinematic-skill-for-agents](https://github.com/michaelheina/threejs-cinematic-skill-for-agents) by Michael Heina (MIT); reworded, no files copied. For a scene that reads as CG even when it passes these, see `art-direction` → generation.md → The Repaint Loop.
+Adapted from the testing notes in [threejs-cinematic-skill-for-agents](https://github.com/michaelheina/threejs-cinematic-skill-for-agents) by Michael Heina (MIT); portions closely follow the source text. For a scene that reads as CG even when it passes these, see `art-direction` → generation.md → The Repaint Loop. Never on frames showing the logo or end card.
 
 ## Versions — Never Overwrite
 
