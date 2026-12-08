@@ -13,10 +13,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | art-direction | 1.4.0 | Built | 2026-12-08 |
 | logo-design | 1.13.3 | Built | 2026-12-01 |
 | design-system | 1.1.1 | Built | 2026-12-01 |
-| web-design | 1.16.1 | Built | 2026-12-08 |
+| web-design | 1.14.0 | Built | 2026-12-08 |
 | collateral-design | 1.15.1 | Built | 2026-11-18 |
 | motion-design | 1.6.2 | Built | 2026-11-18 |
-| product-film | 1.2.0 | Built | 2026-12-08 |
+| product-film | 1.1.0 | Built | 2026-12-08 |
 | design-critique | — | Planned | — |
 | email-design | — | Folded into `collateral-design` | — |
 | social-design | — | Folded into `collateral-design` | — |
@@ -37,5 +37,5 @@ Current versions of all skills. Agents can compare against local versions to che
 - **design-system 1.0.1** — typography foundations record self-hosted font files and point at FaceTypes / type-sources when a role still needs sourcing.
 - **web-design 1.13.1** — craft floor and ship check: self-host brand faces (WOFF2, `@font-face`, preload); no production dependency on a third-party font stylesheet.
 - **art-direction 1.4.0** — new "The Repaint Loop" in `generation.md` for visuals built in code: render 4–5 key frames at the final aspect ratio, run image-to-image with two different models ("a real live-action still, keeping the exact same composition"), stack render | A | B, list the differences, fix them in code. The model output never ships; the brand's palette wins. Pointers from style-specs (shader treatments) and the skill's Step 6. Adapted from Michael Heina's threejs-cinematic-skill-for-agents (MIT).
-- **product-film 1.2.0** — render-and-verify gains "Checks Beyond Stills": stepped sequences at real frame timing, a brightness scan every 0.2 s for lighting jumps, confirm the shipped build is the approved one and that build-time look/version settings took in `dist/`, and paint an effect's mask in false colour before tuning numbers. Same source.
-- **web-design 1.16.1** — the three.js / WebGL line in `tooling.md` points at the repaint loop.
+- **product-film 1.1.0** — render-and-verify gains "Checks Beyond Stills": stepped sequences at real frame timing, a brightness scan every 0.2 s for lighting jumps, confirm the shipped build is the approved one and that build-time look/version settings took in `dist/`, and paint an effect's mask in false colour before tuning numbers. Same source.
+- **web-design 1.14.0** — the three.js / WebGL line in `tooling.md` points at the repaint loop.
