@@ -7,12 +7,12 @@ Current versions of all skills. Agents can compare against local versions to che
 | Skill | Version | Status | Last Updated |
 |-------|---------|--------|--------------|
 | brand | 1.29.0 | Built | 2026-10-28 |
-| design-principles | 1.12.0 | Built | 2026-11-18 |
+| design-principles | 1.13.1 | Built | 2026-12-01 |
 | brand-strategy | 1.12.2 | Built | 2026-10-28 |
-| creative-direction | 1.21.0 | Built | 2026-11-25 |
+| creative-direction | 1.21.2 | Built | 2026-12-01 |
 | art-direction | 1.3.0 | Built | 2026-11-18 |
-| logo-design | 1.13.1 | Built | 2026-11-25 |
-| design-system | 1.0.1 | Built | 2026-11-25 |
+| logo-design | 1.13.3 | Built | 2026-12-01 |
+| design-system | 1.1.1 | Built | 2026-12-01 |
 | web-design | 1.13.1 | Built | 2026-11-25 |
 | collateral-design | 1.15.1 | Built | 2026-11-18 |
 | motion-design | 1.6.2 | Built | 2026-11-18 |
@@ -24,6 +24,14 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ## Unreleased Skill Changes
 
+- **design-principles 1.13.1** — house bans cover faces we choose; an existing client brand or locked wordmark that already uses one is flagged in a brand audit (don't silently swap it or refuse the work); replacing it is a brand change (brand lead, then the owner).
+- **logo-design 1.13.3** — the wordmark house-ban pointer adds the same inherited-brand rule.
+- **design-system 1.1.1** — the `allowBannedTypefaces` example in enforcement.md uses a `<Banned family>` placeholder, not a real banned face.
+- **creative-direction 1.21.2** — frontend-boilerplate typography rule is one sentence: house bans (the four families, owner override only), then the rest of the wave cohort banned as defaults.
+- **design-principles 1.13.0** — house-bans Space Grotesk, Fraunces, Instrument (any cut), and Cormorant (any cut) by default; only the owner can lift them with an explicit override in that project's typography foundation or brief, and agents never self-override.
+- **design-system 1.1.0** — `check-foundations.py` flags those house-banned families unless `allowBannedTypefaces` records the owner's override; a `foundations-ignore` comment does not lift them.
+- **creative-direction 1.21.1** — type sourcing and the boilerplate point at the house bans; the stylescapes specimen example no longer uses Cormorant Garamond.
+- **logo-design 1.13.2** — wordmark guidance points at the house bans (owner override only).
 - **creative-direction 1.21.0** — FaceTypes is the go-to free source for distinctive type: browse the site or its `fonts.json` catalog, pick against `brand.md`, download from the official source it names, and have the operator read each font's own licence (a listing is not a licence; licences are not all OFL). Self-host approved files as WOFF2 with `@font-face` and a preload. New `references/type-sources.md`.
 - **logo-design 1.13.1** — wordmark licensing points at FaceTypes as the go-to free source and at the official-source licence check, not a blanket 'OFL Google fonts' assumption.
 - **design-system 1.0.1** — typography foundations record self-hosted font files and point at FaceTypes / type-sources when a role still needs sourcing.
