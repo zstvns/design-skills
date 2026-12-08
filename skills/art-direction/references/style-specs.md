@@ -110,7 +110,7 @@ void main() {
 }
 ```
 
-Render the same shader headless (e.g. a Playwright page with a WebGL canvas, exported at print resolution) to produce the static files, so live and static come from one source. Serve the static file under `prefers-reduced-motion` and wherever WebGL isn't available, and show static and live side by side on the board.
+Render the same shader headless (e.g. a Playwright page with a WebGL canvas, exported at print resolution) to produce the static files, so live and static come from one source. If the live result reads as CG, run the repaint loop ([generation.md](generation.md) → The Repaint Loop) on its key frames. Serve the static file under `prefers-reduced-motion` and wherever WebGL isn't available, and show static and live side by side on the board.
 
 ## Combination Rules
 

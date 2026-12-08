@@ -2,7 +2,7 @@
 name: product-film
 description: "Make product films in code with Remotion — launch videos, muted landing-page hero loops, and promo or social cuts — built from the product's real tokens, components, locked logo files, and voice, cut to the beat, and verified frame by frame before anything ships. Use when the user mentions 'launch video,' 'product film,' 'launch film,' 'hero loop,' 'landing page video,' 'hero video,' 'background video loop,' 'promo video,' 'promo cut,' 'social cut,' 'video ad cut,' 'teaser,' 'demo reel,' 'explainer video,' 'animate our logo for the video,' 'end card,' or 'Remotion.' Not UI motion on a live page (that's motion-design) and not static ads or graphics (that's collateral-design)."
 metadata:
-  version: 1.0.0
+  version: 1.2.0
 ---
 
 # Product Film

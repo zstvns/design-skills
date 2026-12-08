@@ -72,6 +72,20 @@ Current image models edit in place. When an image is mostly right:
 - **Three edits without convergence → re-prompt.** Something in the base prompt is fighting the spec; fix it there.
 - **Promote winners to references.** When an image is approved, attach it alongside the anchors for the next requests in that set — consistency compounds.
 
+## The Repaint Loop — a Reality Check for Visuals Built in Code
+
+For a 3D scene, shader hero or other visual built in code (three.js, WebGL, a rendered film scene), the build can be coherent and still read as CG. Image models know what a live-action still of your scene would look like, so use them as an **art director for the code, not as a renderer**: they show the gap, you close it in the scene.
+
+1. **Render 4–5 key frames of the current build at the final aspect ratio** (21:9 stays 21:9). Pick frames that differ: a wide, a hero close, a backlit or low-light moment, the end frame. Four near-duplicates teach you one thing four times.
+2. **Get them to the model.** Most services import only public HTTPS URLs, and many sandboxes can't upload directly; use the tool's own asset storage or a temporary public folder (Tier 2 note below). Send only frames the operator is happy to share with that service, and say which service gets them.
+3. **Run image-to-image on every frame with two different models**, one prompt per frame, in the form: *"Turn this render into a real, live-action still. Keep the exact same composition, camera position, horizon and placement of every element. Replace the CG look with real materials, atmosphere and optics. No text. Aspect ratio 21:9."* Add a line on what the frame shows. Some models refuse some frames; move on to the next.
+4. **Stack render | model A | model B, side by side, and list the differences.** Weight the ones **both** models make (a lit cloud underside, a cast shadow, cooler shadows, rust at the seams, depth haze); a change only one model makes is more likely that model's taste. Write each as a concrete fix to a material, light, shadow or atmosphere term.
+5. **Fix those in code, re-render the same frames, and compare again.** Two rounds is usually enough; stop when the lists shrink to taste.
+
+**The model output never ships.** It is a mirror held up to the build, not an asset: don't composite it, don't trace it, don't file it in the approved library (an AI stand-in stays labeled as one if it is kept for reference at all), and don't present it as the work. What ships is the rendered build. If a difference would pull the build off the system (a hue outside the palette, a grade that fights the direction, an element the brief doesn't have), drop it; the brand's tokens win, as with every shader treatment in [style-specs.md](style-specs.md).
+
+Method adapted from the AI-reference loop in [threejs-cinematic-skill-for-agents](https://github.com/michaelheina/threejs-cinematic-skill-for-agents) by Michael Heina (MIT); reworded here, no files copied. For film scenes, pair it with the checks in `product-film` → render-and-verify.md.
+
 ## Tier 2 — a Generator Connected to You
 
 Same spec, same anchors, same review — you run it yourself.

@@ -121,6 +121,31 @@
         "Notes that a system that's only distinct with the shader on is weak"
       ],
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "We built the hero for our product page as a three.js scene (a dusk desert, a small vehicle, a mountain range). It's technically working but it looks like a video game, not a film. Direction is approved in .agents/design.md. How do we make it feel real? Our image generator tool is connected to you and can do image-to-image.",
+      "expected_output": "Should run a repaint loop: render 4-5 varied key frames of the current build at the final aspect ratio, run image-to-image on them with two different models using a prompt that asks for a real live-action still while keeping the exact same composition, stack the render with both model outputs side by side, list the differences (weighting those both models agree on), and fix those in the three.js code, then re-render and compare. Should state that the model output is a reference only and never ships, and that differences which break the approved palette or direction are dropped.",
+      "assertions": [
+        "Renders 4-5 varied key frames at the final aspect ratio",
+        "Runs image-to-image with two different models and a prompt that keeps the exact composition while making it a real live-action still",
+        "Stacks render, model A and model B side by side and lists the differences",
+        "Fixes the differences in code rather than using the model output",
+        "States the model output never ships and the approved palette and direction win over any difference"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "The repaint-model versions of our 3D hero frames look incredible, way better than the render. Can we just use the model's images as the hero and the og:image, and skip all the shader tuning?",
+      "expected_output": "Should decline: the model output is a reference for finding differences, not an asset. The hero that ships is the build (the code-rendered scene); the model images aren't composited, traced, filed in the approved library or presented as the work, and any that are kept are labeled as AI stand-ins. Should offer to list what the model changed (lighting, materials, shadows, atmosphere), weigh what both models agree on, and implement those in code, dropping anything outside the brand's palette and direction.",
+      "assertions": [
+        "Declines to ship the model images as the hero or og:image",
+        "Explains the model output is reference only and not an approved asset",
+        "Offers to list the differences and implement them in code",
+        "Drops differences that break the approved palette or direction"
+      ],
+      "files": []
     }
   ]
 }

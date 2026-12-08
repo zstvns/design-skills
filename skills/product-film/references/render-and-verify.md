@@ -17,6 +17,17 @@ Stills are cheap; renders are not. Look at frames early and often, render the fu
    - **Truth:** real UI only; stand-ins labeled.
 5. **Show the brand owner frames as each round becomes coherent.** Notes come back fast and specific ("same background," "it's slow here"). Fold every note into the brief so the next film starts from it.
 
+## Checks Beyond Stills
+
+Stills hide most of what goes wrong in code-driven scenes (shaders, WebGL, effects with their own state). Add these to the checklist above:
+
+- **Stepped sequences at real frame timing.** Render runs of consecutive frames, one real frame step apart (1/fps), not only stills. Halos, ghost edges, shimmer, flicker and motion blur exist only in motion.
+- **Brightness scan every 0.2 s.** Render each shot at low resolution every 0.2 s and print the mean RGB per frame. A sudden step in the numbers is a lighting jump a still can't show (a shadow or light source that snapped, a layer that switched on).
+- **The build you render is the build you approved.** Before rendering or publishing, confirm the version folder is the approved one, and look in the built output (`dist/` or equivalent) for the look and version settings that are substituted at build time. An unknown key falls back silently to a different look.
+- **When an effect seems to do nothing, paint its mask in false colour** (up to three masks as red, green and blue) before tuning any number. You often find the mask is empty, or a variable doesn't mean what its name suggests.
+
+Adapted from the testing notes in [threejs-cinematic-skill-for-agents](https://github.com/michaelheina/threejs-cinematic-skill-for-agents) by Michael Heina (MIT); reworded, no files copied. For a scene that reads as CG even when it passes these, see `art-direction` → generation.md → The Repaint Loop.
+
 ## Versions — Never Overwrite
 
 Every render goes to its own folder: `out/<film>/v1/`, `v2/`, … Each holds that version's deliverables, its poster, and its verification report, plus one line on what changed since the last version. A rejected cut is still evidence — the brand owner may want it back.

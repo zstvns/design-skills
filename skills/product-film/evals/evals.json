@@ -45,6 +45,19 @@
         "Keeps the previous render version instead of overwriting it"
       ],
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Our film has a WebGL hero scene with a moving light and motion blur. Stills of every key frame look great and the master is rendered. What else should I check before I publish? Also the 'film grain' variant we set at build time doesn't seem to do anything, so I'm about to crank its strength way up.",
+      "expected_output": "Should go beyond stills: render stepped frame sequences at real frame timing (one real frame step apart) to catch halos, ghost edges, flicker and motion-blur artifacts; run a brightness scan every 0.2 s at low resolution, printing mean RGB per frame, and look for sudden steps that mean lighting jumps; confirm before rendering or publishing that the build is the approved version and that the look and version settings substituted at build time actually appear in the built output (dist/), because unknown keys silently fall back to another look. For the grain that does nothing, should paint the effect's mask in false colour before tuning numbers, rather than cranking the strength.",
+      "assertions": [
+        "Checks stepped frame sequences at real frame timing, not only stills",
+        "Runs a brightness scan about every 0.2 s to find sudden lighting jumps",
+        "Confirms the shipped build is the approved one and checks build-time settings in dist/ before rendering or publishing",
+        "Paints the effect's mask in false colour before tuning the grain number",
+        "Does not just raise the grain strength"
+      ],
+      "files": []
     }
   ]
 }
