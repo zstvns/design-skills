@@ -6,7 +6,7 @@ Current versions of all skills. Agents can compare against local versions to che
 
 | Skill | Version | Status | Last Updated |
 |-------|---------|--------|--------------|
-| brand | 1.29.0 | Built | 2026-10-28 |
+| brand | 1.30.0 | Built | 2026-12-08 |
 | design-principles | 1.13.1 | Built | 2026-12-01 |
 | brand-strategy | 1.12.2 | Built | 2026-10-28 |
 | creative-direction | 1.21.2 | Built | 2026-12-01 |
@@ -36,3 +36,4 @@ Current versions of all skills. Agents can compare against local versions to che
 - **logo-design 1.13.1** — wordmark licensing points at FaceTypes as the go-to free source and at the official-source licence check, not a blanket 'OFL Google fonts' assumption.
 - **design-system 1.0.1** — typography foundations record self-hosted font files and point at FaceTypes / type-sources when a role still needs sourcing.
 - **web-design 1.13.1** — craft floor and ship check: self-host brand faces (WOFF2, `@font-face`, preload); no production dependency on a third-party font stylesheet.
+- **brand 1.30.0** — asset intake gains two sections: "Measuring from pixels" (divide by capture scale, font size ≈ cap height ÷ 0.7 or ÷ 0.66 for wide faces, line height baseline to baseline, video stills at 10 fps with timing from frame counts, palette shown in proportion to coverage, every value read by eye flagged, canvas/WebGL/video heroes measured from stills) and "Rules that earn their place" (3–6 one-line rules each with a number, kept only if a capable model would get them wrong, layout as shares and relations, tokens named by role). SKILL.md ingest list points at both. Adapted from Julien Thibeaut's extract-taste (MIT).

@@ -2,7 +2,7 @@
 name: brand
 description: "The entry point for any brand work. Gathers the brand's existing assets itself from just a URL (crawling the site, following its links to social and press) — or, for a brand that doesn't exist yet, starts from the name and the idea — diagnoses how much should change, routes to the right path, and gets-or-makes the brand context document every other design skill reads. Use at the start of any design project, or when the user mentions 'brand context,' 'set up the brand,' 'brand guidelines,' 'our visual identity,' 'rebrand,' 'refresh our brand,' 'what's our brand,' 'starting a new brand,' 'we don't have a website yet,' or wants to stop re-explaining their colors, type, and visual direction on every task. Creates and maintains `.agents/brand.md`."
 metadata:
-  version: 1.29.0
+  version: 1.30.0
 ---
 
 # Brand
@@ -55,6 +55,7 @@ If there's no URL — pre-launch, a new company, a side project — don't fake a
 
 **As you ingest** (see [references/asset-intake.md](references/asset-intake.md)):
 - Extract concrete values — hex codes, named typefaces, spacing, logo lockups, photo treatment — not impressions
+- **Only pixels to go on** (an image, a video, or a canvas/WebGL hero)? Measure, don't describe: divide by capture scale, read type from cap height and baselines, take video timing from frame counts, show the palette in proportion, flag every value read by eye, and write 3–6 one-line rules that each carry a number ([references/asset-intake.md](references/asset-intake.md) → Measuring from pixels).
 - **Watch how the brand behaves across mediums.** The site may be buttoned-up while social runs loose — that contrast *is* data; it reveals what's truly **fixed** vs. what already **flexes**.
 - **Stated ≠ practiced.** A style guide claims one thing; the live assets often show another. Capture both and flag the drift.
 
