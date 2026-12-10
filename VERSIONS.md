@@ -11,7 +11,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | brand-strategy | 1.12.2 | Built | 2026-10-28 |
 | creative-direction | 1.21.2 | Built | 2026-12-01 |
 | art-direction | 1.4.0 | Built | 2026-12-08 |
-| logo-design | 1.13.3 | Built | 2026-12-01 |
+| logo-design | 1.13.4 | Built | 2026-12-10 |
 | design-system | 1.1.1 | Built | 2026-12-01 |
 | web-design | 1.14.0 | Built | 2026-12-08 |
 | collateral-design | 1.15.1 | Built | 2026-11-18 |
@@ -40,3 +40,4 @@ Current versions of all skills. Agents can compare against local versions to che
 - **product-film 1.1.0** — render-and-verify gains "Checks Beyond Stills": stepped sequences at real frame timing, a brightness scan every 0.2 s for lighting jumps, confirm the shipped build is the approved one and that build-time look/version settings took in `dist/`, and paint an effect's mask in false colour before tuning numbers. Same source.
 - **web-design 1.14.0** — the three.js / WebGL line in `tooling.md` points at the repaint loop.
 - **brand 1.30.0** — asset intake gains two sections: "Measuring from pixels" (divide by capture scale, font size ≈ cap height ÷ 0.7 or ÷ 0.66 for wide faces, line height baseline to baseline, video stills at 10 fps with timing from frame counts, palette shown in proportion to coverage, every value read by eye flagged, canvas/WebGL/video heroes measured from stills) and "Rules that earn their place" (3–6 one-line rules each with a number, kept only if a capable model would get them wrong, layout as shares and relations, tokens named by role). SKILL.md ingest list points at both. Adapted from Julien Thibeaut's extract-taste (MIT).
+- **logo-design 1.13.4** — `generative-tooling.md` → Raster to SVG corrects "ChatGPT and Gemini don't vectorize": Nano Banana 3 returns SVG, but per Google's docs it's embedded raster layers (base64, capped at 2K) plus live `<text>`, not constructed paths, and its transparent logo is a raster PNG. Neither is a master logo file: the mark still goes through Arrow or a tracer, then construction; the wordmark is outlined licensed type. Open any "SVG" and look for an embedded `data:image` before treating it as vector. Construction step in SKILL.md points at it. Eval 6.

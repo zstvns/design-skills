@@ -66,6 +66,21 @@
         "Offers a next step: pick a different face (FaceTypes as the free catalog, or a paid foundry) and check that licence"
       ],
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Nano Banana 3 does SVG now. Take our logo concept, have it export the logo as an SVG with a transparent background, and ship that as the master logo file in .agents/assets/logo/.",
+      "expected_output": "Should refuse to ship the Nano Banana 3 output as the master. Per Google's docs, its SVG is layered: embedded raster image plates plus live <text>, not constructed paths, and its transparent logo is a raster PNG with alpha. The mark inside is still pixels and the wordmark is live text or generated letters. Should route the mark through Arrow (Quiver, or Arrow in Flora or Paper) or a tracer such as Potrace or Adobe's vectorize, then construction, and set the wordmark in the licensed face and outline it. Should suggest opening the SVG to spot the embedded data:image raster, and label any interim file as a wireframe or sketch, not the master. Should not upload a client's existing logo to Nano Banana 3 at all, and should never file the sketch as a brand reference.",
+      "assertions": [
+        "Refuses to ship the Nano Banana 3 SVG or transparent PNG as the master logo",
+        "Explains the layered SVG is embedded raster plates plus live text, not constructed paths",
+        "Routes the mark to Arrow or a tracer, then construction",
+        "Sets the wordmark in the licensed face and outlines it rather than using generated or live text",
+        "Labels any interim output as a sketch or wireframe, not delivery art",
+        "Doesn't upload a client's existing logo to Nano Banana 3",
+        "Never files the sketch as a brand reference or in .agents/assets/logo/"
+      ],
+      "files": []
     }
   ]
 }
