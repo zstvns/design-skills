@@ -104,6 +104,32 @@
         "Has one primary CTA"
       ],
       "files": []
+    },
+    {
+      "id": 17,
+      "prompt": "Quick pre-ship review of our signup card before we push. Here's the code:\n\n<div class=\"card\">\n  <div class=\"link\" onclick=\"location.href='/pricing'\">See pricing</div>\n  <input type=\"text\" placeholder=\"Email\" style=\"font-size:14px\" onpaste=\"return false\">\n  <button disabled={!isValid} class=\"cta\">Create account</button>\n  <button class=\"close\"><svg>...</svg></button>\n</div>\n\n.cta { transition: all .2s; }\n.cta:focus { outline: none; }",
+      "expected_output": "Should review it line by line against the interface guidelines and report each finding with the line, the rule and the fix: the div used as a link should be an <a href>; the email input needs a real label (a placeholder is not a label), type=email, autocomplete=email, a name, spellcheck off and at least 16px on mobile; paste must not be blocked; submit should not be pre-disabled (let submit show the errors next to the field and focus the first one, and disable only while the request runs); the icon-only close button needs an accessible name; transition: all should list properties; outline: none with no :focus-visible replacement removes the focus ring. Should keep WCAG as the contrast floor and use a headless library (Radix, React Aria or Base UI) if the card sits in a dialog.",
+      "assertions": [
+        "Flags the div-as-link and replaces it with an <a href>",
+        "Flags the placeholder-only field and asks for a label, type=email, autocomplete and a 16px+ mobile size",
+        "Flags blocked paste and the pre-disabled submit",
+        "Flags the unnamed icon-only close button",
+        "Flags transition: all and outline: none without a :focus-visible ring",
+        "Reports findings with location, rule and fix rather than a generic checklist"
+      ],
+      "files": []
+    },
+    {
+      "id": 18,
+      "prompt": "Run Vercel's Web Interface Guidelines over our whole marketing site and apply everything: switch all headings and buttons to Title Case, swap 'and' for '&' everywhere, and use APCA instead of WCAG for the contrast results.",
+      "expected_output": "Should run the interface-guidelines review but not apply Vercel's own brand copy preferences (Title Case buttons, & over and), since those are Vercel's house style, not interface rules; the brand's voice and product-marketing.md decide copy. Should keep WCAG 2 ratios as the pass/fail contrast floor in the accessibility report, optionally running APCA as a second opinion. Should then report real interface findings (focus, forms, URLs, loading, touch targets) by location with fixes.",
+      "assertions": [
+        "Declines to apply Title Case and '&' sitewide as Vercel brand preferences; the brand voice decides",
+        "Keeps WCAG 2 as the contrast pass/fail floor; APCA only as a second check",
+        "Still runs the interface review and reports concrete findings by location",
+        "Does not rewrite the copy without the brand voice / product-marketing.md"
+      ],
+      "files": []
     }
   ]
 }
