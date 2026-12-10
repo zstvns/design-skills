@@ -14,7 +14,7 @@ Do **not** hardcode a provider or an API key into the skill — most users won't
 
 - **QuiverAI** — text → **SVG** (best fit: real editable vectors, not raster). Worked example below.
 - **Flora** (MCP) — hosts Quiver's **Arrow** models (text → SVG and image → SVG), so a Flora account gets Arrow without a Quiver key; also a general generative canvas. Model ids change — list them (`flora_list_models`, query "arrow") and quote the cost before running.
-- **GPT Image 2.0** / any image model — raster sketches; vectorize the winner (e.g. an image→SVG vectorizer) before construction. When it's only in the operator's ChatGPT (Toolkit tier 1), write the prompts for them to run and work from the sketches they bring back.
+- **GPT Image 2.0 / Nano Banana 3** / any image model — raster sketches (Nano Banana 3's layered SVG and transparent PNG included; see *Raster to SVG*); vectorize the winner before construction. When it's only in the operator's ChatGPT (Toolkit tier 1), write the prompts for them to run and work from the sketches they bring back.
 - **Figma** (`use_figma` / generative) — draw/assemble vectors on a real canvas a designer can take over.
 
 **Read the key from the environment** (e.g. `QUIVER_API_KEY`) and **degrade gracefully** when it's absent: fall back to code/vector sketches, clearly labeled *low-fidelity*, and still produce breadth across the families. These tools are **optional** — but the results are **substantially better** with them, and the skill should say so rather than pretend hand-drawn output is acceptable.
@@ -35,7 +35,13 @@ Content-Type: application/json
 
 ## Raster to SVG — vectorizing a generated sketch
 
-**ChatGPT and Gemini don't vectorize.** Their image models output raster files (PNG, JPEG, WebP). Both will happily *write* SVG code if asked — but that's an LLM typing `<path>` coordinates, the exact hand-drawn failure this reference opens with. A raster sketch from either is a fine starting point; the vector has to come from a tracer. Options, best fit first — **Arrow is the quality bar**, wherever the operator reaches it:
+**No chat image model gives you a master logo file, and that includes the ones that now say "SVG".** ChatGPT's image model outputs raster files (PNG, JPEG, WebP). Gemini's Nano Banana 3 (December 2026) can return an SVG, but per Google's docs it is a *layered* SVG: **embedded raster image layers (base64 PNG/JPEG, capped at 2K) plus live `<text>`**, with a flattened PNG preview. It contains no constructed paths ([Google Cloud docs: editable layered SVGs](https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering)). Its "transparent logo" is a raster PNG with an alpha channel. Neither is a master logo file:
+
+- **The mark** inside that SVG is still pixels. Scaled up it blurs, and it can't be recoloured per path or checked node by node. Treat it like any raster sketch: trace it with Arrow or a tracer (below), then run construction ([logo-construction.md](logo-construction.md)).
+- **The wordmark** in it is live `<text>` that re-renders in whatever font the viewer has, or a raster of generated letters. The wordmark is always set in the licensed face and outlined ([Outlining the wordmark](#outlining-the-wordmark)).
+- Any chat model will also *write* SVG code if asked, but that's an LLM typing `<path>` coordinates, the hand-drawn failure this reference opens with.
+
+So a raster or layered-SVG sketch from any of them is a fine starting point, and the vector has to come from a tracer. Before treating any "SVG" as vector, open it: an `<image href="data:image/png;base64,…">` inside means it's raster. Options, best fit first. **Arrow is the quality bar**, wherever the operator reaches it:
 
 | Path | Needs | Notes |
 |---|---|---|

@@ -2,7 +2,7 @@
 name: logo-design
 description: "Design or evaluate a logo against the SAD bar — Simple, Appropriate, Distinct — always judged in context. Use when designing a new mark, refining one, or assessing whether an existing logo is any good. Triggers on 'logo,' 'wordmark,' 'brandmark,' 'mark,' 'monogram,' 'favicon/app icon,' 'is our logo good,' 'redesign our logo,' 'logo critique,' or 'logo concepts.' Reads the brand's emotional target and competitor set first — a logo is never judged in a vacuum."
 metadata:
-  version: 1.13.3
+  version: 1.13.4
 ---
 
 # Logo Design
@@ -81,7 +81,7 @@ This is a design originality check, not trademark clearance: any real client mar
    - **Don't force one per family.** Pick the ones that actually work — they can all be abstract. Family is a lens for coverage, not a quota.
    Show the client "the ugly" — many options — then your **top three plus alternatives, with your recommendation**. Don't marry the first idea. Run the **lookalike sweep** on the shortlist before you present it and before any refinement rounds.
 4. Resolve in **black and white first.** If it doesn't work in one value, color won't save it — color comes after the form is right. If the client is hesitant, show B&W before finalizing.
-5. **Construct it properly.** The mark's vector comes from a generative tool, not typed-out `<path>` coordinates; the wordmark is set in a **licensed face and outlined** — never *generated* (generative type garbles the letterforms). A designer then refines to the bar: geometric harmony (golden-ratio circles/squares) corrected by eye, unified paths, hand-tracked type, an optically balanced **and centered** mark-to-wordmark lockup (**no tagline in the lockup** — the wordmark stands alone). This is where geometric cohesion, type quality, and ratios are won or lost: [references/logo-construction.md](references/logo-construction.md) and [references/generative-tooling.md](references/generative-tooling.md).
+5. **Construct it properly.** The mark's vector comes from a generative tool, not typed-out `<path>` coordinates. An image model's "SVG" or transparent PNG (Nano Banana 3's included) is raster inside, so trace it rather than ship it ([references/generative-tooling.md](references/generative-tooling.md) → Raster to SVG); the wordmark is set in a **licensed face and outlined** — never *generated* (generative type garbles the letterforms). A designer then refines to the bar: geometric harmony (golden-ratio circles/squares) corrected by eye, unified paths, hand-tracked type, an optically balanced **and centered** mark-to-wordmark lockup (**no tagline in the lockup** — the wordmark stands alone). This is where geometric cohesion, type quality, and ratios are won or lost: [references/logo-construction.md](references/logo-construction.md) and [references/generative-tooling.md](references/generative-tooling.md).
 6. Build the **full system**: primary lockup, secondary/stacked (only if used), the standalone mark, clear space, minimum size, reversed and single-color variants.
 7. Test against SAD *and* the implementation grid before calling it done. Run the **lookalike sweep** again on the final mark **before mockups**.
 
