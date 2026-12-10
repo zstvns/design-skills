@@ -16,7 +16,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | web-design | 1.14.0 | Built | 2026-12-08 |
 | collateral-design | 1.15.1 | Built | 2026-11-18 |
 | motion-design | 1.6.2 | Built | 2026-11-18 |
-| product-film | 1.1.0 | Built | 2026-12-08 |
+| product-film | 1.2.0 | Built | 2026-12-10 |
 | design-critique | — | Planned | — |
 | email-design | — | Folded into `collateral-design` | — |
 | social-design | — | Folded into `collateral-design` | — |
@@ -40,3 +40,4 @@ Current versions of all skills. Agents can compare against local versions to che
 - **product-film 1.1.0** — render-and-verify gains "Checks Beyond Stills": stepped sequences at real frame timing, a brightness scan every 0.2 s for lighting jumps, confirm the shipped build is the approved one and that build-time look/version settings took in `dist/`, and paint an effect's mask in false colour before tuning numbers. Same source.
 - **web-design 1.14.0** — the three.js / WebGL line in `tooling.md` points at the repaint loop.
 - **brand 1.30.0** — asset intake gains two sections: "Measuring from pixels" (divide by capture scale, font size ≈ cap height ÷ 0.7 or ÷ 0.66 for wide faces, line height baseline to baseline, video stills at 10 fps with timing from frame counts, palette shown in proportion to coverage, every value read by eye flagged, canvas/WebGL/video heroes measured from stills) and "Rules that earn their place" (3–6 one-line rules each with a number, kept only if a capable model would get them wrong, layout as shares and relations, tokens named by role). SKILL.md ingest list points at both. Adapted from Julien Thibeaut's extract-taste (MIT).
+- **product-film 1.2.0** — new "Reference pull" step between Discovery and Interview Round 2: pull 2–3 similar launch films (Retriever's launch video library), note each one's technique, length and why it fits in `brief.md`, and use them to name the Round 2 options. References set technique and pacing, are never copied shot for shot, and the brand tokens win.
