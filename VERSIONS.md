@@ -13,7 +13,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | art-direction | 1.4.0 | Built | 2026-12-08 |
 | logo-design | 1.13.3 | Built | 2026-12-01 |
 | design-system | 1.1.1 | Built | 2026-12-01 |
-| web-design | 1.14.0 | Built | 2026-12-08 |
+| web-design | 1.18.0 | Built | 2026-12-10 |
 | collateral-design | 1.15.1 | Built | 2026-11-18 |
 | motion-design | 1.6.2 | Built | 2026-11-18 |
 | product-film | 1.1.0 | Built | 2026-12-08 |
@@ -40,3 +40,4 @@ Current versions of all skills. Agents can compare against local versions to che
 - **product-film 1.1.0** — render-and-verify gains "Checks Beyond Stills": stepped sequences at real frame timing, a brightness scan every 0.2 s for lighting jumps, confirm the shipped build is the approved one and that build-time look/version settings took in `dist/`, and paint an effect's mask in false colour before tuning numbers. Same source.
 - **web-design 1.14.0** — the three.js / WebGL line in `tooling.md` points at the repaint loop.
 - **brand 1.30.0** — asset intake gains two sections: "Measuring from pixels" (divide by capture scale, font size ≈ cap height ÷ 0.7 or ÷ 0.66 for wide faces, line height baseline to baseline, video stills at 10 fps with timing from frame counts, palette shown in proportion to coverage, every value read by eye flagged, canvas/WebGL/video heroes measured from stills) and "Rules that earn their place" (3–6 one-line rules each with a number, kept only if a capable model would get them wrong, layout as shares and relations, tokens named by role). SKILL.md ingest list points at both. Adapted from Julien Thibeaut's extract-taste (MIT).
+- **web-design 1.18.0** — text over imagery is measured, not sampled: per-box checks on the rendered page at 1440×900, 1366×768 and 390×844 (median 4.5:1 body / 3:1 large, worst 15% of pixels, weakest 3×2 cell, last-line band, background variance) with new `scripts/check-text-contrast.mjs` (adapted from Google demolab, Apache-2.0, license kept); fix order move/redo plate → focus blur → feathered radial veil → text-shadow last; scroll pages get `?p=` / `?screenshot=1` / `?reducedMotion=1` and transition captures at start−0.001, start, 25%, 50%, 95%; display type sized with `clamp(min(vw, dvh))`. Hero patterns gain the no-header opening and the title sandwiched between depth layers. Evals 15–16.

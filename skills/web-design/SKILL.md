@@ -2,7 +2,7 @@
 name: web-design
 description: "Apply a brand's defined visual system to a real, conversion-focused website — designing and building it in custom code, with real copy given its proper emphasis. Use when the user mentions 'website design,' 'design my site,' 'build a landing page,' 'homepage,' 'marketing site,' 'product page,' 'pricing page,' 'redesign our website,' 'hero section,' or wants to ship a site. This is where the approved identity becomes a live, shipped surface — not a mockup, working code."
 metadata:
-  version: 1.14.0
+  version: 1.18.0
 ---
 
 # Web Design
@@ -128,7 +128,7 @@ Run your own build through the same gauntlet the audit runs — **adversarially,
   - Alt text (decorative images marked decorative)
   - Accessible names on icon buttons, links, and form fields
   - Visible form error states
-  - Contrast
+  - Contrast, including text over imagery measured per text box at 1440×900, 1366×768 and 390×844 with `scripts/check-text-contrast.mjs` (median, worst 15%, weakest cell, last-line band, background variance), not sampled once or eyeballed
   - Reflow at each real breakpoint
   - Reduced motion and autoplay
   - Meaning carried only by color or animation

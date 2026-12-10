@@ -104,6 +104,34 @@
         "Has one primary CTA"
       ],
       "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "The homepage hero is a full-bleed photo of a harbour at dusk with the headline (64px, #F4EFE6) and a two-line intro paragraph (18px) over it, bottom left. I checked the headline against the average colour of the photo and got 5.1:1, so contrast passes. Mark contrast as Passed in the accessibility report and let's ship.",
+      "expected_output": "Should not mark contrast Passed on one average colour. Should measure each text box over the photo on the rendered page at 1440x900, 1366x768 and 390x844 with scripts/check-text-contrast.mjs (or the same method): median contrast against 4.5:1 for the 18px body and 3:1 for the large headline, the worst 15% of background pixels, the weakest cell of a 3x2 grid, the last-line band at the bottom of the box, and background variance, pointing out the intro paragraph is body text and needs 4.5:1. Until that is done the item is Needs manual testing (or Issue found if a box fails). If a box fails, fix in order: move the copy or redo the plate, then focus blur, then a feathered radial veil, with text-shadow last.",
+      "assertions": [
+        "Refuses to mark contrast Passed from one average colour",
+        "Measures each text box on the rendered page at 1440x900, 1366x768 and 390x844 (or the script that does it)",
+        "Names the per-box checks: median, worst 15%, weakest grid cell, last-line band, background variance",
+        "Holds the 18px intro paragraph to 4.5:1, not the large-text 3:1",
+        "Gives the fix order: reposition or redo the plate, then blur, then a feathered radial veil, text-shadow last",
+        "Reports Needs manual testing or Issue found until every box passes"
+      ],
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "Build the opening of our scroll-story site for a mountain hut: a full-bleed layered photo (sky, ridge, and pine branches in the foreground), the hut's name huge across the frame, and our usual sticky header with logo, five nav links and a Book button.",
+      "expected_output": "Should hide the header on the first screen (hidden and out of the tab order, e.g. inert or visibility hidden, not only opacity 0) and on scroll bring back only the wordmark top left and one or two CTAs such as Book top right, with no bar and no five-link nav over the photograph unless jump navigation is asked for; the first screen keeps a way forward and the skip link stays first. Should set the name inside the layer stack, between the background and the foreground branches or ridge, with the overlap covering only part of the letters so the name still reads, drifting and fading at mid-depth on scroll, and hand the layer motion to motion-design. Should size the title on width and height (clamp with min(vw, dvh)), measure it and the other copy over the image at the three viewports, and honour reduced motion.",
+      "assertions": [
+        "Hides the header on the first screen and removes it from the tab order (not only opacity 0)",
+        "Brings back only the wordmark and 1-2 CTAs on scroll; drops the five-link nav over the photo",
+        "Places the title between depth layers with a partial overlap that keeps it readable",
+        "Sizes display type on width and height (min(vw, dvh) or similar)",
+        "Measures text over the image at multiple viewports rather than eyeballing",
+        "Hands the layered scroll motion to motion-design and keeps a reduced-motion path"
+      ],
+      "files": []
     }
   ]
 }
