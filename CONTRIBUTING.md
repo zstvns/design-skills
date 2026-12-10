@@ -76,6 +76,16 @@ Required for any change to a skill's `SKILL.md`, `references/`, or evals that al
 - The candidate must **win more often than it loses** against the no-skill baseline. Ties are not wins. A new or rewritten rule that loses or ties on the evals that exercise it gets cut or rewritten before merge.
 - Also report the head-to-head against the previous version so reviewers can see whether the change is an improvement, a regression, or a wash.
 
+### Same-brief divergence (design defaults)
+
+The head-to-head shows whether a skill beats no skill on one prompt. It can't show that a skill's runs all look alike. For changes to the skills that pick colour, type or layout (`creative-direction`, `web-design`, `collateral-design`, `art-direction`), also run **one undirected brief** (real copy, no colours, no fonts, no references) **4 times** with the candidate skill, saving each run's output in its own folder, then:
+
+```bash
+python3 scripts/baseline-eval.py diverge .baseline-eval/divergence/<brief>/
+```
+
+It pulls each run's top chromatic colours and primary typefaces from the HTML, CSS and JS (greys, off-whites, pale paper tints and system faces don't count; CSS variables are resolved), and flags any pair of runs that shares two or more top colours (CIELAB distance ≤ 12) or a primary face. It exits non-zero when any pair does. Runs that converge without being told to (2 of 4 picking the Uruguayan flag's blue and yellow for a race-weekend page, in [Marcos Ambrosi's test](https://x.com/MarcosAmbrosi/status/2131028129032327320)) are defaults, not choices: find the rule, or the missing one, that let them through. Report the table and any `CONVERGED` lines in the PR. A brief that legitimately fixes the palette (a brand with tokens) is not undirected, so don't run this on it.
+
 ### PR description template
 
 ```markdown
