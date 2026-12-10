@@ -2,7 +2,7 @@
 name: design-principles
 description: "The universal principles behind strong visual design — across logos, brand identity, collateral, and web. Use at the start of any design work, when a design feels off but you can't name why, when judging whether a piece earns its choices, or when a brand needs to flex without breaking. Other design skills inherit these principles."
 metadata:
-  version: 1.13.1
+  version: 1.13.2
 ---
 
 # Design Principles
@@ -121,6 +121,7 @@ The hardest critique to run is on your own output, and it is the one that matter
 - **"Clean" is *unassessed*, not passed.** A tidy, calm surface is a first impression that pulls you toward a lazy 3–4. Inspect for the execution tells before awarding anything.
 - **Name what you found.** "No slop here" is a reflex, not a result. The output of a real self-audit is a *list* — the tropes present, the elements that trace to nothing, the places you took the default — or a specific, earned "none, because." A self-audit that always passes isn't running.
 - **A generous grade on your own work is the most expensive flattery there is** — it is the same error as calling a competitor's competent-but-generic brand "strong," pointed inward, and it's the one that ships mediocre work under your own name.
+- **For a built site, get a fresh reviewer.** Hand them only the URL or screenshots, the brief and the competitors — never your plan — and if none is available, say "not independently reviewed" (`web-design` → references/independent-review.md).
 
 ## Distinctiveness Must Survive Application
 
