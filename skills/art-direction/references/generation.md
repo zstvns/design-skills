@@ -72,6 +72,29 @@ Current image models edit in place. When an image is mostly right:
 - **Three edits without convergence → re-prompt.** Something in the base prompt is fighting the spec; fix it there.
 - **Promote winners to references.** When an image is approved, attach it alongside the anchors for the next requests in that set — consistency compounds.
 
+Newer models (Nano Banana 3 and its peers) can target one part of an image directly. Where the tool offers it:
+
+- **Select first, then edit.** Mark the object (a tap, a doodle or a mask), then name the change. A mask keeps every pixel outside it untouched, which is more reliable than "keep everything else identical" in words.
+- **Recolour with exact hex codes** from the palette ("recolour the jacket #2F4A3A"), never with colour names.
+- **Split the image into layers and swap one.** Layer splitting returns the background (with the hidden area filled in), the objects and any text as separate layers. Replace or move one layer instead of regenerating the frame, and throw away any text layer: type is set in layout.
+- **Transparent cut-outs for spot illustrations and product shots.** Ask for a transparent background rather than cutting out by hand. Then check the edge at 200% over both a light and a dark ground for halos or leftover background.
+- **Naming a font doesn't lift the no-text, no-logo rule.** A model that "restyles text in [font]" is still drawing letters. It isn't the brand's licensed type, and house-banned faces stay banned. Headlines, labels and the mark are set in layout from the real files.
+- **Keep the credentials and say what it is.** Nano Banana 3 images carry an invisible SynthID watermark and C2PA Content Credentials. File the original download, credentials intact, in the library, and note in the manifest that it's AI-generated and with which tool. Tell the client plainly which images are AI-made. Image optimisers and many CDNs strip C2PA metadata, so the shipped web file usually loses it. That's why the library copy keeps it.
+
+## Layered Plates for Depth
+
+For a scroll story or layered hero (moved with `motion-design` → the multi-plane recipe, and laid out in `web-design`), an image is delivered as a stack: an opaque background plate plus transparent cut-out layers in front of it. A stack only reads as depth if every layer belongs to the same photograph.
+
+1. **Plan the whole frame before generating anything:** where the focal point sits, where the copy goes (a calm area tall enough for the headline *and* the last line of body text on a short 16:9 laptop screen), and which edges hold the mid and near layers.
+2. **Generate the background first, and make its prompt reserve that space.** Name where the focal point sits, where the empty copy area sits, and which corners or edges stay simple for the foreground layers. No text, as always.
+3. **Check the background before you generate any foreground.** Is the focal point clear? Are the foreground zones empty? Does a horizon or treeline run through the copy area's bottom band? Generators drift. If the background fails, regenerate it now; a foreground can't fix it.
+4. **Generate each foreground layer on a transparent background, with the background attached as the reference.** Match its camera height and angle, its real-world scale (no oversized props beside furniture) and its ground contact (feet on the floor, table legs on the deck). Bleed each layer off one or two outer edges so no cut edge floats mid-frame.
+5. **Run the one-photograph test.** Composite the stack and ask: could this be one real photograph, taken with one camera? A layer whose perspective, scale or contact breaks that gets rescaled, moved or regenerated.
+6. **Check the stack against the raw background.** A composite can look convincing while a foreground layer hides the background's best feature: a face, a peak, the product. Compare side by side, and move any layer that covers the focal point.
+7. **Approve and file the stack as one asset:** every plate in the library with its layer role (background, mid, near) in the manifest.
+
+*Adapted from Google's [demolab `nano-banana-parallax` skill](https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax) (Apache-2.0).*
+
 ## The Repaint Loop — a Reality Check for Visuals Built in Code
 
 For a 3D scene, shader hero or other visual built in code (three.js, WebGL, a rendered film scene), the build can be coherent and still read as CG. Image models know what a live-action still of your scene would look like, so use them as an **art director for the code, not as a renderer**: they show the gap, you close it in the scene. Run it only when the approved direction calls for a photoreal or cinematic look. For graphic, illustrated, flat or shader-treated directions, skip it; looking "CG" can be the intent.

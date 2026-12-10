@@ -2,7 +2,7 @@
 name: art-direction
 description: "Turn the creative direction into the brand's actual imagery — photography, illustration, iconography, and pattern & texture, and how they combine. Implies each style from the brand strategy, finds real reference images on the web that fit the mood, writes a spec tight enough that two people would converge on it, then produces assets with whatever the operator has (ChatGPT or Gemini prompt packs, a connected generator like Flora, or treated free stock), reviews every result against the spec, and files an approved library. Use while building creative-direction stylescapes, whenever a page or piece needs on-brand imagery, or when the user mentions 'art direction,' 'photo style,' 'photography direction,' 'illustration style,' 'test our illustration style,' 'icon style,' 'image style,' 'find reference photos,' 'mood images,' 'what should our photos look like,' 'generate brand images,' 'ChatGPT image prompts,' 'make our images on-brand,' 'pattern,' 'texture,' 'which image generator,' or 'retouch in Photoshop.'"
 metadata:
-  version: 1.4.0
+  version: 1.5.0
 ---
 
 # Art Direction
@@ -101,7 +101,7 @@ Read the Toolkit and take the most capable path available. Full playbooks — th
 
 Figma Weave (formerly Weavy) is a capable node canvas but sits outside a no-Figma stack — use it only if the Toolkit already lists it. Adobe's own desktop MCPs are announced for early 2027, not shipped; what exists, and what's unverified, is in the two references above and [references/tool-sources.md](references/tool-sources.md).
 
-**Edit before you regenerate.** When an image is 80% right, ask for the specific fix ("keep everything; drop the second figure; cool the shadows") — current models edit in place. Regenerating throws away what was working.
+**Edit before you regenerate.** When an image is 80% right, ask for the specific fix ("keep everything; drop the second figure; cool the shadows") — current models edit in place. Regenerating throws away what was working. Where the tool can, select first (tap, doodle or mask), recolour by hex, or split the image into layers and swap one; naming a font never lifts the no-text rule. For depth (a layered hero or scroll story), generate **layered plates**: the background first, checked, then transparent foreground layers matched to it, then the one-photograph test. See [references/generation.md](references/generation.md).
 
 ## Step 7 — Review Every Image Against the Spec
 
@@ -114,7 +114,7 @@ Figma Weave (formerly Weavy) is a capable node canvas but sits outside a no-Figm
 ## Step 8 — Treat, File, Record
 
 - **Run every approved image through the treatment recipe.** Mixed sources — generated, stock, shot — only read as one world after one grade.
-- **File it:** `.agents/assets/imagery/approved/<photography|illustration|icons|texture>/`, and add a line to `.agents/assets/imagery/manifest.md` — file, class, source or tool, prompt (or source URL), rights, **alt text**, date, intended use.
+- **File it:** `.agents/assets/imagery/approved/<photography|illustration|icons|texture>/`, and add a line to `.agents/assets/imagery/manifest.md` — file, class, source or tool, prompt (or source URL), rights, **alt text**, date, intended use, and whether it's AI-generated (keep the original with its Content Credentials).
 - **Record the spec** as the **Art Direction** section of `.agents/design.md` (living record — see its template), and the distilled lines into the Photography, Illustration, Iconography, and Pattern & Texture fields of `.agents/brand.md`.
 
 ## Rules That Don't Bend
