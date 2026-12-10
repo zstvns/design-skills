@@ -53,6 +53,17 @@ A shape acts as a **container/window**, and content scales, moves, or rotates *w
 
 Use `clip-path` or `mask-image`; animate the clip/mask, not the element's box. Masking is how you get a *directional* reveal (left-to-right, center-out) instead of a flat fade.
 
+### Hide a scene change behind a solid object
+
+To change scenes on a scroll story, wipe the new scene in *behind* something solid that's already in the frame: a column, a tree trunk, a door edge, a wall pier. Don't crossfade. A crossfade puts both photographs on screen at half strength, a double-exposure ghost that reads as a slideshow. Instead:
+
+- Keep **both scenes at `opacity: 1`**. The incoming scene sits above the outgoing one and is clipped with `clip-path: inset(0 0 0 X%)`, where `X` follows the screen position of the solid object's opaque core (its "spine"), so the seam is always hidden inside it.
+- The object moves across the frame with scroll, and the clip edge travels with it. When the object leaves, the new scene is whole.
+- **Turn the incoming scene on only inside the wipe window,** with no early start, or it flashes unclipped on top for a frame. Capture `start − 0.001` and `start` to prove it doesn't (see `web-design` → accessibility-report → scroll-driven pages).
+- Symmetrical doors or shutters work the same way: they close across the frame, the scenes swap behind the closed seam, and they open again.
+
+*Adapted from Google's [demolab `nano-banana-parallax` skill](https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax) (Apache-2.0).*
+
 ## 6 · Dimension — "floating dimensionality"
 
 Volume and depth conveyed through **layered movement and spatial relationships** — elements at different depths respond differently. This is principle 11 (solid drawing) as an ambient, layered system rather than a single object: soft layered shadows, subtle `perspective`/`rotate` on hover, foreground elements that lift while background settles. Depth is built from *relationships between layers*, not one element's shadow.
@@ -69,6 +80,35 @@ Layered objects move at **different rates** across an axis; distant layers move 
 
 **Restraint is the whole game with parallax** — subtle depth invites exploration; heavy parallax induces motion sickness and reads gimmicky. Damp it hard, and kill it entirely under `prefers-reduced-motion` (parallax is one of the worst offenders for vestibular discomfort — see [motion-floor.md](motion-floor.md)).
 
+### Recipe: a multi-plane scroll scene
+
+For a scroll-told story built from layered images (a background plate plus transparent cut-out layers in front), which `art-direction` generates as layered plates. The rules that make it read as depth rather than stickers sliding over a photo:
+
+- **Three planes per scene:** background, mid (a grounded subject bled off the bottom or a side edge) and near (framing close to the lens along one or two edges). The near layer moves **2–3× the background's speed** and the mid layer sits between them. Save two-plane scenes for tight, intimate beats.
+- **One stage, one shared frame.** A `position: fixed; inset: 0` stage over a tall scroll spacer. All layers sit in one shared 16:9 container sized to cover the viewport, with **6–10% overscan**, so the cut-outs stay registered to the background at every aspect ratio and movement never shows an empty edge.
+- **Edge-anchored cut-outs only travel inward as far as their cut edge stays off screen.** A bottom-anchored branch can drift down past the edge freely, but it moves up only until its cut bottom edge would appear. Clamp the inward travel, not the outward.
+- **Transitions are one-way.** Carry the camera in one direction between scenes: push through an opening, track past a column (see §5, Hide a scene change behind a solid object), lift an awning off the top, part a pair of doors. Never drop a prop in from an edge and pull it back out the same edge. That yo-yo (`sin(πt)`) reads as mechanical.
+- **Hide a layer only once it's 100% covered or off screen,** never while any of it shows (a mid-screen pop). Then set `visibility: hidden` and clear `will-change` and `filter`. Keep **at most 6 heavy images live** at any scroll position. Warm-decode the next scene's images (`img.decode()`) before it arrives.
+- **Every position comes purely from scroll.** Compute each transform, visibility and active-nav state from scroll progress `p` alone, with no state carried between frames, so scrolling back up plays the scene exactly in reverse and `?p=0.42` always renders the same frame:
+
+```js
+// p = 0..1 across the page; each scene owns [start, end]
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+function render(p) {
+  for (const s of scenes) {
+    const t = clamp01((p - s.start) / (s.end - s.start));
+    s.back.style.transform = `translate3d(0, ${-2 * t}%, 0) scale(1.12)`; // overscan headroom
+    s.mid.style.transform  = `translate3d(0, ${-4 * t}%, 0)`;
+    s.near.style.transform = `translate3d(0, ${-6 * t}%, 0)`;             // 3x the background
+  }
+}
+```
+
+- **Pointer parallax is a garnish, and it's off on touch and under reduced motion.** A small opposing shift of the near layer on fine pointers only (`@media (pointer: fine)`); none on `pointer: coarse` and none under `prefers-reduced-motion: reduce`. Under reduced motion, scroll movement goes too: each scene rests in place and changes with an opacity step.
+- **A cover title can sit between the layers,** behind the near layer and in front of the background, drifting at its own mid-depth speed as scroll begins (layout in `web-design` → section-patterns → Hero).
+
+*Adapted from Google's [demolab `nano-banana-parallax` skill](https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax) (Apache-2.0).*
+
 ## 8 · Zoom — transition between states and depth
 
 Smooth zoom transitions move between interface states while **communicating depth and revealing hidden content** — zooming into a thumbnail to open it, pushing the current view back as a modal comes forward. Often the mechanism behind a transform/morph (4) transition. Scale from the correct `transform-origin` so the zoom appears to emanate from the thing the user acted on, not the center of the screen.
@@ -76,6 +116,20 @@ Smooth zoom transitions move between interface states while **communicating dept
 ```css
 .zoom-in { transform-origin: var(--origin, center); transition: transform var(--dur-slow) var(--ease-standard); }
 ```
+
+---
+
+## Worked component: the add-to-cart stepper
+
+An Add button that opens in place into a quantity stepper (− 1 +) shows several of these techniques working on one small control. Built from Stir's free component ([W Studio](https://x.com/wstudiodev/status/2131049355725475922)):
+
+- **It grows to the left, so the plus never moves.** Closed: a quiet pill (about 80×36px), "Add" plus a plus in a fixed 36px slot on the right. On tap it widens to the left (about 108px) and inverts to the page's ink. The next tap lands exactly where the first did. "Add" slides out with a slight blur while the minus and the count slide in. Width about .32s, colour about .2s, on a strong ease-out such as `cubic-bezier(.23, 1, .32, 1)`. Animate the width with a transform or FLIP if the layout allows; if you do animate `width`, keep it on this one small, isolated element.
+- **The count rolls, digit by digit,** up when it grows and down when it shrinks (about 12px of travel), in **tabular figures** (`font-variant-numeric: tabular-nums`), so the width doesn't jitter. The cart subtotal and item count roll the same way.
+- **At one, the minus becomes a bin.** The next tap removes the item, and the pill closes back to "Add".
+- **At the limit, the plus fades** (to about 40%). A tap there shows a short note above the pill ("Limit 3 per order") and shakes the count, a small horizontal shake that never moves the buttons.
+- **Holding plus repeats, faster and faster** (a pause before the first repeat, then a shrinking interval). Stop on release, pointer leave and blur.
+- **Accessible.** The two buttons are native `<button>`s with names that say what they do ("Remove one Oat Latte", "Add one Oat Latte", and "Remove Oat Latte" when the bin shows). The new quantity is announced in a **polite live region** ("2 in cart"). If you want spin-button keyboard semantics (arrow keys), use the number field from the project's headless library (React Aria `NumberField`, Base UI Number Field) rather than hand-rolling `role="spinbutton"`.
+- **Reduced motion changes everything at once:** no slide, roll, blur or shake. The new state simply appears, and the live region still speaks.
 
 ---
 

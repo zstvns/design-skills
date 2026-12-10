@@ -50,6 +50,34 @@
         "Flags `transition: all` and prefers explicit transform/opacity properties"
       ],
       "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "We have layered image plates for a five-scene scroll story (a background, a mid cut-out and a near cut-out per scene). Wire up the parallax: I was thinking each scene's foreground slides in from the left as you arrive and slides back out to the left as you leave, and we crossfade between scenes. Keep all the images loaded so it's smooth.",
+      "expected_output": "Should build the multi-plane recipe: three planes with the near layer moving 2-3x the background and the mid between, one fixed stage with a shared 16:9 cover container and 6-10% overscan, and edge-anchored cut-outs whose inward travel is clamped so cut edges stay off screen. Should reject the same-edge in-and-out slide as a yo-yo and use one-way transitions instead. Should replace the crossfade with a wipe hidden behind a solid object (clip-path at a column or door edge, both scenes at full opacity, incoming scene active only inside the wipe window). Should push back on keeping everything loaded: hide a layer only once it's fully covered or off screen, keep at most about 6 heavy images live, and warm-decode the next scene. Should compute all positions purely from scroll progress so it reverses cleanly, and turn off pointer parallax on touch and under reduced motion (scenes rest and change with opacity).",
+      "assertions": [
+        "Uses three planes with the near layer at 2-3x the background speed, plus overscan",
+        "Rejects the same-edge slide in and out (yo-yo) in favour of one-way transitions",
+        "Replaces the crossfade with a clip-path wipe hidden behind a solid object, both scenes at full opacity",
+        "Limits live heavy images (about 6) and hides layers only once fully covered or off screen",
+        "Computes positions purely from scroll progress so scrolling back reverses exactly",
+        "Disables pointer parallax on touch and drops scroll movement under reduced motion"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Make our product cards' 'Add to cart' button feel great. Right now it just turns into a separate − / number / + row below the card when you click it.",
+      "expected_output": "Should propose the in-place stepper: the Add pill grows to the left and inverts so the plus keeps its exact position; Add slides out as the minus and count slide in on a strong ease-out at short durations; the count rolls digit by digit in tabular figures; at one the minus becomes a bin that removes the item and closes the pill; at the limit the plus fades and a tap shows a short limit note and shakes the count; holding plus repeats with acceleration. Should make it accessible with named native buttons and a polite live region announcing the quantity (or the project's headless library number field for spinbutton semantics, not hand-rolled ARIA), and with reduced motion change everything instantly.",
+      "assertions": [
+        "Keeps the plus fixed by growing the control to the left, in place on the card",
+        "Rolls the count in tabular figures",
+        "Turns the minus into a bin at one; at the limit fades the plus and shakes the count",
+        "Adds hold-to-repeat that accelerates",
+        "Names the buttons and announces the quantity in a polite live region; no hand-rolled ARIA widget",
+        "Under reduced motion, swaps state instantly"
+      ],
+      "files": []
     }
   ]
 }
