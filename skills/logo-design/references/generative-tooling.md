@@ -35,17 +35,17 @@ Content-Type: application/json
 
 ## Raster to SVG — vectorizing a generated sketch
 
-**No chat image model gives you a master logo file, and that includes the ones that now say "SVG".** ChatGPT's image model outputs raster files (PNG, JPEG, WebP). Gemini's Nano Banana 3 (December 2026) can return an SVG, but per Google's docs it is a *layered* SVG: **embedded raster image layers (base64 PNG/JPEG, capped at 2K) plus live `<text>`**, with a flattened PNG preview. It contains no constructed paths ([Google Cloud docs: editable layered SVGs](https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering)). Its "transparent logo" is a raster PNG with an alpha channel. Neither is a master logo file:
+**No chat image model gives you a master logo file, and that includes the ones that now say "SVG".** ChatGPT's image model outputs raster files (PNG, JPEG, WebP). Gemini's Nano Banana 3 (December 2026) can return an SVG, but per Google's docs it is a *layered* SVG: **embedded raster image layers (base64 PNG/JPEG, capped at 2K) plus live `<text>`**, with a flattened PNG preview. Google describes the output as image layers plus live text. The same page says 'vector text and shapes scale to any size', so some vector shapes may be present ([Google Cloud docs: editable layered SVGs](https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering)). Its "transparent logo" is a raster PNG with an alpha channel. Neither is a master logo file:
 
 - **The mark** inside that SVG is still pixels. Scaled up it blurs, and it can't be recoloured per path or checked node by node. Treat it like any raster sketch: trace it with Arrow or a tracer (below), then run construction ([logo-construction.md](logo-construction.md)).
 - **The wordmark** in it is live `<text>` that re-renders in whatever font the viewer has, or a raster of generated letters. The wordmark is always set in the licensed face and outlined ([Outlining the wordmark](#outlining-the-wordmark)).
 - Any chat model will also *write* SVG code if asked, but that's an LLM typing `<path>` coordinates, the hand-drawn failure this reference opens with.
 
-So a raster or layered-SVG sketch from any of them is a fine starting point, and the vector has to come from a tracer. Before treating any "SVG" as vector, open it: an `<image href="data:image/png;base64,…">` inside means it's raster. Options, best fit first. **Arrow is the quality bar**, wherever the operator reaches it:
+So a raster or layered-SVG sketch from any of them can be used as a starting point for tracing, labeled as a sketch. It is never a brand reference, never filed in .agents/assets/logo/, and the vector has to come from a tracer. Before treating any "SVG" as vector, open it: an `<image href="data:image/png;base64,…">` inside means it's raster. Options, best fit first. **Arrow is the quality bar**, wherever the operator reaches it:
 
 | Path | Needs | Notes |
 |---|---|---|
-| **Quiver vectorize** | `QUIVER_API_KEY` | `POST https://api.quiver.ai/v1/svgs/vectorizations` with `{ "model": "arrow-2", "image": { "url": "…" } }` (or `{ "base64": "…" }`; png/jpeg/webp, ≤4096px); options include `auto_crop` and `target_size`. Returns `data[].svg`. A generative model, not a pixel tracer (it takes `reasoning_effort`), so it interprets as well as traces — compare the result against the sketch. |
+| **Quiver vectorize** | `QUIVER_API_KEY` | `POST https://api.quiver.ai/v1/svgs/vectorizations` with `{ "model": "arrow-2", "image": { "url": "…" } }` (or `{ "base64": "…" }`; png/jpeg/webp, ≤4096px; use base64 for unreleased work, never a public URL); options include `auto_crop` and `target_size`. Returns `data[].svg`. A generative model, not a pixel tracer (it takes `reasoning_effort`), so it interprets as well as traces — compare the result against the sketch. |
 | **Arrow inside Flora or Paper** | A Flora or Paper account | The same Arrow models through a tool the operator may already pay for — vectorize the sketch on the canvas. In Flora, use the Arrow vectorize model (via MCP when connected). |
 | **Adobe MCP** (`image_vectorize`) | Adobe connected | Image → vector through the connected Adobe account, alongside its background-removal and cleanup tools. |
 | **Potrace, locally** | Claude Code + `brew install potrace` (and ImageMagick) | Free and offline. Single-color only — trace each color of a multi-color mark separately. `magick sketch.png -colorspace gray -threshold 50% sketch.pbm && potrace sketch.pbm -s -o sketch.svg`; tune `-t` (speckle size) and `-a` (corner smoothness). |
@@ -56,6 +56,8 @@ So a raster or layered-SVG sketch from any of them is a fine starting point, and
 
 - **Trace output is still a wireframe.** It reproduces the sketch's wobble faithfully. Count the nodes, check curve tension at display size, and hand it to construction ([logo-construction.md](logo-construction.md)) before it's a resolved mark.
 - **Never trace the wordmark.** Set it in the licensed face and outline it (below).
+
+Never upload a client's existing or locked logo to an image model to "get an SVG" or a transparent version; use the locked files. A concept sketch goes to an outside model only if the client has agreed to that service, and never through a public URL. For tracing an unreleased sketch, prefer the local Potrace path.
 
 ## Outlining the wordmark
 
