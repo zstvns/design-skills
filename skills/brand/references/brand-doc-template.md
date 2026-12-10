@@ -34,6 +34,7 @@ Who this must feel right *to*. (If `.agents/product-marketing.md` exists, link i
 **They already find [X] beautiful / trustworthy / premium:**
 
 ## Visual System
+*Value tags:* `[eye]` = read by eye · `≈ [basis]` = a derived estimate (e.g. `≈ 40px, from cap height`). Use ≈ for estimates only, keep the tag on the value here, and list each tagged value in the asset inventory with its source. Rules from a reference, muse or competitor are labeled "Reference: [source]" and go under Muses, never here (see asset-intake.md → Rules that earn their place).
 
 ### Color
 | Role | Color | Value | Ramp (base +2 shades +2 tints) |

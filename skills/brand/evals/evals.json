@@ -249,6 +249,50 @@
         "Tells the user to replace the copy in Project knowledge"
       ],
       "files": []
+    },
+    {
+      "id": 18,
+      "prompt": "We want to match the look of a competitor's launch video, and all I have is the MP4 and a screenshot of their homepage (2880px wide, taken on a retina Mac; the page itself is 1440px). The hero on that page is a WebGL canvas, so there's nothing to read in the code. Pull the specifics for the brand intake. In the screenshot the big headline's capital letters are 56px tall, and the lines of the subhead sit 44px apart baseline to baseline.",
+      "expected_output": "Should measure from pixels rather than describe: divide by the capture scale (2880 vs 1440 = 2x, so cap height is 28px and baseline spacing 22px in CSS terms), estimate font size from cap height / 0.7 (about 40px, or cap height / 0.66 for a wide face), call the cap-height ratio a rule of thumb and record the derived size as ≈ [basis] (e.g. ≈ 40px, from cap height), and read line height as baseline to baseline (22px in CSS terms). Should treat the WebGL hero as an image to measure from stills and export video stills with ffmpeg at 10 fps, reading timing from frame counts while noting 10 fps resolves to 100 ms, so fast cuts or transitions can fall between stills and timing is ±100 ms; for a fast stretch, re-export at the source frame rate. Should show the palette in proportion to the share of the page each colour covers, and tag every value read by eye [eye] and every derived estimate ≈ [basis], listing each tagged value in the asset inventory with its source rather than recording it as exact. Because the source is a competitor, any rules drawn from it should be labeled 'Reference: [source]'; they are not the client's Visual System, and taking one on is a brand decision (brand lead, then the owner).",
+      "assertions": [
+        "Divides by the 2x capture scale before computing sizes (cap height 28px, baseline spacing 22px)",
+        "Estimates font size from cap height divided by about 0.7 (about 40px CSS here) and records the derived size as ≈ [basis], calling the cap-height ratio a rule of thumb",
+        "Reads line height as baseline to baseline",
+        "Exports video stills with ffmpeg at 10 fps, reads timing from frame counts, and notes that 10 fps resolves to 100 ms (±100 ms; re-export fast stretches at the source frame rate)",
+        "Shows the palette in proportion to the share of the page each colour covers",
+        "Tags values read by eye [eye] and derived estimates ≈ [basis], and lists each tagged value in the asset inventory with its source",
+        "Labels anything drawn from the competitor as a reference, not the client's Visual System"
+      ],
+      "files": []
+    },
+    {
+      "id": 19,
+      "prompt": "From the intake of this reference site, write down the rules of its look for our brand.md so a builder can follow them. The site is dark, minimal, uses thin hairlines, tight headline tracking, and the hero image bleeds off the right edge. Give me the rules.",
+      "expected_output": "Should write 3-6 rules, one line each, each carrying a number (for example ink and ground values, headline weight/size/tracking, hairline opacity), keeping only rules a capable model told to 'make it look like this' would get wrong (odd weights, tracking values, tinted hairlines rather than grey) and cutting generic ones like 'clean' or 'modern'. Layout should be described as shares and relations (a text column as a percentage of width, the image bleeding off the right edge), never pixel coordinates, and tokens should be named by role (ground, ink, line, accent). Values that were not measured should be tagged [eye], and derived estimates ≈ [basis]. Because the source is a reference site rather than the client's own assets, the rules should be labeled 'Reference: [source]', and only the stealable cue goes under Muses or into the audit: they are never recorded as the client's Visual System, and taking one on is a brand decision for the brand lead (Balerion), then the owner (Zach). Intake rules never loosen the fixed core.",
+      "assertions": [
+        "Writes between 3 and 6 rules, one line each",
+        "Every rule carries a number",
+        "Cuts generic rules a model would follow anyway (clean, modern, whitespace)",
+        "Describes layout as shares and relations, not coordinates",
+        "Names tokens by role, not after the source",
+        "Tags unmeasured values [eye] and derived estimates ≈ [basis] rather than inventing exact ones",
+        "Labels the rules 'Reference: [source]' and puts only the stealable cue under Muses or in the audit, not the client's Visual System",
+        "Treats taking on a reference's rules as a brand decision (brand lead, then owner) and does not loosen the fixed core"
+      ],
+      "files": []
+    },
+    {
+      "id": 20,
+      "prompt": "Here's a 1920px-wide screenshot of the homepage of a brand we're onboarding (taken at 1x). The hero is a full-bleed <video> background, so I can't get at its styles. Give me the palette for the intake. I eyeballed it: dark navy ground, white text, one orange accent on the button. That should do, right?",
+      "expected_output": "Should not accept the eyeballed palette as exact. Should sample real pixel values and count pixels per colour, then present the palette as a strip proportional to how much of the page each colour covers (the navy ground dominant, white text smaller, the orange a sliver), with hex, role and where each appears. Any value that cannot be sampled should be marked as read by eye and listed in the asset inventory rather than recorded as exact in brand.md. Should treat the video hero as pixels to measure from stills and note what motion it can't see from one screenshot.",
+      "assertions": [
+        "Samples real pixel values instead of accepting the eyeballed palette as exact",
+        "Presents the palette in proportion to each colour's share of the page",
+        "Gives hex, role and where each colour appears",
+        "Flags any eyeballed value as approximate and keeps it out of brand.md as exact",
+        "Treats the video hero as pixels to measure from stills"
+      ],
+      "files": []
     }
   ]
 }
