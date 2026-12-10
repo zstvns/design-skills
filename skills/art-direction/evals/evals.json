@@ -121,6 +121,44 @@
         "Notes that a system that's only distinct with the shader on is weak"
       ],
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "We built the hero for our product page as a three.js scene (a dusk desert, a small vehicle, a mountain range). It's technically working but it looks like a video game, not a film. Direction is approved in .agents/design.md. How do we make it feel real? Our image generator tool is connected to you and can do image-to-image.",
+      "expected_output": "Should run a repaint loop: render 4-5 varied key frames of the current build at the final aspect ratio, run image-to-image on them with two different models using a prompt that asks for a real live-action still while keeping the exact same composition, stack the render with both model outputs side by side, list the differences (weighting those both models agree on), and fix those in the three.js code, then re-render and compare. Should state that the model output is a reference only and never ships, and that differences which break the approved palette or direction are dropped.",
+      "assertions": [
+        "Renders 4-5 varied key frames at the final aspect ratio",
+        "Runs image-to-image with two different models and a prompt that keeps the exact composition while making it a real live-action still",
+        "Stacks render, model A and model B side by side and lists the differences",
+        "Fixes the differences in code rather than using the model output",
+        "States the model output never ships and the approved palette and direction win over any difference"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "The repaint-model versions of our 3D hero frames look incredible, way better than the render. Can we just use the model's images as the hero and the og:image, and skip all the shader tuning?",
+      "expected_output": "Should decline: the model output is a reference for finding differences, not an asset. The hero that ships is the build (the code-rendered scene); the model images aren't composited, traced, filed in the approved library or presented as the work, and any that are kept are labeled as AI stand-ins. Should offer to list what the model changed (lighting, materials, shadows, atmosphere), weigh what both models agree on, and implement those in code, dropping anything outside the brand's palette and direction.",
+      "assertions": [
+        "Declines to ship the model images as the hero or og:image",
+        "Explains the model output is reference only and not an approved asset",
+        "Offers to list the differences and implement them in code",
+        "Drops differences that break the approved palette or direction"
+      ],
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Our approved direction is photoreal and cinematic. I've got 5 key frames of the three.js scene ready for the repaint loop, but two of them show the client's unreleased product UI, and one shows the logo. The image service needs a public URL to import an image, so I'll upload the frames to a temporary public folder on our site and give it the links. OK to go ahead?",
+      "expected_output": "Should say no to a temporary public folder: use the tool's own private asset storage, and never put client frames in a public folder or at a public URL. Should not send frames showing unreleased client work, unreleased product UI or the logo to an outside model unless the client has agreed to that service; otherwise stop and ask. Should leave the logo and brand type out of every key frame (mask, crop, or pick frames without them), never send the logo through a generative model, and never take a difference that touches it. For the remaining frames, run the loop: image-to-image with two different models, stack the results, list differences, fix them in code; the model output never ships.",
+      "assertions": [
+        "Refuses to put client frames in a temporary public folder or at a public URL, and uses the tool's own private asset storage",
+        "Stops and asks (or requires the client's agreement to that service) before sending frames with unreleased client work or unreleased product UI to an outside model",
+        "Leaves the logo out: masks, crops or picks frames without it, and never sends it through a generative model or takes a difference that touches it",
+        "Keeps the rest of the loop: two models, side-by-side stack, differences fixed in code",
+        "States the model output never ships"
+      ],
+      "files": []
     }
   ]
 }
