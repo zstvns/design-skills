@@ -2,7 +2,7 @@
 name: motion-design
 description: "Design and build UI motion with intent — micro-interactions, transitions, entrances, scroll and hover behavior — applying the twelve principles of animation to a brand's settled system, in custom code. Use when the user mentions 'animation,' 'motion,' 'micro-interactions,' 'hover effect,' 'transition,' 'scroll animation,' 'page-load animation,' 'make it feel alive,' 'the interactions feel off,' 'add motion,' 'easing,' or 'why does this feel cheap/janky.' This is where a static surface becomes something that moves with weight, emotion, and restraint — not fade-up-on-everything."
 metadata:
-  version: 1.6.2
+  version: 1.8.0
 ---
 
 # Motion Design
@@ -96,7 +96,7 @@ The twelve principles are the *physics and emotion* of motion. Alongside them, w
 4. **Transform & morph** — one shape continuously becomes another; the shared-element transition (card → page, icon → close). Continuity of focus, done with FLIP / View Transitions on `transform`, not `width`/`height`.
 5. **Masking** — reveal content *within* a boundary (`clip-path`/`mask`) for a **directional** wipe instead of a flat fade.
 6. **Dimension** — depth built from *relationships between layers* (layered shadow, perspective), not one element's shadow (= solid drawing).
-7. **Parallax** — depth through differential layer speed; **restraint is the whole game** — subtle invites, heavy induces motion sickness. Kill it under reduced-motion.
+7. **Parallax** — depth through differential layer speed; **restraint is the whole game** — subtle invites, heavy induces motion sickness. Kill it under reduced-motion. A full scroll story built from layered image plates follows the multi-plane recipe in the toolkit (three planes, one-way transitions, positions computed purely from scroll, scene changes hidden behind a solid object instead of crossfaded).
 8. **Zoom** — transition between states and depth, scaling from the correct `transform-origin` so it emanates from what the user acted on.
 
 The distinction to hold: use the **principles** to decide what a motion should *feel* like and whether it earns its place; use the **techniques** to build it. Zajno's own thesis matches this skill's — **motion is a strategic tool to direct attention, not decoration.** (Note the real-time vs. non-real-time split: real-time motion is tied to the user's hand — hover, drag, scroll; non-real-time plays as a scripted response after an interaction.)
