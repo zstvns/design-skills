@@ -2,7 +2,7 @@
 name: web-design
 description: "Apply a brand's defined visual system to a real, conversion-focused website — designing and building it in custom code, with real copy given its proper emphasis. Use when the user mentions 'website design,' 'design my site,' 'build a landing page,' 'homepage,' 'marketing site,' 'product page,' 'pricing page,' 'redesign our website,' 'hero section,' or wants to ship a site. This is where the approved identity becomes a live, shipped surface — not a mockup, working code."
 metadata:
-  version: 1.14.0
+  version: 1.19.0
 ---
 
 # Web Design
@@ -109,7 +109,7 @@ The build is faster and the rhythm richer when you lean on real tools — but **
 - **Relume MCP** *(preferred accelerator, when connected)* — generate the **sitemap** (top-level and parent/child pages), **wireframe** from its component library (which varies layouts and seeds rhythm), and a **style guide** whose base color auto-expands to 5-stop tints and sets the single always-CTA color — all of which ports into the build. Group pages by shared format (all solution pages one structure, varied content).
 - **`frontend-design` skill** — when Relume isn't available, for distinctive, production-grade frontend.
 - **Claude Design** — optional canvas exploration with the published system, handed off to Claude Code; the handoff is a starting point for the custom build, not the build.
-- **`web-design-guidelines`** — the UX/UI + accessibility compliance pass.
+- **Interface guidelines review** — the line-by-line UX/UI pass on the built page (focus, forms, loading, URLs, numbers, touch), file-and-line findings: [references/interface-guidelines.md](references/interface-guidelines.md), adapted from Vercel's Web Interface Guidelines (MIT). The `web-design-guidelines` skill runs the original list when installed; brand voice still beats Vercel's copy preferences.
 - **Mobbin / Refero MCP** — pattern intake: study how strong sites solve a section before you build it.
 - **Reference-site intake** — pull in the popular sites the client admires; name what to steal and what to avoid.
 - **GSAP** *(preferred for real motion — free, all plugins)* — timeline-based choreography, **ScrollTrigger** (scroll sequences + pinning), **SplitText** (staggered text reveals), **Flip** (shared-element transitions). Use CSS for simple states; use GSAP when the sequence is complex or must be genuinely smooth. See the Motion section above and `motion-design`.
