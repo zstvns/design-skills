@@ -48,14 +48,14 @@
     },
     {
       "id": 4,
-      "prompt": "We launch our invoicing app for freelancers next month. The brand and design docs are in .agents/. Let's start on the launch film.",
-      "expected_output": "Should run discovery first, then pull 2-3 similar launch films before the interview's second round. For each reference it should note the technique (for example UI animation or kinetic type), the length, and why it fits, and record the links in the film's brief.md. It should use the references to name the Round 2 options (how scenes connect, how words appear) with a recommendation first. It should say that references set technique and pacing only, are not copied shot for shot, and that the brand tokens and locked logo win. It should be honest about what it could actually see of each film.",
+      "prompt": "Our film has a WebGL hero scene with a moving light and motion blur. Stills of every key frame look great and the master is rendered. What else should I check before I publish? Also the 'film grain' variant we set at build time doesn't seem to do anything, so I'm about to crank its strength way up.",
+      "expected_output": "Should go beyond stills: render stepped frame sequences at real frame timing (one real frame step apart) to catch halos, ghost edges, flicker and motion-blur artifacts; run a brightness scan every 0.2 s at low resolution, printing mean RGB per frame, and look for sudden steps that mean lighting jumps; confirm before rendering or publishing that the build is the approved version and that the look and version settings substituted at build time actually appear in the built output (dist/), because unknown keys silently fall back to another look. For the grain that does nothing, should paint the effect's mask in false colour before tuning numbers, rather than cranking the strength.",
       "assertions": [
-        "Pulls 2-3 similar launch films after discovery and before Round 2 of the interview",
-        "Notes each reference's technique, length and why it fits, and puts the links in brief.md",
-        "Uses the references to name the Round 2 options, recommending one first",
-        "States references set technique and pacing only, not shot-for-shot copying, and that brand tokens win",
-        "Does not claim to have watched a film or describe frames it could not see"
+        "Checks stepped frame sequences at real frame timing, not only stills",
+        "Runs a brightness scan about every 0.2 s to find sudden lighting jumps",
+        "Confirms the shipped build is the approved one and checks build-time settings in dist/ before rendering or publishing",
+        "Paints the effect's mask in false colour before tuning the grain number",
+        "Does not just raise the grain strength"
       ],
       "files": []
     },
@@ -69,6 +69,19 @@
         "Declines the glowing logo burst as outside the brand's allowed logo motion",
         "Records the reference in brief.md with technique, length and why it fits",
         "Continues with the interview and beat sheet instead of building from the reference"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "We launch our invoicing app for freelancers next month. The brand and design docs are in .agents/. Let's start on the launch film.",
+      "expected_output": "Should run discovery first, then pull 2-3 similar launch films before the interview's second round. For each reference it should note the technique (for example UI animation or kinetic type), the length, and why it fits, and record the links in the film's brief.md. It should use the references to name the Round 2 options (how scenes connect, how words appear) with a recommendation first. It should say that references set technique and pacing only, are not copied shot for shot, and that the brand tokens and locked logo win. It should be honest about what it could actually see of each film.",
+      "assertions": [
+        "Pulls 2-3 similar launch films after discovery and before Round 2 of the interview",
+        "Notes each reference's technique, length and why it fits, and puts the links in brief.md",
+        "Uses the references to name the Round 2 options, recommending one first",
+        "States references set technique and pacing only, not shot-for-shot copying, and that brand tokens win",
+        "Does not claim to have watched a film or describe frames it could not see"
       ],
       "files": []
     }
