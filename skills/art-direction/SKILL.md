@@ -2,7 +2,7 @@
 name: art-direction
 description: "Turn the creative direction into the brand's actual imagery — photography, illustration, iconography, and pattern & texture, and how they combine. Implies each style from the brand strategy, finds real reference images on the web that fit the mood, writes a spec tight enough that two people would converge on it, then produces assets with whatever the operator has (ChatGPT or Gemini prompt packs, a connected generator like Flora, or treated free stock), reviews every result against the spec, and files an approved library. Use while building creative-direction stylescapes, whenever a page or piece needs on-brand imagery, or when the user mentions 'art direction,' 'photo style,' 'photography direction,' 'illustration style,' 'test our illustration style,' 'icon style,' 'image style,' 'find reference photos,' 'mood images,' 'what should our photos look like,' 'generate brand images,' 'ChatGPT image prompts,' 'make our images on-brand,' 'pattern,' 'texture,' 'which image generator,' or 'retouch in Photoshop.'"
 metadata:
-  version: 1.3.0
+  version: 1.4.0
 ---
 
 # Art Direction
@@ -79,7 +79,7 @@ Choose **3–6 anchor images per class** — the best embodiments of the spec, f
 
 ## Step 6 — Produce, by Tier
 
-Read the Toolkit and take the most capable path available. Full playbooks — the ChatGPT Project / Gemini Gem primer, prompt anatomy per class, edit-first iteration, and connected-tool notes: [references/generation.md](references/generation.md).
+Read the Toolkit and take the most capable path available. Full playbooks — the ChatGPT Project / Gemini Gem primer, prompt anatomy per class, edit-first iteration, and connected-tool notes: [references/generation.md](references/generation.md). For a visual built in code that reads as CG, and only when the approved direction is photoreal or cinematic (never on frames showing the logo or end card), use its **repaint loop**: image-to-image on key frames with two models, list the differences, fix them in code; the model output never ships.
 
 - **Tier 2 — a generator connected to you** (Flora by default; Krea, Higgsfield, ComfyUI, and other node canvases): generate directly, anchors attached as style references. Where the tool can train a style model on the anchors, do it once the anchor set is approved — it's the strongest consistency lever there is. One briefing and curation method covers every node canvas, plus per-tool notes, free tiers, and costs: [references/node-generators.md](references/node-generators.md). Finishing in Photoshop, layout handoff to InDesign, and motion in Premiere or After Effects: [references/adobe-mcps.md](references/adobe-mcps.md).
 - **Tier 1 — a generator the operator runs** (ChatGPT, Gemini, Midjourney): write a **primer** — one block of instructions for a ChatGPT Project or Gemini Gem that carries the whole spec — so each request becomes one line plus 2–3 attached anchors. Save the primer and every prompt pack to `.agents/assets/imagery/prompts.md` for reuse. The operator saves results to `.agents/assets/imagery/inbox/`; you take it from there.
