@@ -94,6 +94,7 @@ Not run for these notes: no API key was used and nothing was signed up for. Ever
 | Price: $0.034 per image at 1K in Gemini for business; API image output $30 per 1M tokens (~$0.034 at 1K) | V | cloud.google.com blog · aistudio.google.com (above) |
 | Integrations in Adobe, Comfy, Unreal Engine and Figma Weave (outside this stack) "rolling out" | U — announced only, not seen working in those tools | blog.google (above) |
 
+## Adobe MCPs
 
 | Claim | Status | Source |
 |---|---|---|
