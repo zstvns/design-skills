@@ -32,6 +32,20 @@ To dramatize a before/after or old/new comparison, don't reach for a new "negati
 - **Left-align by default.** Section headers and content align left; reserve centering for genuinely centered blocks (a hero of one centered statement, a video, a testimonial). Centering *everything* is a tell.
 - **One container width.** The nav aligns to the same content container as everything below it — no stray gutter mismatch between the header and the page.
 
+### Edge Lines (measured)
+
+Alignment done by eye drifts 2–4px per panel, and nobody can say which edge was meant. Name each container's lines first, then measure the page against them.
+
+- **One text line, at most one box line, per container.** The **text line** is where labels, headings, values and bare icons start. The **box line** is where filled or bordered controls sit (buttons, inputs, selects, chips). Inset the box so its *label* lands on the text line: box line = text line − the box's horizontal padding. With a 16px text line and 8px button padding, the box sits at 8px and its label continues the column above it. Readers track text, not boxes.
+- **Sidebars and lists: icon column, then text line.** Icons sit on one column: left-aligned on the box line, or centered on one vertical line (pick one per list). Icons of different widths center on the column; never left-align them or the labels stagger. Labels start on one text line after the column. Section headers start on the icon column's edge, not on the label line. Nested items indent by exactly one column; never an arbitrary 12 or 20px.
+- **Trailing line.** The right-hand counterpart: badges, counts and trailing buttons end on one line, or center on one shared line when their widths differ. A toolbar above a table ends under the table's trailing edge.
+- **Edge or centered, never in between.** Every row is positioned off an edge or centered on a line. An item 3px off center and 5px off the edge reads as a mistake.
+- **Fix it in the container, not on the item.** Change the container's padding, or a shared inset variable (`--row-inset`) that rows and header both read, never a one-off `ml-[3px]` the next row won't inherit. Move the minority to where most rows already sit. If `.agents/design.md` records the project's edge lines, those are the target.
+- **Measure ink, not boxes.** Glyph bounds for text, the drawn shape for icons (a 20px glyph in a 24px viewBox sits 2px in), the box itself for filled controls. A transparent 1px border offsets its label by 1px.
+- **The pass:** every item within **1px** (the glyph's side bearing) of its line, at **1440px and 390px**, **with every overlay the page owns open**: menus, selects, popovers, dialogs, sheets, the command palette. Measure with real data; empty states hide the rows that misalign. Report what you could not reach.
+
+To measure, script `getBoundingClientRect` (and a `Range` for text) in the browser, or use [pritamux/gridlines](https://github.com/pritamux/gridlines) (MIT), which draws the guide lines and lists the misses. Rules above are adapted from its method; this skill does not bundle its probe.
+
 ## Progressive Disclosure
 
 Don't dump every detail at once. Build **layers of discovery**: a logo marquee that **pauses on hover and reveals the integration's name**, a card that expands, a detail that surfaces on interaction. Anything interactive should *look* interactive (hover cue, cursor, lift). An infinite marquee must loop **seamlessly** — never snap back to the start.

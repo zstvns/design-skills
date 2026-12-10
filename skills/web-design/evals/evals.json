@@ -104,6 +104,34 @@
         "Has one primary CTA"
       ],
       "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Our app sidebar looks off but I can't say why. The icons and labels seem to wobble, the \"Favorites\" section header doesn't line up with anything, and the \"+ New\" button sticks out to the left. Here's the CSS:\n\n.sidebar { padding: 0 12px; }\n.nav-item { display:flex; align-items:center; gap:10px; padding:6px 0; }\n.nav-item svg { width: 16px; height: 16px; }   /* the Inbox row uses a 20px svg */\n.section-title { padding-left: 20px; font-size: 11px; }\n.btn-new { margin-left: 3px; padding: 4px 8px; border:1px solid var(--border); }\n.nested { padding-left: 22px; }\n\nFix it.",
+      "expected_output": "Should name the container's lines rather than nudge by eye: an icon column (icons of different widths centered on it), one text line for the labels after the column, a box line for the bordered New button inset so its label lands on the text line (box line = text line minus the button's horizontal padding), and a trailing line. The Favorites header should start on the icon column's edge, nested items should indent by exactly one column rather than an arbitrary 22px, and the fix should live in the container's padding or a shared inset variable, not a one-off margin like margin-left: 3px. Should verify by measuring the rendered page, not by eye: ink positions within 1px at 1440px and 390px with overlays open.",
+      "assertions": [
+        "Names an icon column and a text line for the sidebar, with different icon widths centered on the column",
+        "Starts the section header on the icon column's edge, not on the label line",
+        "Insets the bordered button so its label lands on the text line (box line = text line minus the button's horizontal padding)",
+        "Indents nested items by exactly one column instead of an arbitrary value",
+        "Fixes in container padding or a shared inset variable, not a one-off margin on the item",
+        "Verifies by measuring within 1px at 1440 and 390px with overlays open"
+      ],
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "Do an alignment pass on our settings page and tell me when it's done. It has a left nav, a table with a toolbar, a row-actions dropdown menu, and a delete-confirmation dialog.",
+      "expected_output": "Should plan to measure rather than eyeball: name each container's text line, box line, icon column and trailing line (using any edge lines recorded in design.md first), measure ink positions (glyph bounds, drawn icon shapes) at 1440px and 390px with every overlay open, meaning the row-actions menu and the confirmation dialog as well as the page. Real data should be used since empty states hide misaligned rows. It should call the pass done only when every item is within 1px of its line, fix problems in container padding or shared insets rather than per item, re-measure after the fix, and report what was not covered.",
+      "assertions": [
+        "Measures ink positions with numbers (not by eye) against named lines",
+        "Measures at both 1440px and 390px",
+        "Opens the dropdown menu and the dialog and measures them too",
+        "Defines done as every item within 1px of its line, re-measured after the fix",
+        "Fixes in container padding or shared insets, not per item",
+        "Reports what was not covered"
+      ],
+      "files": []
     }
   ]
 }

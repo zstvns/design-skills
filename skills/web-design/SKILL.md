@@ -2,7 +2,7 @@
 name: web-design
 description: "Apply a brand's defined visual system to a real, conversion-focused website — designing and building it in custom code, with real copy given its proper emphasis. Use when the user mentions 'website design,' 'design my site,' 'build a landing page,' 'homepage,' 'marketing site,' 'product page,' 'pricing page,' 'redesign our website,' 'hero section,' or wants to ship a site. This is where the approved identity becomes a live, shipped surface — not a mockup, working code."
 metadata:
-  version: 1.14.0
+  version: 1.16.0
 ---
 
 # Web Design
@@ -136,6 +136,7 @@ Run your own build through the same gauntlet the audit runs — **adversarially,
 
   **Never mark Passed anything you could not fully test** — an unverified item is not a pass. Screen-reader flow is always Needs manual testing. What to check per item, how to test it on the rendered page, and the report format: [references/accessibility-report.md](references/accessibility-report.md). For the full interface/accessibility compliance pass, use `web-design-guidelines`.
 - **Motion check — watch it, don't screenshot it.** Static captures cannot audit motion. Play the page back: does the timing/easing match the brand's character, or did you default to a generic ease? Is anything on `linear`, queuing instead of overlapping, or janking on a layout property? Toggle `prefers-reduced-motion` and confirm the page is calm and usable.
+- **Edge-lines check — measure, don't eyeball.** Name each container's text line, box line, icon column and trailing line, then measure the rendered page at 1440 and 390px **with every overlay open** (menus, popovers, dialogs): every item within 1px of its line, fixed in the container's padding or a shared inset, never per item. → [references/craft-details.md](references/craft-details.md) → Alignment → Edge Lines (measured)
 - **Copy check.** Does the layout give the words their proper emphasis, or did the design bury the message?
 - **Agent parity.** AI agents and crawlers get the same page visitors see. No hidden text, no content swapped by user agent, user-writable content (reviews, CMS entries, form-fed text) sanitized before it's published, and the real content present in the server-rendered HTML — not only after client JS runs. View the raw HTML response with JS off and confirm the copy is there. (Principle: [agent security is product security](https://webflow.com/blog/agent-security-is-product-security).)
 
@@ -158,6 +159,7 @@ Run your own build through the same gauntlet the audit runs — **adversarially,
 - [ ] Columns top-aligned, content left-aligned by default (center only genuinely-centered blocks); each section demarcated (header + spacing) so repeated L-R rows don't blur into one
 - [ ] Headline size follows the content; contrast checked; no widows (headlines balanced); real photography pulled where imagery is called for
 - [ ] Craft floor met (rem/clamp, layered shadows, optical alignment, nested radii, distinct CTA states); global changes done systematically
+- [ ] **Edge lines measured** at 1440 and 390px with overlays open; every item within 1px of its container's text, box, icon-column or trailing line
 - [ ] Brand faces self-hosted as WOFF2 with `@font-face` and a preload on the critical cut — no production dependency on a third-party font stylesheet (see [references/craft-details.md](references/craft-details.md) and `creative-direction` → type-sources.md)
 - [ ] **Motion character taken from the brand** (playful ≠ premium; no house default); functional motion kept utilitarian and expressive/storytelling motion handed to `motion-design`
 - [ ] **Motion floor met** — named easing with `ease-out` as workhorse (no raw `linear`), UI transitions under ~300ms, press feedback, entrances overlap/stagger rather than queue, `transform`/`opacity` only, reveals hierarchical not uniform, `prefers-reduced-motion` honored
