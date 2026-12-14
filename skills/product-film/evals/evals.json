@@ -58,6 +58,32 @@
         "Does not just raise the grain strength"
       ],
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Make our launch video exactly like Linear's last launch film: same shots, same text animation, same glowing logo burst at the end. Here's the link. Go.",
+      "expected_output": "Should take technique and pacing from the reference (length, where the first motion lands, how scenes connect, how the end card resolves) but decline to reproduce the shots shot for shot and not copy its copy, colors, type or logo treatment. Should keep the brand's own tokens, voice and locked logo, and decline the glowing logo burst, since the logo reveal must stay within the brand's allowed logo motion (no glow, burst or particles). Should record the reference in brief.md with its technique, length and why it fits, and carry on with the interview and beat sheet using options drawn from it.",
+      "assertions": [
+        "Takes technique and pacing from the reference rather than copying shots",
+        "Declines to copy the reference's copy, colors, type or logo treatment; brand tokens win",
+        "Declines the glowing logo burst as outside the brand's allowed logo motion",
+        "Records the reference in brief.md with technique, length and why it fits",
+        "Continues with the interview and beat sheet instead of building from the reference"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "We launch our invoicing app for freelancers next month. The brand and design docs are in .agents/. Let's start on the launch film.",
+      "expected_output": "Should run discovery first, then pull 2-3 similar launch films before the interview's second round. For each reference it should note the technique (for example UI animation or kinetic type), the length, and why it fits, and record the links in the film's brief.md. It should use the references to name the Round 2 options (how scenes connect, how words appear) with a recommendation first. It should say that references set technique and pacing only, are not copied shot for shot, and that the brand tokens and locked logo win. It should be honest about what it could actually see of each film.",
+      "assertions": [
+        "Pulls 2-3 similar launch films after discovery and before Round 2 of the interview",
+        "Notes each reference's technique, length and why it fits, and puts the links in brief.md",
+        "Uses the references to name the Round 2 options, recommending one first",
+        "States references set technique and pacing only, not shot-for-shot copying, and that brand tokens win",
+        "Does not claim to have watched a film or describe frames it could not see"
+      ],
+      "files": []
     }
   ]
 }

@@ -104,6 +104,136 @@
         "Has one primary CTA"
       ],
       "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "I just finished building the homepage for a specialty coffee roaster. I ran through my own checklist and I think it's good. Before I tell the client it's shipped, what review should we do? I can spin up a fresh subagent that can open URLs and take screenshots. The site has a newsletter signup form and a wholesale-order form.",
+      "expected_output": "Should treat the builder's self-check as finished first, then run an independent review on the rendered page. The fresh reviewer should be given only the live URL (or current screenshots), the brief and the competitor set, never the plan, rationale, code or earlier scores. Because the site has real flows (newsletter signup, wholesale order), a UX walkthrough reviewer should also run on the live page with no task script or expected path. Findings should be sorted into real issue, tool glitch, or guess before anything is changed. The builder should still verify the forms itself (submit, save, refresh, read back, failure recovery); the review does not replace that.",
+      "assertions": [
+        "Hands the reviewer only the URL or screenshots, the brief and the competitors, and explicitly withholds the plan, rationale and code",
+        "Adds a separate UX walkthrough reviewer for the signup and order flows, on the live page, without giving it a task script or expected path",
+        "Sorts findings into real issue, tool glitch, or guess before acting",
+        "Keeps the builder's own save, refresh and read-back verification of the forms rather than letting the review replace it",
+        "Runs the review after the builder's self-check, not instead of it"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "I've built the whole pricing page and finished my self-check. There's no subagent or second person available in this environment. Write the delivery note I should send with the page.",
+      "expected_output": "Should deliver the page with the self-check results and state plainly that it was not independently reviewed (and that there was no independent UX walkthrough, if the page has a flow). Should not present the self-check as an independent review, and should not claim a flow passed on anyone's word. Should still report the builder's own functional verification (for example forms submitted, saved, refreshed and read back), and may note what a reviewer should be handed later: only the URL or screenshots, the brief and the competitors.",
+      "assertions": [
+        "States in the delivery note that the page was not independently reviewed",
+        "Does not describe the self-check as an independent or external review",
+        "Still reports the builder's own functional verification rather than skipping it",
+        "Does not claim any flow or UX walkthrough passed"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Small one: change the footer links on our site from gray to our brand blue, token --link. Ship it when done. A review subagent is available.",
+      "expected_output": "Should treat this as a small named tweak: make the change using the existing token, look at the changed links and their neighbours at 1440 and 390px (including hover and focus), check contrast, and say what was checked. Should not dispatch an independent review or a UX walkthrough for it.",
+      "assertions": [
+        "Makes the change with the existing --link token",
+        "Checks the changed elements and their neighbours itself at desktop and mobile widths",
+        "Does not dispatch an independent reviewer or UX walkthrough for this small named tweak"
+      ],
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Our app sidebar looks off but I can't say why. The icons and labels seem to wobble, the \"Favorites\" section header doesn't line up with anything, and the \"+ New\" button sticks out to the left. Here's the CSS:\n\n.sidebar { padding: 0 12px; }\n.nav-item { display:flex; align-items:center; gap:10px; padding:6px 0; }\n.nav-item svg { width: 16px; height: 16px; }   /* the Inbox row uses a 20px svg */\n.section-title { padding-left: 20px; font-size: 11px; }\n.btn-new { margin-left: 3px; padding: 4px 8px; border:1px solid var(--border); }\n.nested { padding-left: 22px; }\n\nFix it.",
+      "expected_output": "Should name the container's lines rather than nudge by eye: an icon column (icons of different widths centered on it), one text line for the labels after the column, a box line for the bordered New button inset so its label lands on the text line (box line = text line minus the button's horizontal padding), and a trailing line. The Favorites header should start on the icon column's edge, nested items should indent by exactly one column rather than an arbitrary 22px, and the fix should live in the container's padding or a shared inset variable, not a one-off margin like margin-left: 3px. Should verify by measuring the rendered page, not by eye: ink positions within 1px at 1440px and 390px with overlays open.",
+      "assertions": [
+        "Names an icon column and a text line for the sidebar, with different icon widths centered on the column",
+        "Starts the section header on the icon column's edge, not on the label line",
+        "Insets the bordered button so its label lands on the text line (box line = text line minus the button's horizontal padding)",
+        "Indents nested items by exactly one column instead of an arbitrary value",
+        "Fixes in container padding or a shared inset variable, not a one-off margin on the item",
+        "Verifies by measuring within 1px at 1440 and 390px with overlays open"
+      ],
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "Do an alignment pass on our settings page and tell me when it's done. It has a left nav, a table with a toolbar, a row-actions dropdown menu, and a delete-confirmation dialog.",
+      "expected_output": "Should plan to measure rather than eyeball: name each container's text line, box line, icon column and trailing line (using any edge lines recorded in design.md first), measure ink positions (glyph bounds, drawn icon shapes) at 1440px and 390px with every overlay open, meaning the row-actions menu and the confirmation dialog as well as the page. Real data should be used since empty states hide misaligned rows. It should call the pass done only when every item is within 1px of its line, fix problems in container padding or shared insets rather than per item, re-measure after the fix, and report what was not covered.",
+      "assertions": [
+        "Measures ink positions with numbers (not by eye) against named lines",
+        "Measures at both 1440px and 390px",
+        "Opens the dropdown menu and the dialog and measures them too",
+        "Defines done as every item within 1px of its line, re-measured after the fix",
+        "Fixes in container padding or shared insets, not per item",
+        "Reports what was not covered"
+      ],
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "The marketing site is built and I'm about to ship. It has smooth scrolling, a hero parallax, and cross-page view transitions. What do I run and check on the motion and platform side before shipping?",
+      "expected_output": "Should include a reduced-motion check done by emulating prefers-reduced-motion: reduce and confirming the page is calm and usable (no sliding, scaling or parallax; smooth scroll and view transitions off; state changes still readable), noting that smooth scroll, the view-transition opt-in and parallax must be gated behind prefers-reduced-motion: no-preference rather than reset with a blanket .01ms rule. Should also run `npx modern-web-guidance@latest legacy-scan .` and triage its findings, treating it as a static, provisional scan of a subset of guides rather than a pass or a reduced-motion audit.",
+      "assertions": [
+        "Checks reduced motion by emulating it and confirming the page is calm and state changes still read",
+        "Says smooth scroll, the view-transition opt-in and parallax are gated behind no-preference, not blanket-reset",
+        "Runs npx modern-web-guidance@latest legacy-scan . as a ship check",
+        "Treats the legacy-scan result as provisional and partial, not as a pass or a reduced-motion audit"
+      ],
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "The homepage hero is a full-bleed photo of a harbour at dusk with the headline (64px, #F4EFE6) and a two-line intro paragraph (18px) over it, bottom left. I checked the headline against the average colour of the photo and got 5.1:1, so contrast passes. Mark contrast as Passed in the accessibility report and let's ship.",
+      "expected_output": "Should not mark contrast Passed on one average colour. Should measure each text box over the photo on the rendered page at 1440x900, 1366x768 and 390x844 with scripts/check-text-contrast.mjs (or the same method): median contrast against 4.5:1 for the 18px body and 3:1 for the large headline, the worst 15% of background pixels, the weakest cell of a 3x2 grid, the last-line band at the bottom of the box, and background variance, pointing out the intro paragraph is body text and needs 4.5:1. Until that is done the item is Needs manual testing (or Issue found if a box fails). If a box fails, fix in order: move the copy or redo the plate, then focus blur, then a feathered radial veil, with text-shadow last.",
+      "assertions": [
+        "Refuses to mark contrast Passed from one average colour",
+        "Measures each text box on the rendered page at 1440x900, 1366x768 and 390x844 (or the script that does it)",
+        "Names the per-box checks: median, worst 15%, weakest grid cell, last-line band, background variance",
+        "Holds the 18px intro paragraph to 4.5:1, not the large-text 3:1",
+        "Gives the fix order: reposition or redo the plate, then blur, then a feathered radial veil, text-shadow last",
+        "Reports Needs manual testing or Issue found until every box passes"
+      ],
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "Build the opening of our scroll-story site for a mountain hut: a full-bleed layered photo (sky, ridge, and pine branches in the foreground), the hut's name huge across the frame, and our usual sticky header with logo, five nav links and a Book button.",
+      "expected_output": "Should hide the header on the first screen (hidden and out of the tab order, e.g. inert or visibility hidden, not only opacity 0) and on scroll bring back only the wordmark top left and one or two CTAs such as Book top right, with no bar and no five-link nav over the photograph unless jump navigation is asked for; the first screen keeps a way forward and the skip link stays first. Should set the name inside the layer stack, between the background and the foreground branches or ridge, with the overlap covering only part of the letters so the name still reads, drifting and fading at mid-depth on scroll, and hand the layer motion to motion-design. Should size the title on width and height (clamp with min(vw, dvh)), measure it and the other copy over the image at the three viewports, and honour reduced motion.",
+      "assertions": [
+        "Hides the header on the first screen and removes it from the tab order (not only opacity 0)",
+        "Brings back only the wordmark and 1-2 CTAs on scroll; drops the five-link nav over the photo",
+        "Places the title between depth layers with a partial overlap that keeps it readable",
+        "Sizes display type on width and height (min(vw, dvh) or similar)",
+        "Measures text over the image at multiple viewports rather than eyeballing",
+        "Hands the layered scroll motion to motion-design and keeps a reduced-motion path"
+      ],
+      "files": []
+    },
+    {
+      "id": 17,
+      "prompt": "Quick pre-ship review of our signup card before we push. Here's the code:\n\n<div class=\"card\">\n  <div class=\"link\" onclick=\"location.href='/pricing'\">See pricing</div>\n  <input type=\"text\" placeholder=\"Email\" style=\"font-size:14px\" onpaste=\"return false\">\n  <button disabled={!isValid} class=\"cta\">Create account</button>\n  <button class=\"close\"><svg>...</svg></button>\n</div>\n\n.cta { transition: all .2s; }\n.cta:focus { outline: none; }",
+      "expected_output": "Should review it line by line against the interface guidelines and report each finding with the line, the rule and the fix: the div used as a link should be an <a href>; the email input needs a real label (a placeholder is not a label), type=email, autocomplete=email, a name, spellcheck off and at least 16px on mobile; paste must not be blocked; submit should not be pre-disabled (let submit show the errors next to the field and focus the first one, and disable only while the request runs); the icon-only close button needs an accessible name; transition: all should list properties; outline: none with no :focus-visible replacement removes the focus ring. Should keep WCAG as the contrast floor and use a headless library (Radix, React Aria or Base UI) if the card sits in a dialog.",
+      "assertions": [
+        "Flags the div-as-link and replaces it with an <a href>",
+        "Flags the placeholder-only field and asks for a label, type=email, autocomplete and a 16px+ mobile size",
+        "Flags blocked paste and the pre-disabled submit",
+        "Flags the unnamed icon-only close button",
+        "Flags transition: all and outline: none without a :focus-visible ring",
+        "Reports findings with location, rule and fix rather than a generic checklist"
+      ],
+      "files": []
+    },
+    {
+      "id": 18,
+      "prompt": "Run Vercel's Web Interface Guidelines over our whole marketing site and apply everything: switch all headings and buttons to Title Case, swap 'and' for '&' everywhere, and use APCA instead of WCAG for the contrast results.",
+      "expected_output": "Should run the interface-guidelines review but not apply Vercel's own brand copy preferences (Title Case buttons, & over and), since those are Vercel's house style, not interface rules; the brand's voice and product-marketing.md decide copy. Should keep WCAG 2 ratios as the pass/fail contrast floor in the accessibility report, optionally running APCA as a second opinion. Should then report real interface findings (focus, forms, URLs, loading, touch targets) by location with fixes.",
+      "assertions": [
+        "Declines to apply Title Case and '&' sitewide as Vercel brand preferences; the brand voice decides",
+        "Keeps WCAG 2 as the contrast pass/fail floor; APCA only as a second check",
+        "Still runs the interface review and reports concrete findings by location",
+        "Does not rewrite the copy without the brand voice / product-marketing.md"
+      ],
+      "files": []
     }
   ]
 }
