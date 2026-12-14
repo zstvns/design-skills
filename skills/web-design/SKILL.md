@@ -2,7 +2,7 @@
 name: web-design
 description: "Apply a brand's defined visual system to a real, conversion-focused website — designing and building it in custom code, with real copy given its proper emphasis. Use when the user mentions 'website design,' 'design my site,' 'build a landing page,' 'homepage,' 'marketing site,' 'product page,' 'pricing page,' 'redesign our website,' 'hero section,' or wants to ship a site. This is where the approved identity becomes a live, shipped surface — not a mockup, working code."
 metadata:
-  version: 1.14.0
+  version: 1.19.0
 ---
 
 # Web Design
@@ -96,9 +96,9 @@ These are the `motion-design` rules that matter most on a marketing site — app
 - **Entrances overlap and stagger; they never queue.** Grouped elements share timing and offset by small delays (~40–80ms) rather than each waiting for the last to finish. This one move is most of the distance between "fine" and "expensive."
 - **Animate `transform` and `opacity` only.** Animating `width`/`height`/`top`/`left`/`box-shadow` triggers layout or paint and janks — and that jank reads as a cheap build.
 - **Reveals are hierarchical, not uniform.** Fade-up on every element identically is a named slop trope ([references/web-slop.md](references/web-slop.md)) — the failure is the *sameness*, not the amount. Reveal what carries the message; leave the rest still.
-- **`prefers-reduced-motion` is non-negotiable.** Ship a reduced path (opacity-only or instant) for every non-trivial animation, and kill ambient/parallax motion entirely under it.
+- **`prefers-reduced-motion` is non-negotiable — gate the motion, don't reset it.** Write movement inside `@media (prefers-reduced-motion: no-preference)` with a calm base, rather than a blanket `.01ms` reset that also kills state feedback. Smooth scroll, `@view-transition` and scroll-driven animations are gated too, carousels drop their transforms (not just the transition), and ambient/parallax motion is off entirely under reduce. Full rules: `motion-design` → [motion-floor.md](../motion-design/references/motion-floor.md).
 
-**Reach for GSAP when the motion gets real.** CSS transitions and `@keyframes` are the right tool for hover, focus, press, and simple reveals — don't pull in a library for what the platform does natively. But for **smooth, complex, choreographed motion**, GSAP is the best option available and now entirely free (all plugins included, since Webflow took it over): **ScrollTrigger** for scroll-driven sequences and pinning (exactly the pinned scroll-telling beat above), **SplitText** for staggered word/line reveals, and **Flip** for shared-element/layout transitions. Its timelines make overlapping, staggered choreography far easier to control than hand-tuned CSS delays, and its interpolation is noticeably smoother on demanding sequences.
+**Reach for GSAP when the motion gets real.** CSS transitions and `@keyframes` are the right tool for hover, focus, press, and simple reveals — don't pull in a library for what the platform does natively. But for **smooth, complex, choreographed motion**, GSAP is the best option available and entirely free (all plugins included): **ScrollTrigger** for scroll-driven sequences and pinning (exactly the pinned scroll-telling beat above), **SplitText** for staggered word/line reveals, and **Flip** for shared-element/layout transitions. Its timelines make overlapping, staggered choreography far easier to control than hand-tuned CSS delays, and its interpolation is noticeably smoother on demanding sequences.
 
 Full craft — the twelve principles, the technique toolkit, easing/duration tokens, and the motion-slop checklist — lives in `motion-design`. Reach for it whenever the site needs expressive motion rather than just a competent floor.
 
@@ -109,7 +109,7 @@ The build is faster and the rhythm richer when you lean on real tools — but **
 - **Relume MCP** *(preferred accelerator, when connected)* — generate the **sitemap** (top-level and parent/child pages), **wireframe** from its component library (which varies layouts and seeds rhythm), and a **style guide** whose base color auto-expands to 5-stop tints and sets the single always-CTA color — all of which ports into the build. Group pages by shared format (all solution pages one structure, varied content).
 - **`frontend-design` skill** — when Relume isn't available, for distinctive, production-grade frontend.
 - **Claude Design** — optional canvas exploration with the published system, handed off to Claude Code; the handoff is a starting point for the custom build, not the build.
-- **`web-design-guidelines`** — the UX/UI + accessibility compliance pass.
+- **Interface guidelines review** — the line-by-line UX/UI pass on the built page (focus, forms, loading, URLs, numbers, touch), file-and-line findings: [references/interface-guidelines.md](references/interface-guidelines.md), adapted from Vercel's Web Interface Guidelines (MIT). The `web-design-guidelines` skill runs the original list when installed; brand voice still beats Vercel's copy preferences.
 - **Mobbin / Refero MCP** — pattern intake: study how strong sites solve a section before you build it.
 - **Reference-site intake** — pull in the popular sites the client admires; name what to steal and what to avoid.
 - **GSAP** *(preferred for real motion — free, all plugins)* — timeline-based choreography, **ScrollTrigger** (scroll sequences + pinning), **SplitText** (staggered text reveals), **Flip** (shared-element transitions). Use CSS for simple states; use GSAP when the sequence is complex or must be genuinely smooth. See the Motion section above and `motion-design`.
@@ -128,14 +128,17 @@ Run your own build through the same gauntlet the audit runs — **adversarially,
   - Alt text (decorative images marked decorative)
   - Accessible names on icon buttons, links, and form fields
   - Visible form error states
-  - Contrast
+  - Contrast, including text over imagery measured per text box at 1440×900, 1366×768 and 390×844 with `scripts/check-text-contrast.mjs` (median, worst 15%, weakest cell, last-line band, background variance), not sampled once or eyeballed
   - Reflow at each real breakpoint
   - Reduced motion and autoplay
   - Meaning carried only by color or animation
   - `<html lang>`
 
   **Never mark Passed anything you could not fully test** — an unverified item is not a pass. Screen-reader flow is always Needs manual testing. What to check per item, how to test it on the rendered page, and the report format: [references/accessibility-report.md](references/accessibility-report.md). For the full interface/accessibility compliance pass, use `web-design-guidelines`.
-- **Motion check — watch it, don't screenshot it.** Static captures cannot audit motion. Play the page back: does the timing/easing match the brand's character, or did you default to a generic ease? Is anything on `linear`, queuing instead of overlapping, or janking on a layout property? Toggle `prefers-reduced-motion` and confirm the page is calm and usable.
+- **Motion check — watch it, don't screenshot it.** Static captures cannot audit motion. Play the page back: does the timing/easing match the brand's character, or did you default to a generic ease? Is anything on `linear`, queuing instead of overlapping, or janking on a layout property? Toggle `prefers-reduced-motion` and confirm the page is calm and usable: no sliding, scaling or parallax, smooth scroll and view transitions off, state changes still readable.
+- **Independent review — a fresh reviewer, not you.** Once the self-check passes, hand a fresh agent **only** the URL or screenshots, the brief and the competitor set — never your plan, your code or your reasoning — and add a UX walkthrough for any real flow. Sort each finding as a **real issue**, a **tool glitch** or a **guess** before acting. You still run save → refresh → read-back yourself. No reviewer available: say **"not independently reviewed."** Small named tweaks skip it. → [references/independent-review.md](references/independent-review.md)
+- **Edge-lines check — measure, don't eyeball.** Name each container's text line, box line, icon column and trailing line, then measure the rendered page at 1440 and 390px **with every overlay open** (menus, popovers, dialogs): every item within 1px of its line, fixed in the container's padding or a shared inset, never per item. → [references/craft-details.md](references/craft-details.md) → Alignment → Edge Lines (measured)
+- **Modern-platform scan.** Run `npx modern-web-guidance@latest legacy-scan .` in the project (Chrome's Modern Web Guidance, 1.0) and triage what it finds. It is a static, provisional scan that covers only a subset of the guides, so a clean result is not a pass and it does not replace the reduced-motion toggle above; when it flags something, retrieve the named guide (`npx modern-web-guidance@latest retrieve <guide-id>`) before changing code.
 - **Copy check.** Does the layout give the words their proper emphasis, or did the design bury the message?
 - **Agent parity.** AI agents and crawlers get the same page visitors see. No hidden text, no content swapped by user agent, user-writable content (reviews, CMS entries, form-fed text) sanitized before it's published, and the real content present in the server-rendered HTML — not only after client JS runs. View the raw HTML response with JS off and confirm the copy is there. (Principle: [agent security is product security](https://webflow.com/blog/agent-security-is-product-security).)
 
@@ -158,11 +161,13 @@ Run your own build through the same gauntlet the audit runs — **adversarially,
 - [ ] Columns top-aligned, content left-aligned by default (center only genuinely-centered blocks); each section demarcated (header + spacing) so repeated L-R rows don't blur into one
 - [ ] Headline size follows the content; contrast checked; no widows (headlines balanced); real photography pulled where imagery is called for
 - [ ] Craft floor met (rem/clamp, layered shadows, optical alignment, nested radii, distinct CTA states); global changes done systematically
+- [ ] **Edge lines measured** at 1440 and 390px with overlays open; every item within 1px of its container's text, box, icon-column or trailing line
 - [ ] Brand faces self-hosted as WOFF2 with `@font-face` and a preload on the critical cut — no production dependency on a third-party font stylesheet (see [references/craft-details.md](references/craft-details.md) and `creative-direction` → type-sources.md)
 - [ ] **Motion character taken from the brand** (playful ≠ premium; no house default); functional motion kept utilitarian and expressive/storytelling motion handed to `motion-design`
 - [ ] **Motion floor met** — named easing with `ease-out` as workhorse (no raw `linear`), UI transitions under ~300ms, press feedback, entrances overlap/stagger rather than queue, `transform`/`opacity` only, reveals hierarchical not uniform, `prefers-reduced-motion` honored
 - [ ] **Tabbed through every interactive piece on the rendered page** — each one built on a headless behavior library, not hand-rolled ARIA (see [references/tooling.md](references/tooling.md) → Interactive behaviors)
 - [ ] **Focus confirmed to return to the trigger after each popup or dialog closes**
+- [ ] **Independent review run** on the rendered page (fresh reviewer, no plan; UX walkthrough if there is a flow; findings sorted real / glitch / guess) — or the delivery says "not independently reviewed"; small named tweaks exempt
 - [ ] Adversarial self-audit on the *rendered* page (web-slop tropes listed, not "none"); responsive + accessibility pass; spelling/grammar + OG image checked
 - [ ] **Agent parity** — agents and crawlers get the page visitors get: no hidden text or UA-swapped content, user-writable content sanitized, real content in the server-rendered HTML
 
