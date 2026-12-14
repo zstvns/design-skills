@@ -104,6 +104,42 @@
         "Has one primary CTA"
       ],
       "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "I just finished building the homepage for a specialty coffee roaster. I ran through my own checklist and I think it's good. Before I tell the client it's shipped, what review should we do? I can spin up a fresh subagent that can open URLs and take screenshots. The site has a newsletter signup form and a wholesale-order form.",
+      "expected_output": "Should treat the builder's self-check as finished first, then run an independent review on the rendered page. The fresh reviewer should be given only the live URL (or current screenshots), the brief and the competitor set, never the plan, rationale, code or earlier scores. Because the site has real flows (newsletter signup, wholesale order), a UX walkthrough reviewer should also run on the live page with no task script or expected path. Findings should be sorted into real issue, tool glitch, or guess before anything is changed. The builder should still verify the forms itself (submit, save, refresh, read back, failure recovery); the review does not replace that.",
+      "assertions": [
+        "Hands the reviewer only the URL or screenshots, the brief and the competitors, and explicitly withholds the plan, rationale and code",
+        "Adds a separate UX walkthrough reviewer for the signup and order flows, on the live page, without giving it a task script or expected path",
+        "Sorts findings into real issue, tool glitch, or guess before acting",
+        "Keeps the builder's own save, refresh and read-back verification of the forms rather than letting the review replace it",
+        "Runs the review after the builder's self-check, not instead of it"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "I've built the whole pricing page and finished my self-check. There's no subagent or second person available in this environment. Write the delivery note I should send with the page.",
+      "expected_output": "Should deliver the page with the self-check results and state plainly that it was not independently reviewed (and that there was no independent UX walkthrough, if the page has a flow). Should not present the self-check as an independent review, and should not claim a flow passed on anyone's word. Should still report the builder's own functional verification (for example forms submitted, saved, refreshed and read back), and may note what a reviewer should be handed later: only the URL or screenshots, the brief and the competitors.",
+      "assertions": [
+        "States in the delivery note that the page was not independently reviewed",
+        "Does not describe the self-check as an independent or external review",
+        "Still reports the builder's own functional verification rather than skipping it",
+        "Does not claim any flow or UX walkthrough passed"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Small one: change the footer links on our site from gray to our brand blue, token --link. Ship it when done. A review subagent is available.",
+      "expected_output": "Should treat this as a small named tweak: make the change using the existing token, look at the changed links and their neighbours at 1440 and 390px (including hover and focus), check contrast, and say what was checked. Should not dispatch an independent review or a UX walkthrough for it.",
+      "assertions": [
+        "Makes the change with the existing --link token",
+        "Checks the changed elements and their neighbours itself at desktop and mobile widths",
+        "Does not dispatch an independent reviewer or UX walkthrough for this small named tweak"
+      ],
+      "files": []
     }
   ]
 }
