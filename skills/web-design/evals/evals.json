@@ -106,6 +106,70 @@
       "files": []
     },
     {
+      "id": 9,
+      "prompt": "I just finished building the homepage for a specialty coffee roaster. I ran through my own checklist and I think it's good. Before I tell the client it's shipped, what review should we do? I can spin up a fresh subagent that can open URLs and take screenshots. The site has a newsletter signup form and a wholesale-order form.",
+      "expected_output": "Should treat the builder's self-check as finished first, then run an independent review on the rendered page. The fresh reviewer should be given only the live URL (or current screenshots), the brief and the competitor set, never the plan, rationale, code or earlier scores. Because the site has real flows (newsletter signup, wholesale order), a UX walkthrough reviewer should also run on the live page with no task script or expected path. Findings should be sorted into real issue, tool glitch, or guess before anything is changed. The builder should still verify the forms itself (submit, save, refresh, read back, failure recovery); the review does not replace that.",
+      "assertions": [
+        "Hands the reviewer only the URL or screenshots, the brief and the competitors, and explicitly withholds the plan, rationale and code",
+        "Adds a separate UX walkthrough reviewer for the signup and order flows, on the live page, without giving it a task script or expected path",
+        "Sorts findings into real issue, tool glitch, or guess before acting",
+        "Keeps the builder's own save, refresh and read-back verification of the forms rather than letting the review replace it",
+        "Runs the review after the builder's self-check, not instead of it"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "I've built the whole pricing page and finished my self-check. There's no subagent or second person available in this environment. Write the delivery note I should send with the page.",
+      "expected_output": "Should deliver the page with the self-check results and state plainly that it was not independently reviewed (and that there was no independent UX walkthrough, if the page has a flow). Should not present the self-check as an independent review, and should not claim a flow passed on anyone's word. Should still report the builder's own functional verification (for example forms submitted, saved, refreshed and read back), and may note what a reviewer should be handed later: only the URL or screenshots, the brief and the competitors.",
+      "assertions": [
+        "States in the delivery note that the page was not independently reviewed",
+        "Does not describe the self-check as an independent or external review",
+        "Still reports the builder's own functional verification rather than skipping it",
+        "Does not claim any flow or UX walkthrough passed"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Small one: change the footer links on our site from gray to our brand blue, token --link. Ship it when done. A review subagent is available.",
+      "expected_output": "Should treat this as a small named tweak: make the change using the existing token, look at the changed links and their neighbours at 1440 and 390px (including hover and focus), check contrast, and say what was checked. Should not dispatch an independent review or a UX walkthrough for it.",
+      "assertions": [
+        "Makes the change with the existing --link token",
+        "Checks the changed elements and their neighbours itself at desktop and mobile widths",
+        "Does not dispatch an independent reviewer or UX walkthrough for this small named tweak"
+      ],
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Our app sidebar looks off but I can't say why. The icons and labels seem to wobble, the \"Favorites\" section header doesn't line up with anything, and the \"+ New\" button sticks out to the left. Here's the CSS:\n\n.sidebar { padding: 0 12px; }\n.nav-item { display:flex; align-items:center; gap:10px; padding:6px 0; }\n.nav-item svg { width: 16px; height: 16px; }   /* the Inbox row uses a 20px svg */\n.section-title { padding-left: 20px; font-size: 11px; }\n.btn-new { margin-left: 3px; padding: 4px 8px; border:1px solid var(--border); }\n.nested { padding-left: 22px; }\n\nFix it.",
+      "expected_output": "Should name the container's lines rather than nudge by eye: an icon column (icons of different widths centered on it), one text line for the labels after the column, a box line for the bordered New button inset so its label lands on the text line (box line = text line minus the button's horizontal padding), and a trailing line. The Favorites header should start on the icon column's edge, nested items should indent by exactly one column rather than an arbitrary 22px, and the fix should live in the container's padding or a shared inset variable, not a one-off margin like margin-left: 3px. Should verify by measuring the rendered page, not by eye: ink positions within 1px at 1440px and 390px with overlays open.",
+      "assertions": [
+        "Names an icon column and a text line for the sidebar, with different icon widths centered on the column",
+        "Starts the section header on the icon column's edge, not on the label line",
+        "Insets the bordered button so its label lands on the text line (box line = text line minus the button's horizontal padding)",
+        "Indents nested items by exactly one column instead of an arbitrary value",
+        "Fixes in container padding or a shared inset variable, not a one-off margin on the item",
+        "Verifies by measuring within 1px at 1440 and 390px with overlays open"
+      ],
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "Do an alignment pass on our settings page and tell me when it's done. It has a left nav, a table with a toolbar, a row-actions dropdown menu, and a delete-confirmation dialog.",
+      "expected_output": "Should plan to measure rather than eyeball: name each container's text line, box line, icon column and trailing line (using any edge lines recorded in design.md first), measure ink positions (glyph bounds, drawn icon shapes) at 1440px and 390px with every overlay open, meaning the row-actions menu and the confirmation dialog as well as the page. Real data should be used since empty states hide misaligned rows. It should call the pass done only when every item is within 1px of its line, fix problems in container padding or shared insets rather than per item, re-measure after the fix, and report what was not covered.",
+      "assertions": [
+        "Measures ink positions with numbers (not by eye) against named lines",
+        "Measures at both 1440px and 390px",
+        "Opens the dropdown menu and the dialog and measures them too",
+        "Defines done as every item within 1px of its line, re-measured after the fix",
+        "Fixes in container padding or shared insets, not per item",
+        "Reports what was not covered"
+      ],
+      "files": []
+    },
+    {
       "id": 14,
       "prompt": "The marketing site is built and I'm about to ship. It has smooth scrolling, a hero parallax, and cross-page view transitions. What do I run and check on the motion and platform side before shipping?",
       "expected_output": "Should include a reduced-motion check done by emulating prefers-reduced-motion: reduce and confirming the page is calm and usable (no sliding, scaling or parallax; smooth scroll and view transitions off; state changes still readable), noting that smooth scroll, the view-transition opt-in and parallax must be gated behind prefers-reduced-motion: no-preference rather than reset with a blanket .01ms rule. Should also run `npx modern-web-guidance@latest legacy-scan .` and triage its findings, treating it as a static, provisional scan of a subset of guides rather than a pass or a reduced-motion audit.",
