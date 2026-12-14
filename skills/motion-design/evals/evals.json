@@ -50,6 +50,32 @@
         "Flags `transition: all` and prefers explicit transform/opacity properties"
       ],
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Add reduced-motion support to our marketing site. A previous dev already added this at the bottom of the stylesheet and said we're covered:\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: .01ms !important;\n    transition-duration: .01ms !important;\n    scroll-behavior: auto !important;\n  }\n}\n\nElsewhere the site sets `html { scroll-behavior: smooth }` and has `@view-transition { navigation: auto; }` with custom `::view-transition-old(root)` animations.",
+      "expected_output": "Should say the blanket .01ms reset is not enough: it wipes the non-motion state transitions that tell users what changed, leaves transforms alone, and relies on !important. Should rewrite to gate motion inside @media (prefers-reduced-motion: no-preference), with a calm base, keeping quiet opacity/color feedback. Should move smooth scrolling under no-preference instead of leaving it unconditional on html, and gate the @view-transition rule itself behind no-preference rather than leaving it on and overriding the ::view-transition-* animations. Should verify by emulating prefers-reduced-motion: reduce and checking scroll, in-page links, navigation and state changes.",
+      "assertions": [
+        "Rejects the blanket .01ms reset because it also kills essential non-motion state transitions",
+        "Gates motion inside @media (prefers-reduced-motion: no-preference) with a calm base instead of resetting under reduce",
+        "Moves smooth scrolling under no-preference rather than unconditional on the root",
+        "Gates the @view-transition rule itself rather than overriding ::view-transition-* animations",
+        "Verifies by emulating reduced motion and checking scroll, navigation and state changes"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Our product page has a horizontal scroll-snap carousel where the centered card scales to 1.08 as you scroll (a CSS `transform: scale()` driven by `animation-timeline: view(inline)`), plus scroll-driven fade-up reveals on the feature sections. For reduced motion, I was going to set transition-duration to 0 on the cards. Is that enough?",
+      "expected_output": "Should say no: zeroing the transition duration doesn't remove the transform, so the cards still jump in size while scrolling, and scroll-driven animations aren't governed by transition-duration at all. Should gate the scroll-driven timeline and its keyframes inside @media (prefers-reduced-motion: no-preference), remove the scale transform for reduced motion (keeping an opacity or active-state indication if needed), and keep the resting/final state in the base styles so reveal content isn't left hidden when the animation is off. Should check by emulating reduced motion and scrolling the carousel and page.",
+      "assertions": [
+        "Says zeroing the transition duration is not enough because the scale transform stays and the cards still jump in size",
+        "Gates the scroll-driven animation (animation-timeline) behind a reduced-motion check",
+        "Removes the transform under reduced motion, optionally keeping an opacity or active-state cue",
+        "Keeps the final or resting state in the base styles so reveal content is not hidden when motion is off",
+        "Verifies by emulating reduced motion and scrolling"
+      ],
+      "files": []
     }
   ]
 }

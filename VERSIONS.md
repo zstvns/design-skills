@@ -9,13 +9,13 @@ Current versions of all skills. Agents can compare against local versions to che
 | brand | 1.30.0 | Built | 2026-12-08 |
 | design-principles | 1.13.2 | Built | 2026-12-10 |
 | brand-strategy | 1.12.2 | Built | 2026-10-28 |
-| creative-direction | 1.21.2 | Built | 2026-12-01 |
+| creative-direction | 1.21.3 | Built | 2026-12-13 |
 | art-direction | 1.4.0 | Built | 2026-12-08 |
 | logo-design | 1.13.3 | Built | 2026-12-01 |
 | design-system | 1.1.2 | Built | 2026-12-13 |
-| web-design | 1.16.0 | Built | 2026-12-13 |
+| web-design | 1.17.0 | Built | 2026-12-13 |
 | collateral-design | 1.15.1 | Built | 2026-11-18 |
-| motion-design | 1.6.2 | Built | 2026-11-18 |
+| motion-design | 1.7.0 | Built | 2026-12-13 |
 | product-film | 1.1.0 | Built | 2026-12-08 |
 | design-critique | — | Planned | — |
 | email-design | — | Folded into `collateral-design` | — |
@@ -44,3 +44,6 @@ Current versions of all skills. Agents can compare against local versions to che
 - **design-principles 1.13.2** — Judge Your Own Work points at the fresh-reviewer step for built sites.
 - **web-design 1.16.0** — craft details gain "Edge Lines (measured)" under Alignment: one text line and at most one box line per container, an icon column, a trailing line, edge-or-centered rows, fixes in container padding or a shared inset, and a pass defined as within 1px at 1440 and 390px with overlays open. Ship check and Non-Negotiables gain the matching edge-lines step. Adapted from pritamux/gridlines (MIT; its probe is not bundled).
 - **design-system 1.1.2** — Spacing foundation points at recording a product's edge lines, so layout work measures against them.
+- **motion-design 1.7.0** — reduced motion is gated, not reset: motion lives inside `@media (prefers-reduced-motion: no-preference)` with a calm base instead of the blanket `.01ms` reset; smooth scroll, `@view-transition` and scroll-driven animations are gated; carousels drop the transform, not just the transition. Rewrites the section in `motion-floor.md`, drops a stray vendor aside from the GSAP note, and adds the check-by-emulation step. Sources: Chrome's Modern Web Guidance 1.0 and Top 10 things AI gets wrong in web development.
+- **web-design 1.17.0** — motion floor and ship check follow the gating rule; new modern-platform scan step (`npx modern-web-guidance@latest legacy-scan .`, provisional and partial); drops the same vendor aside from the GSAP paragraph.
+- **creative-direction 1.21.3** — Magister stylescapes example gates `scroll-behavior: smooth` behind `prefers-reduced-motion: no-preference`.
