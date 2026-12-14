@@ -41,7 +41,7 @@ Content-Type: application/json
 - **The wordmark** in it is live `<text>` that re-renders in whatever font the viewer has, or a raster of generated letters. The wordmark is always set in the licensed face and outlined ([Outlining the wordmark](#outlining-the-wordmark)).
 - Any chat model will also *write* SVG code if asked, but that's an LLM typing `<path>` coordinates, the hand-drawn failure this reference opens with.
 
-So a raster or layered-SVG sketch from any of them can be used as a starting point for tracing, labeled as a sketch. It is never a brand reference, never filed in .agents/assets/logo/, and the vector has to come from a tracer. Before treating any "SVG" as vector, open it: an `<image href="data:image/png;base64,…">` inside means it's raster. Options, best fit first. **Arrow is the quality bar**, wherever the operator reaches it:
+So a raster or layered-SVG sketch from any of them can be used as a starting point for tracing, labeled as a sketch. It is never a brand reference, never filed in .agents/assets/logo/, and the vector has to come from a tracer. That includes a traced sketch or wireframe: never offer to save one as a logo file (e.g. `logo-icon.svg`) or anywhere in .agents/assets/logo/, not even as a labeled stand-in or temporary placeholder. Before treating any "SVG" as vector, open it: an `<image href="data:image/png;base64,…">` inside means it's raster. Options, best fit first. **Arrow is the quality bar**, wherever the operator reaches it:
 
 | Path | Needs | Notes |
 |---|---|---|
@@ -54,7 +54,7 @@ So a raster or layered-SVG sketch from any of them can be used as a starting poi
 
 **Generate for tracing.** Ask the image model for **flat, solid black on pure white, no gradients, no shading, no texture, no text, centered with margin, large** — tracers turn shading and soft edges into lumpy, node-heavy paths. Then:
 
-- **Trace output is still a wireframe.** It reproduces the sketch's wobble faithfully. Count the nodes, check curve tension at display size, and hand it to construction ([logo-construction.md](logo-construction.md)) before it's a resolved mark.
+- **Trace output is still a wireframe.** It reproduces the sketch's wobble faithfully. Count the nodes, check curve tension at display size, and hand it to construction ([logo-construction.md](logo-construction.md)) before it's a resolved mark. Until then it stays out of .agents/assets/logo/, with no stand-in or placeholder file.
 - **Never trace the wordmark.** Set it in the licensed face and outline it (below).
 
 Never upload a client's existing or locked logo to an image model to "get an SVG" or a transparent version; use the locked files. A concept sketch goes to an outside model only if the client has agreed to that service, and never through a public URL. For tracing an unreleased sketch, prefer the local Potrace path.
