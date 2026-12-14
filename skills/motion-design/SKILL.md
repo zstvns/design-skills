@@ -2,7 +2,7 @@
 name: motion-design
 description: "Design and build UI motion with intent — micro-interactions, transitions, entrances, scroll and hover behavior — applying the twelve principles of animation to a brand's settled system, in custom code. Use when the user mentions 'animation,' 'motion,' 'micro-interactions,' 'hover effect,' 'transition,' 'scroll animation,' 'page-load animation,' 'make it feel alive,' 'the interactions feel off,' 'add motion,' 'easing,' or 'why does this feel cheap/janky.' This is where a static surface becomes something that moves with weight, emotion, and restraint — not fade-up-on-everything."
 metadata:
-  version: 1.6.2
+  version: 1.7.0
 ---
 
 # Motion Design
@@ -130,7 +130,7 @@ Because this skill ships real code, there is a non-negotiable technical floor be
 - **A named easing set, never raw `linear` or the same `ease` everywhere.** Define a small system of curves (standard, entrance, exit, and an overshoot for the springy work) as `cubic-bezier`s and use them by role.
 - **A duration scale mapped to the emotion lever** — micro-feedback (hover/press) fast, standard transitions medium, expressive "expensive" moments slow, ambient loops slower still. Pick durations from the scale, don't eyeball a new one each time.
 - **Animate compositor-friendly properties only — `transform` and `opacity` (and `filter` with care).** Animating `width`/`height`/`top`/`left`/`box-shadow` triggers layout/paint and causes jank; that jank is itself a "cheap" tell. This is the craft `web-design`'s light floor points here for.
-- **`prefers-reduced-motion: reduce` is non-negotiable.** Provide a reduced path — opacity-only or instant — for every non-trivial animation. Motion sickness and vestibular disorders are real; a beautiful animation that can't be turned down is a defect, not a flourish.
+- **`prefers-reduced-motion: reduce` is non-negotiable.** Provide a reduced path — opacity-only or instant — for every non-trivial animation. Motion sickness and vestibular disorders are real; a beautiful animation that can't be turned down is a defect, not a flourish. Gate the motion with `@media (prefers-reduced-motion: no-preference)` instead of a blanket `.01ms` reset, and cover smooth scroll, view transitions, scroll-driven animations and carousel transforms ([references/motion-floor.md](references/motion-floor.md)).
 - **Stagger with a consistent step** (an index custom property or incremental delay), small enough to overlap, not so large it becomes a slideshow.
 - **Use CSS for simple state motion; reach for GSAP when it gets complex.** Hover, focus, press, and single-property reveals belong in CSS — don't add a library for what the platform does natively. For **smooth, choreographed, timeline-based** motion, **GSAP is the best tool available** and now fully free, all plugins included: **ScrollTrigger** (scroll-driven sequences and pinning), **SplitText** (staggered word/line reveals), **Flip** (shared-element/layout transitions — the morph technique). Its timelines make overlapping and staggering far easier to control than hand-tuned delay chains, and its interpolation is noticeably smoother on demanding sequences. Details in [references/motion-floor.md](references/motion-floor.md).
 
