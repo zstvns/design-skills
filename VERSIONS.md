@@ -16,7 +16,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | web-design | 1.17.0 | Built | 2026-12-13 |
 | collateral-design | 1.15.1 | Built | 2026-11-18 |
 | motion-design | 1.7.0 | Built | 2026-12-13 |
-| product-film | 1.1.0 | Built | 2026-12-08 |
+| product-film | 1.2.0 | Built | 2026-12-13 |
 | design-critique | — | Planned | — |
 | email-design | — | Folded into `collateral-design` | — |
 | social-design | — | Folded into `collateral-design` | — |
@@ -47,3 +47,4 @@ Current versions of all skills. Agents can compare against local versions to che
 - **motion-design 1.7.0** — reduced motion is gated, not reset: motion lives inside `@media (prefers-reduced-motion: no-preference)` with a calm base instead of the blanket `.01ms` reset; smooth scroll, `@view-transition` and scroll-driven animations are gated; carousels drop the transform, not just the transition. Rewrites the section in `motion-floor.md`, drops a stray vendor aside from the GSAP note, and adds the check-by-emulation step. Sources: Chrome's Modern Web Guidance 1.0 and Top 10 things AI gets wrong in web development.
 - **web-design 1.17.0** — motion floor and ship check follow the gating rule; new modern-platform scan step (`npx modern-web-guidance@latest legacy-scan .`, provisional and partial); drops the same vendor aside from the GSAP paragraph.
 - **creative-direction 1.21.3** — Magister stylescapes example gates `scroll-behavior: smooth` behind `prefers-reduced-motion: no-preference`.
+- **product-film 1.2.0** — new "Reference pull" step between Discovery and Interview Round 2: pull 2–3 similar launch films (Retriever's launch video library), note each one's technique, length and why it fits in `brief.md`, and use them to name the Round 2 options. References set technique and pacing, are never copied shot for shot, and the brand tokens win.
