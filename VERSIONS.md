@@ -13,7 +13,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | art-direction | 1.4.0 | Built | 2026-12-08 |
 | logo-design | 1.13.3 | Built | 2026-12-01 |
 | design-system | 1.1.2 | Built | 2026-12-13 |
-| web-design | 1.17.0 | Built | 2026-12-13 |
+| web-design | 1.18.0 | Built | 2026-12-13 |
 | collateral-design | 1.15.1 | Built | 2026-11-18 |
 | motion-design | 1.7.0 | Built | 2026-12-13 |
 | product-film | 1.2.0 | Built | 2026-12-13 |
@@ -48,3 +48,4 @@ Current versions of all skills. Agents can compare against local versions to che
 - **web-design 1.17.0** — motion floor and ship check follow the gating rule; new modern-platform scan step (`npx modern-web-guidance@latest legacy-scan .`, provisional and partial); drops the same vendor aside from the GSAP paragraph.
 - **creative-direction 1.21.3** — Magister stylescapes example gates `scroll-behavior: smooth` behind `prefers-reduced-motion: no-preference`.
 - **product-film 1.2.0** — new "Reference pull" step between Discovery and Interview Round 2: pull 2–3 similar launch films (Retriever's launch video library), note each one's technique, length and why it fits in `brief.md`, and use them to name the Round 2 options. References set technique and pacing, are never copied shot for shot, and the brand tokens win.
+- **web-design 1.18.0** — text over imagery is measured, not sampled: per-box checks on the rendered page at 1440×900, 1366×768 and 390×844 (median 4.5:1 body / 3:1 large, worst 15% of pixels, weakest 3×2 cell, last-line band, background variance) with new `scripts/check-text-contrast.mjs` (adapted from Google demolab, Apache-2.0, license kept); fix order move/redo plate → focus blur → feathered radial veil → text-shadow last; scroll pages get `?p=` / `?screenshot=1` / `?reducedMotion=1` and transition captures at start−0.001, start, 25%, 50%, 95%; display type sized with `clamp(min(vw, dvh))`. Hero patterns gain the no-header opening and the title sandwiched between depth layers. Evals 15–16.
