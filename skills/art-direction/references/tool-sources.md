@@ -77,6 +77,23 @@ Checked **2026-11-11** from public pages. None of these tools were run for these
 | Hosted service shut down October 2025 | U — invoke.com unreachable | https://www.promptus.ai/goodbye-invoke |
 | Community Edition, Apache-2.0, canvas + node workflows, still released | V | https://github.com/invoke-ai/InvokeAI |
 
+## Image models
+
+### Gemini Nano Banana 3 (Google): checked 2026-12-10
+Not run for these notes: no API key was used and nothing was signed up for. Every V below is read from Google's own pages.
+
+| Claim | Status | Source |
+|---|---|---|
+| Released 2026-12-08 in the Gemini app, Google AI Studio / Gemini API (paid tier), Gemini for business and Google Flow; features vary by product | V | https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ |
+| Select one object by tap, doodle or prompt and edit it alone; binary-mask editing keeps unmasked pixels | V | same · https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3 · https://aistudio.google.com/docs/models/gemini-nano-banana-3 |
+| Splits a flat image into 3–6 full-canvas raster layers (background with the hidden area filled, plus objects and text) | V | https://aistudio.google.com/docs/models/gemini-nano-banana-3 |
+| Recolour with hex codes; restyle text by naming a font | V | blog.google (above) |
+| Transparent backgrounds: native RGBA PNG (`background: "transparent"`) | V | aistudio.google.com (above) |
+| "SVG output" is a layered SVG of embedded base64 raster plates plus live `<text>`, with a flattened PNG preview; embedded rasters capped at 2K; single-turn only; API and Flow | V | https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering |
+| Every generated or edited image carries SynthID and C2PA Content Credentials | V | blog.google · cloud.google.com blog (above) |
+| Price: $0.034 per image at 1K in Gemini for business; API image output $30 per 1M tokens (~$0.034 at 1K) | V | cloud.google.com blog · aistudio.google.com (above) |
+| Integrations in Adobe, Comfy, Unreal Engine and Figma Weave (outside this stack) "rolling out" | U — announced only, not seen working in those tools | blog.google (above) |
+
 ## Adobe MCPs
 
 | Claim | Status | Source |
