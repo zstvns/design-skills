@@ -15,6 +15,10 @@ The first thing anyone sees. Job: communicate the core value and earn the scroll
 - Prefer a hero visual that shows real work (a cycling stack of shipped items) over a static, decorative image.
 - **Hero motion runs once, then rests and pushes forward** — catch, deliver, release, then let the CTA take over. Don't loop the hero forever; a perpetual loop competes with the action you want.
 - Background treatment (gradient, texture, the motif) sets the mood for the whole page.
+- **An image-led opening can drop the header on the first screen.** For a full-bleed photographic or scroll-story opening, keep the header off the first screen: hidden *and* out of the tab order (`inert`, or `visibility: hidden`, not only `opacity: 0`). Once scrolling starts, bring back only the wordmark (top left, links home) and one or two CTAs (top right), on no bar. No chapter links or pill nav over the photograph unless the brief asks for jump navigation. The first screen still needs a way forward: the headline's CTA or the next section's edge. A skip link stays the first tab stop.
+- **Title sandwiched between depth layers.** In a layered (2.5D) hero, set the big title *inside* the image stack, behind a foreground layer and in front of the background: a doorway, ridge, product or a person's shoulder overlapping the bottom or outer edge of the letters. Depth reads on the first frame. The title must still read at a glance: the overlap covers only part of the letters, never a whole letter. As scroll begins, the title drifts and fades at its own mid-depth speed while the foreground moves past. Build the layers and scroll motion with `motion-design` (§7 Parallax in its UI motion techniques). Measure the title per [accessibility-report.md](accessibility-report.md) → Text over imagery; it is the one box that may skip the variance check.
+
+*The last two patterns are adapted from Google's [demolab `nano-banana-parallax` skill](https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax) (Apache-2.0).*
 
 ## Social Proof Bar
 
