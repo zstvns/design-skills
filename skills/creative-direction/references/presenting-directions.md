@@ -54,6 +54,7 @@ The last stop is a **verdict page**: the team's recommendation, not just a menu.
 - **The board's hero line may be the direction's own.** A line that carries the direction's feeling is part of the stylescape (see [stylescapes.md](stylescapes.md) → The anatomy). Everything *applied* (website, mockups) uses the deck.
 - **Real copy, flagged as placeholder.** Write it from the brand's real positioning (link `.agents/product-marketing.md` if it exists), so the type is tested on real lengths. Then tell the founder plainly that the copy and sections aren't their final site.
 - Keep the deck in the app's content, not hard-coded per direction, so a copy edit changes all three at once.
+- **Give the deck a slot for every surface the directions will show**, or designers fill the gaps with their own words: brand name and nav, eyebrow, headline, body, primary and secondary CTA, three features, a stat and its label, a short claim, a testimonial and its author, the social tag and headline, the newsletter title, body and CTA, a few live-status lines for motion, a product-UI moment (an item stepping through its flow), a comparison (options, values, the pick), and the labels for a twelve-icon set.
 
 ## Frame It for the Founder
 
@@ -61,6 +62,7 @@ Put short, standing notes in the app where the founder will see them before reac
 
 - **A note on the websites:** they show each direction applied to a real page. Copy, content, and sections are placeholders; react to the look and feel.
 - **A note on the logo** (Revolution, new logo): each direction comes with its own logo concept, finished but not yet locked. The chosen one is refined after the pick. The logo and the direction travel together: picking a direction picks its mark, so say so, and say whether a mark could move to another direction.
+- **Why this phase, and the FAQs.** A short, plain explanation from the sidebar: why we decide the feeling before the details, why three options, and that a recommendation is coming. Then the questions founders actually ask ("Is this what my website will look like?", "Do I have to pick one exactly as it is?", "What happens after I choose?"). Answer **"Is this about our logo?"** by scope: when a new logo is in scope, yes, each direction carries its own concept; when it isn't, no, the kept logo is placed as-is and the phase is about the language around it. A stale answer here contradicts the Logo tab.
 - **How to give feedback:** gut reaction first (which one feels most like the brand, and why), then specific pinned notes. Share the link with the team.
 - **What happens next:** the chosen direction gets refined, then becomes the foundation for the real pages.
 
@@ -68,7 +70,12 @@ Put short, standing notes in the app where the founder will see them before reac
 
 - **Custom code**, same stack as the sites the team ships (Next.js on Vercel for CF). Each direction is a self-contained module (its board, its mockups board, its homepage), fed by shared content: the client's name, the copy deck, the directions' metadata (name, author, descriptor, palette), rationale fields, and the verdict.
 - **Start from the template; don't rebuild the shell.** The shell (nav, tabs, compare, comments, rationale, verdict) is the same every time. Per client, the work is the three directions and the content.
-- **Each direction's own tokens and faces**, scoped to its module, so directions never leak styles into each other or into the shell. Load licensed faces only where the license allows web embedding on a client preview.
+- **One token set per direction feeds every view.** The direction's palette, type spec, radius, motif and imagery picks live in one object, and the board, logo sheet, core mockups and website all read it, so changing one value restyles all of them. Derive contrast colors from it; never store them.
+- **The shell and the directions use two disjoint token namespaces.** The shell is the studio's; the directions are the client's. Leaks happen through *inherited* CSS properties (font family, color, line height, letter spacing), which cross any selector scoping, so reset those at the direction boundary. Add a lint rule that fails the build on a shell token inside direction code, and keep a deliberately garish test preset to make a leak visible at a glance. A studio color showing up in a client's board is the most embarrassing bug this app can ship.
+- **Keep the shell quiet.** Neutral controls and tabs, no studio accent color on chrome; the only colors on screen worth reacting to are the directions'.
+- **Each author owns one folder** (meta, board, logo, mockups, website) and never touches another's, so three authors' work merges without conflicts. Shared content (client, copy deck, core kit, verdict, phase copy) lives outside the folders.
+- **Imagery is made at build time and committed**, with its prompts recorded, never generated at runtime. A scaffold step that swaps the template's worked example for blank, client-named content saves an hour per client.
+- Load licensed faces only where the license allows web embedding on a client preview.
 - **Gate the deployment** if the work is confidential (a password or the host's deployment protection), and keep client content out of anything shared across clients.
 - **Record it.** Add the deployment URL and the locked mockup kit to `.agents/design.md` (Presentation section), and write the chosen direction's decisions back as usual. The app is a published copy; `.agents/design.md` stays the source of truth.
 

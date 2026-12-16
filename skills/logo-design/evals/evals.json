@@ -81,6 +81,19 @@
         "Never files the sketch as a brand reference or in .agents/assets/logo/"
       ],
       "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "We're a Revolution with a new logo in scope. Creative direction is building three directions for the founder, who picks next week. My plan: show the three stylescapes with our current logo as a placeholder, let the founder pick, then design the new logo inside the winning direction. Our lead designer has already sketched a really strong mark for Direction A, so we'll drop that one in to make A look finished. Sound right?",
+      "expected_output": "Should push back on both halves. Each direction is presented as a complete identity concept, so each needs its own logo concept taken to a finished but unlocked state (the full SAD pass in context, the lookalike sweep on the shortlist and the final, the implementation grid) before the founder sees it. A placeholder makes the directions look unfinished and leaves the founder unable to judge the identity they're buying. Dropping a polished mark into A only, against placeholders in B and C, biases the pick toward the mark rather than the direction: every direction gets the same level of finish, or the mockups wait. Picking a direction picks its mark; after the pick the chosen concept is refined and locked as one element, and the other concepts are archived, not blended in. Applied frames come from mockup-design, which places the supplied mark and never redraws it.",
+      "assertions": [
+        "Says each direction needs its own logo concept before the founder picks, not a placeholder followed by a post-pick logo",
+        "Flags that A's polished mark against placeholders biases the pick; requires equal finish across directions",
+        "Takes each concept to a finished, unlocked state: SAD in context, lookalike sweep, implementation grid",
+        "After the pick, refines and locks the chosen concept; the others are archived, not blended",
+        "Routes the applied frames to mockup-design, which places the mark without redrawing it"
+      ],
+      "files": []
     }
   ]
 }

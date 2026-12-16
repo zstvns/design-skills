@@ -2,7 +2,7 @@
 
 > **Worked exemplar:** [../examples/magister-stylescapes.html](../examples/magister-stylescapes.html) — a full three-concept interactive set (console *operates* / programme *performs* / stele *governs*) with `1·2·3` nav and a side-by-side compare view, built to every rule in this file. Open it in a browser; squint at the compare view to see silhouette-level distinctness in practice.
 >
-> **Presenting to a client:** the preferred surface is a deployed presentation app — each direction as Stylescape, Mockups, and Website, with compare, comment pins, rationale, and a team verdict. See [presenting-directions.md](presenting-directions.md). The applied mockups come from one fixed kit shared by every direction: [mockup-kit.md](mockup-kit.md).
+> **Presenting to a client:** the preferred surface is a deployed presentation app — each direction as a complete identity concept (Stylescape, Logo concept, Mockups, Website), with compare, comment pins, rationale, and a team verdict. See [presenting-directions.md](presenting-directions.md). The applied mockups are a shared core every direction runs, then each direction's own set: [mockup-kit.md](mockup-kit.md).
 
 For **Revolution** (and serious Evolution) engagements: the discovery from `brand-strategy` becomes three distinct creative concepts, each expressed as a stylescape.
 
@@ -17,6 +17,8 @@ A stylescape is a wide, composed board that shows a concept as **real intended a
 ## The anatomy — every element, every board
 
 A concept board that is missing any of these reads as under-built. Work through the list; a stylescape is the *whole set*, composed, not a headline over a swatch row.
+
+**Tag every tile with the element it carries** (color, typography, iconography, imagery, texture, pattern, interface, voice). In a built board the tags drive the Rationale checklist, so a missing element shows up as a gap before the founder sees it, not after.
 
 1. **A hero line, set for real.** The largest thing on the board is a real brand line, tagline, or a borrowed quote that carries the feeling — set in the actual display face at full scale. Never lorem in the hero. A specific, human line ("It either sounds good or it doesn't." — Duke Ellington; "Own your rebellion"; "Stop being the middleware") does more to fix a direction than any swatch.
 2. **Treated imagery or a committed illustration style.** Real photography with a consistent grade/treatment, *or* a single deliberate illustration language (retro-industrial, 8-bit, comic-halftone, engraving, watercolor, 3D render). This is where most AI output is thinnest — it reaches for flat vector shapes and gradients. A strong board almost always carries photographic or illustrative richness with its own treatment, not CSS primitives.
