@@ -2,7 +2,7 @@
 
 The preferred way to show creative directions is a **small, deployed web app, one per client**: every direction, each shown as a complete identity concept, with comparison, comments, the rationale, and the team's verdict on one surface the founder can open, share with their team, and return to. A PDF or a slideshow freezes the work; a scrolling page buries two directions under the first. The app lets the founder *operate* each direction, compare them on identical terms, and leave feedback exactly where they're looking.
 
-**Reference implementation:** Conversion Factory's **CF Stylescapes** app, a Next.js template deployed once per client. A live client deployment: [iteright-stylescapes.vercel.app](https://iteright-stylescapes.vercel.app/). It's built in custom code, like the sites it previews. For a lighter engagement, the single-file exemplar ([../examples/magister-stylescapes.html](../examples/magister-stylescapes.html)) carries the same ideas without a deployment.
+**Reference implementation:** Conversion Factory's **CF Stylescapes** app, a Next.js template deployed once per client: a quiet shell with a direction switcher, each direction's tabs, and a side-by-side overview that sets the three boards at the same size. What carries over is the arrangement, not any one client's content. It's built in custom code, like the sites it previews. For a lighter engagement, the single-file exemplar ([../examples/magister-stylescapes.html](../examples/magister-stylescapes.html)) carries the same ideas without a deployment.
 
 ## Structure
 
