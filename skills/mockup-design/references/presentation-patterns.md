@@ -127,7 +127,20 @@ Short. A headline in the brand's voice, one or two sentences of problem and move
 
 ## Set Checklist
 
-Run on the planned shot list and again on the finished set:
+Run on the planned shot list and again on the finished set. **Inside creative direction**, a direction's own set is 5–8 frames that sit after the shared core, so run the shorter direction-set list below instead; the full list is for the case-study set after the pick.
+
+**Direction set (5–8 frames, after the shared core):**
+
+- [ ] One purely typographic frame
+- [ ] One composite (2-up to 4-up) or repetition field
+- [ ] One macro detail of the direction's material or texture
+- [ ] One human frame or one digital close-up
+- [ ] At least one moving piece (it may be the motion version of another frame)
+- [ ] At least two subjects only this direction would choose, each traced to the positioning or the direction's muse
+- [ ] A wildcard, if the set has six frames or more
+- [ ] No two frames in a row at the same angle and distance
+
+**Case-study set (after the pick):**
 
 - [ ] Ordered as idea → origin (if any) → parts → world → close
 - [ ] Flat, typographic and composite frames are a third to a half of the set; photoreal under about half; at least two macros; at least one 3D or digital close-up

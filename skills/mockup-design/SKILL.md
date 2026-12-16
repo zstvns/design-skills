@@ -12,14 +12,14 @@ You show a **finished identity living in the world**: the set of frames a studio
 Read `design-principles` first. A mockup set is its beliefs in practice: **emotion before execution** (the scenes come from what the brand stands for), **restraint** (fewer, better frames, curated hard), **coherence, not repetition** (one house style, many media), and **judge the rendered thing** (every glyph checked, not the prompt).
 
 > **Position in the sequence:** runs in two places.
-> - **Inside `creative-direction`, once per direction.** A direction is presented as a complete identity concept (stylescape, logo concept, mockups, website), so each direction gets its own mockup set, built on the direction's logo concept from `logo-design`. The direction's set starts from the engagement's **shared core** (the few scenes every direction runs, for a fair compare; `creative-direction` → mockup-kit.md) and adds scenes only that direction would make.
+> - **Inside `creative-direction`, once per direction** (direction mode). A direction is presented as a complete identity concept (stylescape, logo concept, mockups, website), so each direction gets its own mockup set, built on the direction's logo concept from `logo-design`. The direction's set starts from the engagement's **shared core** (the few scenes every direction runs, for a fair compare; `creative-direction` → mockup-kit.md) and adds scenes only that direction would make.
 > - **After the pick**, for the chosen identity: the full case-study or vision set, on the locked mark.
 
 ## Front-Door Diagnosis
 
 Open `.agents/brand.md` and `.agents/design.md`.
 
-- **Which context?** Inside creative direction, you need that direction's written system (its stylescape tokens, faces, motif and imagery treatment) and its logo concept files (or the kept logo, in an Evolution). After the pick, you need the approved direction in `.agents/design.md` and the locked files in `.agents/assets/logo/`.
+- **Which context?** Inside creative direction, you need that direction's written system (its stylescape tokens, faces, motif and imagery treatment) and its logo concept files from `.agents/assets/logo/concepts/<direction>/` (or the kept logo, in an Evolution). After the pick, you need the approved direction in `.agents/design.md` and the locked files in `.agents/assets/logo/`.
 - **No system at all** (no direction in progress, nothing approved) → route to `creative-direction`. Mockups of an unsettled system are wasted generations.
 - **No mark to place** → route to `logo-design` for the concept or the locked files. Mockups place a mark file; they never draw one. (A brand with a settled logo but no `.agents/` docs: run `brand` to capture it first.)
 - **No positioning, audience or emotional target** → the scene ideas will be generic. Route to `brand-strategy`, or read `.agents/product-marketing.md` if it exists.
@@ -52,6 +52,8 @@ Before any generation, write `.agents/assets/mockups/shot-list.md`: every frame 
 - At least three subjects only this brand would make
 - Paid media carries a campaign line and an offer, not just the logo
 
+Those are the headline checks; the full list (believability, people, multiples, ordering) and the shorter **direction-set** list for 5–8 frames inside creative direction are in [references/presentation-patterns.md](references/presentation-patterns.md) → Set Checklist. Run the one that fits the context, here and again in Step 6.
+
 **Designer route:** share the list for strikes and additions. **Non-designer route:** share the scenes they picked plus one line on what you added for balance.
 
 ## Step 3 — Write the House Style
@@ -82,7 +84,7 @@ Nothing enters the set unreviewed. For each frame, list what you find, then give
 - **Believability:** would this brand really be on this surface, at this size, in this place?
 - **Production:** could it actually be printed, stitched, wrapped or built as shown?
 
-Then judge the **set**, not just the frames: lay the approved frames out in sequence and run the set checklist again. A set of good frames that's all one medium or one distance still fails.
+Then judge the **set**, not just the frames: lay the approved frames out in sequence and run the same set checklist again (direction set or case-study set). A set of good frames that's all one medium or one distance still fails.
 
 ## Step 7 — Present and File
 

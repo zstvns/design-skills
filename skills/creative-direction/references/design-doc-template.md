@@ -103,7 +103,7 @@ The actual library/system shipped (named pack or custom set), grid/stroke/fill r
 ## Motion System — as built *(appended by motion-design · [date])*
 Easing tokens, duration scale, stagger step, reduced-motion rule, and the signature moves as shipped. Extends the directional Motion note above into the enforceable system.
 
-## Application Notes *(appended by web-design / collateral / email / social skills · [date])*
+## Application Notes *(appended by web-design / collateral / email / social / mockup-design skills · [date])*
 Decisions made during application that future work must respect: grade/treatment implementations, places the system flexed and the ruling on whether the flex is now canon — and a record for every component the direction adopts.
 
 ### Components

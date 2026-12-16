@@ -7,7 +7,7 @@ That makes the core a controlled experiment. The founder sees exactly what each 
 A controlled experiment alone undersells a direction, though. Every direction is presented as a complete identity concept, and a concept that only ever appears on the same laptop, card and billboard as its rivals never shows the world it would build. So each direction's Mockups view has two parts:
 
 1. **The shared core** — this kit. Identical scenes, angles and words across every direction. It is the fair compare.
-2. **The direction's own set** — 4–8 scenes, built with `mockup-design` in direction mode, chosen because *this* direction would live there: the typographic frame, the macro detail, the wildcard, the motion piece, the place only this concept would go. It is the proof of range.
+2. **The direction's own set** — 5–8 scenes, built with `mockup-design` in direction mode, chosen because *this* direction would live there: the typographic frame, the macro detail, the wildcard, the motion piece, the place only this concept would go. It is the proof of range.
 
 The core always comes first, and the own set never replaces a core scene. A direction that looks weak on the core billboard can't hide behind a flattering scene of its own.
 
@@ -35,7 +35,7 @@ The core always comes first, and the own set never replaces a core scene. A dire
 | **Physical product / CPG / DTC** | **Primary packaging** (box, bottle, bag, label — front and three-quarter) · **Shelf or unboxing** (retail shelf next to neutral competitors, or a shipping mailer opened) · **Product detail page** (digital) | The pack is the brand's most-seen surface; it has to win on a shelf and in a thumbnail. |
 | **Services / local / hospitality** | **Storefront or office signage** · **Vehicle, uniform, or wayfinding** · **Proposal or pitch-deck cover** (or a **menu** for hospitality) | The brand is met in a place and in a sales document, not a product. |
 
-A hybrid business picks the module for its **primary revenue surface** and may borrow one scene from another. Cap the core at **9 scenes**. Each direction's own set adds 4–8 more, so a bigger core doesn't add evidence: it adds work and crowds out the scenes that show a direction's range.
+A hybrid business picks the module for its **primary revenue surface** and may borrow one scene from another. Cap the core at **9 scenes**. Each direction's own set adds 5–8 more, so a bigger core doesn't add evidence: it adds work and crowds out the scenes that show a direction's range.
 
 **Lock the core before any direction starts.** Write it into `.agents/design.md` (Presentation → Mockup kit) with each scene's number, camera note, and the copy-deck slots it uses. Every designer works to the same list. No direction drops a core scene because it looks weak there. A direction that looks weak on the billboard has told the founder something true.
 
@@ -85,4 +85,4 @@ Run this on every direction before it's presented. Check the rendered mockups, n
 - [ ] Every physical piece could actually be produced as shown.
 - [ ] Cover-the-logo on the billboard and the phone: still recognizably this direction (see `design-principles` → Distinctiveness Must Survive Application).
 - [ ] Squint at the core next to the other directions: the scenes are identical and the directions are not.
-- [ ] The own set has the same number of scenes as the other directions' sets, follows the core, and passes `mockup-design`'s set checklist (scale ladder, media mix, a typographic frame, motion).
+- [ ] The own set has the same number of scenes as the other directions' sets, follows the core, and passes `mockup-design`'s direction-set checklist (a typographic frame, a composite or repetition field, a macro, a human frame or digital close-up, motion).

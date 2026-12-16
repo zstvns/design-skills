@@ -148,10 +148,10 @@ The method is tool-agnostic: Flora is the default only because it's listed first
 
 - `design-principles` — the craft beliefs every spec traces to
 - `brand-strategy` — supplies the emotional target and the muses (hard prerequisite)
-- `creative-direction` — decides the direction and the motif; calls this skill for the board pass and for the base plates of its fixed mockup kit (creative-direction → mockup-kit.md); its element-standards.md sets the bar each class must clear
+- `creative-direction` — decides the direction and the motif; calls this skill for the board pass and for the base plates of its shared core mockup kit (creative-direction → mockup-kit.md); its element-standards.md sets the bar each class must clear
 - `logo-design` — the locked mark placed over imagery, never generated into it; its geometry seeds the pattern
 - `web-design` / `collateral-design` — draw imagery from the approved library; route back here for anything new
 - `motion-design` — motion character for any generated video or animated asset; sets the timing before a Premiere or After Effects cut and reviews it after
-- `mockup-design` — the post-logo mockup set; borrows this skill's grade and imagery-slop list, and is the only place brand artwork is placed into generated scenes
+- `mockup-design` — mockup sets, per direction inside creative direction and for the case study after the pick; borrows this skill's grade and imagery-slop list, and is the only place brand artwork is placed into generated scenes
 
 **Worked example:** [examples/magister](https://github.com/zstvns/design-skills/tree/main/examples/magister) — a full run, including the style test with every verdict (`.agents/assets/imagery/tests/style-test.html`).
