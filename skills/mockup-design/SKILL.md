@@ -31,7 +31,7 @@ Open `.agents/brand.md` and `.agents/design.md`.
 Ask early: **is a designer driving this, or is someone who wants to see their brand in real life?**
 
 - **Designer route.** They bring the stylescape and sketches of ideas; you turn them into a shot list, build the artwork, run the generations, and hand back a curated set plus everything editable (artwork HTML, house style, prompts). They see every control: lanes, models, the shot list, batch size.
-- **Non-designer route** (a founder, a client, a marketer). They answer one question in plain words; you do everything else. Five to twelve finished frames on one shareable page, each captioned as a concept, not a production proof. They never see a failed frame, a prompt or the word "lane."
+- **Non-designer route** (a founder, a client, a marketer). They answer one question in plain words; you do everything else. Five to twelve finished frames on one shareable page, each captioned as a concept, not a production proof. They never see a failed frame, a prompt or the word "lane." The craft rules don't relax for them: type is still set in code and placed, never written by the model, and you still check every glyph and the mark against the files. Tell them so in one plain line ("I set every word myself and check each one, and the logo, against your files").
 
 Both routes run the same seven steps. The difference is how much of the working you show. Inside creative direction the route is always the designer's: the team builds each direction's set, and the client sees it as part of the direction.
 
