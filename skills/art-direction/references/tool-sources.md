@@ -64,7 +64,7 @@ Checked **2026-11-11** from public pages. None of these tools were run for these
 | Connector doesn't expose Firefly generation | U | https://community.adobe.com/feature-requests-405/expose-firefly-generation-image-video-via-mcp-api-so-it-can-be-driven-from-claude-and-other-ai-agents-1637240 |
 | Free-tier watermark and commercial terms | U — undocumented; community posts conflict | https://dupple.com/learn/is-adobe-firefly-free |
 
-### Figma Weave (formerly Weavy) — outside this stack
+### Figma Weave (formerly Weavy)
 | Claim | Status | Source |
 |---|---|---|
 | Acquired by Figma; standalone at weave.figma.com; weavy.ai redirects | V | https://help.figma.com/hc/en-us/articles/35965787376919 |
@@ -92,7 +92,7 @@ Not run for these notes: no API key was used and nothing was signed up for. Ever
 | "SVG output" is a layered SVG of embedded base64 raster plates plus live `<text>`, with a flattened PNG preview; embedded rasters capped at 2K; single-turn only; API and Flow | V | https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering |
 | Every generated or edited image carries SynthID and C2PA Content Credentials | V | blog.google · cloud.google.com blog (above) |
 | Price: $0.034 per image at 1K in Gemini for business; API image output $30 per 1M tokens (~$0.034 at 1K) | V | cloud.google.com blog · aistudio.google.com (above) |
-| Integrations in Adobe, Comfy, Unreal Engine and Figma Weave (outside this stack) "rolling out" | U — announced only, not seen working in those tools | blog.google (above) |
+| Integrations in Adobe, Comfy, Unreal Engine and Figma Weave "rolling out" | U — announced only, not seen working in those tools | blog.google (above) |
 
 ## Adobe MCPs
 

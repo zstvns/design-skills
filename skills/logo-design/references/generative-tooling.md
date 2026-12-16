@@ -7,6 +7,7 @@ The single hardest-won lesson of this skill: **an agent hand-authoring SVG primi
 - **Generate the icon/abstract marks; never hand-draw them.** Use a generative surface to produce the sketch options and the candidate vectors.
 - **Set the wordmark in a licensed face and *outline* it — never generate the wordmark.** Generative tools garble letterforms (misspellings, broken glyphs). The logotype is chosen type, hand-tracked, then converted to paths (see *Outlining the wordmark* below).
 - **An agent-rendered mark is a wireframe stand-in, not delivery art.** Label it as such; a designer refines curve tension, optical weight, and the lockup ratio before it ships.
+- **Generated sketches are exploration for the designer, never the concept.** Inside creative direction, the logo concept a founder sees is the designer's drawing (SKILL.md → Where it runs). Hand them the sketches as raw material.
 
 ## Tool-agnostic by design
 

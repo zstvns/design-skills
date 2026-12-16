@@ -212,3 +212,4 @@ Material Symbols Sharp, loaded from Google Fonts (`opsz,wght,FILL,GRAD@20..48,40
 - **Motion on v5.** Port the motion pass to the current homepage; add duration tokens.
 - **One domain.** Deliverables use magister.io, magister.com, and magistermarketing.com interchangeably; pick one and sweep.
 - **Claude Design.** The kit is built (`assets/design-system/`); run `/design-sync` when someone will use it.
+- **Mockups.** No mockup set yet. Run `mockup-design` for the case-study set (after the pick, on the locked logo) and file it in `assets/mockups/`. The concepts were presented as stylescapes only, before directions became complete identity concepts.

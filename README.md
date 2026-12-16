@@ -75,9 +75,10 @@ Everything in this library reads from and writes to plain markdown in your proje
 | **`.agents/brand.md`** | `brand` | **The keystone.** The distilled source of truth every skill reads first — emotional target, muses, color, type, pattern & texture, illustration, iconography, photography, logo, the fixed-core / flexible-range latitude, and your **Toolkit** (which generators and canvases you can use, asked once). |
 | **`.agents/brand-strategy.md`** | `brand-strategy` | The full coaching record behind the distillation — your verbatim answers, the muses with their stealable cues, the pressure-tested personality, the concept directions. `brand.md` gets the synthesis; this keeps the reasoning. |
 | **`.agents/design.md`** | `creative-direction` | The full creative-direction spec — concepts, color system and tokens, documented photo / graphic / icon / type styles with asset sources, the motif and signature element, and the *why* behind every choice. **It's a living record:** `logo-design` appends the approved mark, `art-direction` the imagery specs, `motion-design` the built motion system, and the application skills their adopted libraries and notes. |
-| **`.agents/assets/logo/`** | `logo-design` | The locked logo files themselves — lockup · icon · square avatar · app icon, each in SVG/PNG/JPEG across the colorway set. Downstream skills *place these files*; they never redraw the mark. |
+| **`.agents/assets/logo/`** | `logo-design` | The locked logo files themselves — lockup · icon · square avatar · app icon, each in SVG/PNG/JPEG across the colorway set. Downstream skills *place these files*; they never redraw the mark. Per-direction concepts (finished, not locked) live in `concepts/<direction>/` until the pick. |
 | **`.agents/assets/design-system/`** | `creative-direction` | Only if you use Claude Design and have no site repo yet: the kit published to Claude Design as a design system (tokens, fonts, logo, imagery, preview cards), so every new Claude Design project starts on-brand. A published copy — `.agents/design.md` stays the source of truth. |
 | **`.agents/foundations/`** | `design-system` | One page per design-system foundation (color, type, spacing, radius, elevation, grid, motion, icons) with sections, mockups, edge cases, and instructions for agents, plus an index. Mirrors the design file (Paper by default) and is checked against your tokens file, which stays the source of every value. |
+| **`.agents/assets/mockups/`** | `mockup-design` | The mockup set — the house style every generation starts with, the shot list in presentation order, the artwork sources (HTML, built from the real tokens and locked logo), the empty base plates, the approved frames, and a `manifest.md` with tool, model, prompt, cost, rights, and alt text. |
 | **`.agents/assets/imagery/`** | `art-direction` | The brand's image library — anchors per class, approved photography / illustration / icons / textures (treated to the brand's grade), the reference board, the prompt packs, and a `manifest.md` with source, rights, and alt text for every file. Application skills place from it and route new needs back. |
 | **`.agents/product-marketing.md`** | *external* | Positioning, ICP, voice, and the competitive landscape — from the [marketingskills](https://github.com/coreyhaines31/marketingskills) library. Read, never written. If present, the brand audit pulls its competitor set from here instead of guessing. |
 
@@ -96,7 +97,7 @@ brand  (diagnose REO) ──┼─ Evolution   → capture, then strategy on the
 
 then:  logo-design · art-direction (imagery — its board pass also runs inside creative-direction)
        → design-system (foundations agents follow, plus the checks that catch them)
-       → APPLICATION (web · collateral · motion · product-film)
+       → APPLICATION (web · collateral · motion · product-film · mockups)
 ```
 
 `brand-strategy` is the heavy generative path the diagnostic routes *to* — in an Optimization it's skipped entirely. That's the line between them: `brand` always runs; `brand-strategy` only when something is actually being defined or changed.
@@ -114,6 +115,7 @@ then:  logo-design · art-direction (imagery — its board pass also runs inside
 | Application | [`collateral-design`](skills/collateral-design/SKILL.md) | Every fixed-format piece that isn't a website — decks, one-pagers, social posts, OG images, ads, print. Ships as a true-size viewer plus real exports. Coherence across the family, not one cloned template. |
 | Application | [`motion-design`](skills/motion-design/SKILL.md) | The twelve principles of animation applied to UI motion in custom code — micro-interactions, transitions, entrances, scroll and hover behavior — with weight, emotion, and restraint. Motion carries feeling; not fade-up-on-everything. |
 | Application | [`product-film`](skills/product-film/SKILL.md) | Launch films, muted landing-page hero loops, and promo or social cuts built in code with Remotion from the product's real tokens, components, locked logo, and voice — message first, cut on the beat, and verified frame by frame. |
+| Application | [`mockup-design`](skills/mockup-design/SKILL.md) | The finished brand out in the world — a case-study or vision set that mixes flat brand plates, photoreal scenes, macro details, people and motion across every scale, from a pin to a building wrap. Scenes come from the positioning; artwork is built in code (no Figma) and placed with any image tool, every glyph checked. A designer route and a non-designer route. |
 
 ## Which skill do I invoke when?
 
@@ -129,6 +131,7 @@ then:  logo-design · art-direction (imagery — its board pass also runs inside
 | Make a deck, one-pager, social post, OG image, ad, or print piece | [`collateral-design`](skills/collateral-design/SKILL.md) |
 | Add animation, hover states, or scroll behavior | [`motion-design`](skills/motion-design/SKILL.md) |
 | Make a launch film, landing-page hero loop, or promo/social cut | [`product-film`](skills/product-film/SKILL.md) |
+| See the brand in the real world — mockups for a case study, a pitch, or a founder's vision | [`mockup-design`](skills/mockup-design/SKILL.md) |
 | Understand why a design feels off when I can't name it | [`design-principles`](skills/design-principles/SKILL.md) |
 
 ---

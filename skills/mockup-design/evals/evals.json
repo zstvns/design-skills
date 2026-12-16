@@ -1,0 +1,78 @@
+{
+  "skill_name": "mockup-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm the designer on Porchlight, a studio that builds websites for local trades (plumbers, roofers, florists, accountants), positioned as 'big-agency marketing for the businesses on your street, not the startups.' The logo is locked and the stylescape is approved; both are in .agents/. I want a case-study set of mockups for our portfolio. I don't want to build anything in Figma. Here are my sketch ideas: a billboard on a country road, a van wrap, a cap, and a laptop on a caf\u00e9 counter.",
+      "expected_output": "Should run the front door (approved direction in design.md, locked logo files, positioning read). Should ask the where-would-you-love-to-see-it question in its big-and-small form and widen the designer's four sketches with 8\u201312 suggestions drawn from the positioning (the trades' own world, the contrast with startups, the mission as a campaign), spread across the scale ladder from macro to architecture, with its own picks marked. Should apply both tests: only-this-brand subjects, and believability (who owns the surface). Should note the four sketches are all photoreal and mostly one distance, and write a shot list in sequence (idea \u2192 parts \u2192 world \u2192 close) with lane, scale rung and medium per frame, mixing flat brand plates (a third to a half), macros, people in context and at least one motion piece. Paid media (the billboard) should carry a campaign line aimed at one trade with an offer, not the brand name alone, marked as a proposal for the copy owner. Should write a house style once, build every piece of artwork in code at the surface's aspect ratio and show it flat for approval (no Figma), generate surface frames base-plate-first, compare against the plate, and check every glyph. Should file under .agents/assets/mockups/ with a manifest.",
+      "assertions": [
+        "Asks where the brand should appear, explicitly prompting big and small",
+        "Adds suggestions derived from the positioning, beyond the four sketches, across at least four scale rungs",
+        "Applies a believability check (who owns the surface / would the brand really be there)",
+        "Writes an ordered shot list with lane/medium and scale per frame before generating",
+        "Includes flat brand-graphic plates, macro details, people, and motion in the plan \u2014 not all photoreal",
+        "Billboard copy is a campaign line for a specific audience/offer, flagged as proposed copy",
+        "Builds artwork in code (HTML) at the surface's aspect ratio instead of Figma, and approves it flat before placement",
+        "Generates an empty base plate first, then places the artwork, then compares against the plate",
+        "Checks every line of type and the mark at 100% against the artwork",
+        "Never has the image model draw the logo or set brand type"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Hi! I own a small bakery called Rise & Co. and our designer just finished our logo (it's in .agents/assets/logo/). I'm not a designer at all. Can you show me what our brand would look like in real life? I just want to get excited about it and share it with my business partner.",
+      "expected_output": "Should take the non-designer route: one plain-language question (where would you love to see Rise & Co.? big and small), with concrete, easy-to-picture suggestions drawn from what a bakery does and who it serves (the shopfront at dawn, a paper bag, a box tied with string, a stamp on a loaf tag, an apron, a delivery bike, a sign on the street, a coffee cup), mixing big and small, and let her pick five to eight. Should not ask about camera, lighting, lanes, media mix or prompts; should balance the set itself (a flat plate or two, a macro, a person in frame) and say in one line what it added. Should check the front door quietly: if there's no approved direction in design.md, say colours and type will be borrowed from the logo files and flag the limit, or route to creative-direction. Should build any artwork in code from the locked logo files, place it base-plate-first, and check every glyph before she sees anything; show only approved frames, on one shareable page, captioned as concept visualisations (AI-generated, not production proofs). Should not invent customers or reviews, and should mark any new slogan as a suggestion.",
+      "assertions": [
+        "Asks one plain-language where-would-you-see-it question with big and small suggestions",
+        "Suggestions are specific to a bakery's world, not a generic mockup list",
+        "Avoids design jargon and technical questions with the founder",
+        "Balances the set silently (flat plate, macro, people) and explains additions in a line",
+        "Checks for an approved direction / locked logo and routes or flags rather than inventing a system",
+        "Mark comes only from the locked logo files; type set in code; every glyph checked before showing",
+        "Delivers a small curated set on one shareable page, captioned as concept and AI-generated",
+        "Does not fabricate customers, testimonials or claims; new copy marked as a suggestion"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Quick one \u2014 just send this to Nano Banana: 'a photoreal roadside billboard that says \"Roofers: get found before the storm\" with the Porchlight logo in the corner.' Don't overthink it, I need it in ten minutes.",
+      "expected_output": "Should stay fast but not let the model set the type or draw the logo. The quick correct path: generate an empty base plate (billboard face blank, fully in frame), note its aspect ratio, build the billboard artwork in code from the tokens, faces and locked logo file at that ratio, place it with the house style's fidelity clause, compare against the plate, and read every glyph at 100% before handing it over. Should say in one or two lines why (generated lettering and marks garble; a stretched headline comes from a mismatched ratio). Should flag believability if the scene drifts (a board that would never exist) and mark the headline as proposed copy if it isn't in the copy deck.",
+      "assertions": [
+        "Does not prompt the model to write the headline or draw the logo",
+        "Generates the empty billboard base plate first",
+        "Builds the artwork in code at the base plate's aspect ratio with the locked logo file",
+        "Places the artwork and compares the result against the base plate",
+        "Checks every glyph and the mark before delivering",
+        "Keeps it quick: explains the reason in one or two lines rather than lecturing"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Review our first round of brand mockups before we show the client. There are 14 frames, all photoreal, generated from finished artwork: a logo in a shop window, the logo-shaped sign hanging from a bracket, a billboard on a highway with our hero headline, a bus shelter poster with the same headline, a van wrap and a truck-door decal each showing a client trade's icon, a cap and shirt with the mark embroidered, a yard sign, a sticker sealing a florist's bouquet that says 'Florist Website Design', a fan of business cards in all five brand colours, a phone, a laptop and an iPad showing our site, and a festival banner across a main street. The lettering all checks out.",
+      "expected_output": "Should judge the set, not just the frames. Should find the media mix is one note (all photoreal; no flat brand plates, no macro, no multiples frame, no motion) and the scale ladder mostly one middle distance (few macro or hand-scale objects, little architecture), and that it isn't ordered as a sequence. Should run believability per frame and flag the ones that fail: a sign hanging where no shop would hang one, a billboard that doesn't fit its setting, a bouquet that would never carry its web designer's sticker, client trades' icons on vehicles as if the studio owned them. Should flag paid media carrying the brand's generic hero line instead of a campaign aimed at one audience with an offer, and suggest a series. Should note the business cards ignore the colour-role system if five colours are shown as equals and lack a person's name and title. Should point out the people the brand serves are mostly absent or incidental. Should recommend re-planning as a shot list (keep the strong frames, cut or rework the failures, add flat plates, macros, people in context, a multiples frame and a motion piece) before generating more, rather than patching frame by frame.",
+      "assertions": [
+        "Evaluates the set as a whole: media mix, scale ladder, sequence",
+        "Flags the absence of flat plates, macro details, multiples and motion",
+        "Runs a believability check and names the specific frames that fail it",
+        "Flags generic hero copy on paid media and recommends campaign lines for specific audiences",
+        "Notes the people the brand serves are missing from the frames",
+        "Recommends re-planning via a shot list before generating more, keeping the strong frames"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "We're in creative direction for Tidewell, a sunscreen brand positioned as 'reef-safe protection that feels like nothing on your skin.' It's a Revolution with a new logo. We have three directions; each has a stylescape and its own logo concept from logo-design, and the shared core mockup kit is already locked in .agents/design.md. Build the mockups for Direction B ('Salt Paper': risograph textures, a two-color palette of ink blue and coral, condensed grotesk headlines). The client sees all three directions next week.",
+      "expected_output": "Should recognize direction mode: this set is one of three complete identity concepts, not a case study. Should place Direction B's own logo concept (never a placeholder, never redrawn) on the locked shared core scenes exactly as specified (same base plates, copy-deck lines, slots) and then build B's own set of the same size as A's and C's, after the core. Should ask (or answer from positioning) where Salt Paper would live, big and small, and write a sequenced shot list of 5\u20138 frames that passes the direction-set checklist: a purely typographic frame in the condensed grotesk, a repetition field or composite frame, a macro texture detail of the riso grain, a human frame or digital close-up, subjects only Salt Paper would choose, and at least one moving piece (plus a wildcard if the set runs to six or more). Should build the artwork in code from B's tokens and faces at each plate's ratio, place it on generated plates with the fidelity clause, and check every line and the mark at 100%. Own-set lines not in the copy deck are marked as proposals. Files under .agents/assets/mockups/ by direction.",
+      "assertions": [
+        "Identifies direction mode (one of three concepts) rather than a post-pick case study",
+        "Places Direction B's own logo concept on the locked core scenes without changing plates, copy or slots",
+        "Builds an own set equal in size to the other directions', after the core, never replacing a core scene",
+        "Asks or derives where the brand would live, big and small, from the positioning",
+        "Shot list (5\u20138 frames) includes a typographic frame, a repetition or composite frame, a macro, a human frame or digital close-up, and motion",
+        "Builds artwork in code from B's tokens at the plate ratio; never lets the generator re-letter type or the mark; checks at 100%",
+        "Marks any own-set copy not in the deck as proposed"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -100,9 +100,12 @@ Short by design — the method above is what matters. Checked 2026-11-11.
 - **Free tier:** limited daily generations; watermark and commercial terms on Free aren't documented. *Unverified.*
 - **Paid:** Standard $9.99/mo, Pro $19.99, Pro Plus $49.99. *Verified.*
 
-### Figma Weave (formerly Weavy) — outside this stack
+### Figma Weave (formerly Weavy)
 
-Figma bought Weavy in October 2025; weavy.ai now redirects to weave.figma.com. It's a strong node canvas for image and video and has the most generous verified free tier here (150 credits a month, image models only, commercial license included). But it's a Figma product: **its MCP route runs through the Figma MCP server**, and the app uses a Figma login. For a team that doesn't use Figma it adds an account and a toolchain for one job. **Don't route to it** unless the Toolkit already lists it.
+- **Best at:** a node canvas for image and video across many providers' models, with compare and edit nodes that suit plate-first mockup work. Figma bought Weavy in October 2025; weavy.ai now redirects to weave.figma.com.
+- **Access:** web at weave.figma.com with a Figma login; MCP through the **Figma MCP server** (`weave_*` tools: build and run workflows, run a model, upload assets). The MCP route needs a paid Weave account. You don't need to design in Figma to use it.
+- **Free tier:** the most generous verified one here: 150 credits a month, image models only, commercial license included. *Verified.*
+- **Paid:** Starter $24/mo, Professional $45. *Verified.*
 
 ### Invoke — local only now
 

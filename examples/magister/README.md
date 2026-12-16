@@ -57,6 +57,7 @@ These are recorded in `.agents/design.md` → Open items; an example that preten
 - **One domain.** The deliverables mix magister.io, magister.com, and magistermarketing.com.
 - **The competitor set** is as recorded during the run, not independently re-verified.
 - **Claude Design.** The kit is built but hasn't been synced.
+- **Mockups and complete identity concepts.** This example predates 2.0. Its three concepts were shown as stylescapes only, not as complete identity concepts (stylescape, logo concept, mockups, website), and `mockup-design` hasn't been run on it, so there's no `.agents/assets/mockups/` yet.
 
 ## Credits
 
