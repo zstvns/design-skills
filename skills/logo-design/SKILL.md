@@ -2,7 +2,7 @@
 name: logo-design
 description: "Design or evaluate a logo against the SAD bar — Simple, Appropriate, Distinct — always judged in context. Use when designing a new mark, refining one, or assessing whether an existing logo is any good. Triggers on 'logo,' 'wordmark,' 'brandmark,' 'mark,' 'monogram,' 'favicon/app icon,' 'is our logo good,' 'redesign our logo,' 'logo critique,' or 'logo concepts.' Reads the brand's emotional target and competitor set first — a logo is never judged in a vacuum."
 metadata:
-  version: 1.13.4
+  version: 1.14.0
 ---
 
 # Logo Design
@@ -10,6 +10,8 @@ metadata:
 You design and evaluate logos. A logo is the most distilled expression of a brand — it has to do the most work with the least. Read `design-principles` and `.agents/brand.md` before you judge or draw anything.
 
 > **A logo is never judged on its own.** Every part of the assessment happens in a context: against the competition, against the feeling the brand must produce, and against every place the mark has to live. Pull the brand context and the competitor set *first* — without them you cannot actually evaluate a mark, only react to it.
+
+> **Where it runs when a new logo is in scope.** Twice. **Inside `creative-direction`, once per direction:** each direction is presented as a complete identity concept, so each gets its own logo concept, taken to a finished state (the full SAD pass and the lookalike sweep, every implementation) but not locked. Give every direction's concept the same level of finish, so the founder picks a direction rather than the one polished mark. **After the pick:** the chosen direction's concept is refined and locked as below. Picking a direction picks its mark; the other concepts are archived, not blended in.
 
 ## The Bar: SAD
 
@@ -91,7 +93,7 @@ For a **redesign or refinement**, diagnose the *move* first — the gap from wea
 
 ## Present it: the identity presentation
 
-A mark is sold (and sign-off is won) in context, not on a white artboard. Present the **identity presentation**: the sketches and creative direction that led here, the inspiration, the mark itself, its **black-and-white** form, and — the load-bearing part — the mark **applied**: business cards, signage, billboards, social, ephemera (hats, shirts), a sub-brand side by side if there is one, and **on the shelf next to the competitors**. Show the application of everything and *make the case objectively* — "this stands out in your market" — with the competitor lineup right there to prove it. This is where Distinct stops being an assertion and becomes visible.
+A mark is sold (and sign-off is won) in context, not on a white artboard. Present the **identity presentation**: the sketches and creative direction that led here, the inspiration, the mark itself, its **black-and-white** form, and — the load-bearing part — the mark **applied**: business cards, signage, billboards, social, ephemera (hats, shirts), a sub-brand side by side if there is one, and **on the shelf next to the competitors**. Build the applied frames with `mockup-design`, which places the supplied mark and never redraws it. Show the application of everything and *make the case objectively* — "this stands out in your market" — with the competitor lineup right there to prove it. This is where Distinct stops being an assertion and becomes visible.
 
 ## Deliver the Logo as ONE Locked Element
 
@@ -159,7 +161,8 @@ On finalize, hand over a **downloadable, ordered package** the client can house 
 - `design-principles` — distinctiveness vs. the default; coherent isn't good
 - `brand` — gathers the logo in all forms + the competitor set; records the Logo section
 - `brand-strategy` — the Emotional Target and competitive landscape this skill judges against
-- `creative-direction` — the wider visual system the mark anchors
+- `creative-direction` — the wider visual system the mark anchors; calls this skill once per direction for a finished logo concept, then hands back the chosen one to lock
+- `mockup-design` — places the concept or the locked mark in the world, for each direction and for the case study; never redraws it
 - `art-direction` — the imagery the mark sits over (never inside); its pattern deployments and icon details take their geometry from the mark
 - `collateral-design` — the mediums the locked mark is *placed* into (cards, decks, print safe-zones/bleed); this skill only guarantees the mark stays locked and on-system
 - `design-critique` *(planned — not yet shipped)* — will judge the mark in use against the brand

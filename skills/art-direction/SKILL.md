@@ -2,7 +2,7 @@
 name: art-direction
 description: "Turn the creative direction into the brand's actual imagery — photography, illustration, iconography, and pattern & texture, and how they combine. Implies each style from the brand strategy, finds real reference images on the web that fit the mood, writes a spec tight enough that two people would converge on it, then produces assets with whatever the operator has (ChatGPT or Gemini prompt packs, a connected generator like Flora, or treated free stock), reviews every result against the spec, and files an approved library. Use while building creative-direction stylescapes, whenever a page or piece needs on-brand imagery, or when the user mentions 'art direction,' 'photo style,' 'photography direction,' 'illustration style,' 'test our illustration style,' 'icon style,' 'image style,' 'find reference photos,' 'mood images,' 'what should our photos look like,' 'generate brand images,' 'ChatGPT image prompts,' 'make our images on-brand,' 'pattern,' 'texture,' 'which image generator,' or 'retouch in Photoshop.'"
 metadata:
-  version: 1.5.0
+  version: 1.6.0
 ---
 
 # Art Direction
@@ -119,7 +119,7 @@ Figma Weave (formerly Weavy) is a capable node canvas but sits outside a no-Figm
 
 ## Rules That Don't Bend
 
-- **No logo and no brand type inside generated imagery.** Generators garble both, and a baked-in mark can't be reused or updated. Set the type and place the locked logo files (`.agents/assets/logo/`) on top, in layout.
+- **No logo and no brand type inside generated imagery.** Generators garble both, and a baked-in mark can't be reused or updated. Set the type and place the locked logo files (`.agents/assets/logo/`) on top, in layout. **One exception, for mockups only:** finished artwork (type set in code, the locked logo file placed) may be put onto a surface by an image model as supplied, then checked letter for letter against the artwork (`mockup-design`). The model places it; it never draws the mark or sets the type, and those frames are mockups, not library imagery.
 - **Never prompt "in the style of [a living artist or photographer]."** Describe the qualities you want — light, line, palette, texture. It's both the ethical line and the better prompt.
 - **Never fabricate the real.** No generated "customers," "team members," or testimonial portraits presented as real people; no generated likeness of a real person; no generated product shots passed off as the actual product; **no generated "archival" or historical photograph** — when the muse is history, use the real archive (much of it is public domain). Show the product through real screenshots or branded abstractions (see `creative-direction` → element-standards.md).
 - **Reference-only never ships.** If the right image is a reference you can't license, generate or shoot toward it with the anchors — don't use it.
@@ -152,5 +152,6 @@ Figma Weave (formerly Weavy) is a capable node canvas but sits outside a no-Figm
 - `logo-design` — the locked mark placed over imagery, never generated into it; its geometry seeds the pattern
 - `web-design` / `collateral-design` — draw imagery from the approved library; route back here for anything new
 - `motion-design` — motion character for any generated video or animated asset; sets the timing before a Premiere or After Effects cut and reviews it after
+- `mockup-design` — the post-logo mockup set; borrows this skill's grade and imagery-slop list, and is the only place brand artwork is placed into generated scenes
 
 **Worked example:** [examples/magister](https://github.com/zstvns/design-skills/tree/main/examples/magister) — a full run, including the style test with every verdict (`.agents/assets/imagery/tests/style-test.html`).

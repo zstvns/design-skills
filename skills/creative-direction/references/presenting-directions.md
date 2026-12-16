@@ -8,10 +8,11 @@ The preferred way to show creative directions is a **small, deployed web app, on
 
 - **One deployment per client.** Its own URL, its own content, nothing shared between clients. The founder forwards the link to their team, and everyone sees the same thing.
 - **Three directions, each authored independently.** In a team, each direction comes from a different designer, so the three are genuinely different answers and not one person's taste three ways. Working alone (or as one agent), build each direction as a separate pass from the same brief, and don't look at the others until each one stands on its own. Credit the author on each direction ("by [name]").
-- **Each direction is shown three ways**, as tabs on that direction:
+- **Each direction is shown as a complete identity concept**, as tabs on that direction:
   1. **Stylescape**: the animated bento board, at a fixed **16:10** frame so every board is judged at the same proportion, and scaled to fit, not reflowed. Built to the full anatomy in [stylescapes.md](stylescapes.md), with ambient motion that respects `prefers-reduced-motion`.
-  2. **Mockups**: the direction applied to the fixed mockup kit, digital and physical scenes on one board, identical scenes across directions. See [mockup-kit.md](mockup-kit.md).
-  3. **Website**: a full, interactive homepage in the direction, built in code with real interactions, not a picture of a page. It's the strongest carry-through proof there is: the founder scrolls, hovers, and clicks the direction.
+  2. **Logo** (when a new logo is in scope): the direction's finished logo concept, from `logo-design`: the lockup, the mark alone, black and white, small sizes, and the idea behind it in a line.
+  3. **Mockups**: the shared core scenes (identical across directions, see [mockup-kit.md](mockup-kit.md)), then the direction's own mockup set from `mockup-design`: its own scenes, media, camera and motion, the logo concept in every frame.
+  4. **Website**: a full, interactive homepage in the direction, built in code with real interactions, not a picture of a page. It's the strongest carry-through proof there is: the founder scrolls, hovers, and clicks the direction.
 - **Navigation:** a persistent side nav listing each direction (number, name, author, and a mark for the team pick once there is one), then the team verdict. A short intro for first-time visitors explains what they're looking at and why there are three.
 
 ## Compare
@@ -59,7 +60,7 @@ The last stop is a **verdict page**: the team's recommendation, not just a menu.
 Put short, standing notes in the app where the founder will see them before reacting:
 
 - **A note on the websites:** they show each direction applied to a real page. Copy, content, and sections are placeholders; react to the look and feel.
-- **A note on the logo** (Revolution): the mark is designed separately, after the direction is chosen. Whatever mark appears is a placeholder, the same in every direction. Judge everything around it.
+- **A note on the logo** (Revolution, new logo): each direction comes with its own logo concept, finished but not yet locked. The chosen one is refined after the pick. The logo and the direction travel together: picking a direction picks its mark, so say so, and say whether a mark could move to another direction.
 - **How to give feedback:** gut reaction first (which one feels most like the brand, and why), then specific pinned notes. Share the link with the team.
 - **What happens next:** the chosen direction gets refined, then becomes the foundation for the real pages.
 
@@ -75,11 +76,11 @@ Put short, standing notes in the app where the founder will see them before reac
 
 - [ ] One deployment for this client; the link works for someone outside the team
 - [ ] Three directions, independently authored, each credited
-- [ ] Each has Stylescape (16:10, animated, reduced-motion-safe), Mockups (full locked kit), and Website (interactive, built in code)
-- [ ] Slider and side-by-side compare line up in every view
+- [ ] Each has Stylescape (16:10, animated, reduced-motion-safe), Logo concept (when a new logo is in scope), Mockups (shared core + the direction's own set), and Website (interactive, built in code)
+- [ ] Slider and side-by-side compare line up in the Stylescape, Logo, core Mockups and Website views
 - [ ] Comment pins work on boards, mockups, and pages
 - [ ] Rationale complete per direction: walkthrough video, client-call inspiration, muses, thinking, board checklist with nothing missing
-- [ ] Every website and mockup uses the shared copy deck
+- [ ] Every website and shared-core mockup uses the shared copy deck; a direction's own scenes may add its own lines, marked as proposals
 - [ ] Notes on the websites and the logo are visible before the founder reacts
 - [ ] Verdict written: gains and trade-offs per direction, and the team pick with its reason (unless the client is choosing unaided)
-- [ ] Deployment URL and mockup kit recorded in `.agents/design.md`
+- [ ] Deployment URL, the locked core kit and each direction's own-set shot list recorded in `.agents/design.md`

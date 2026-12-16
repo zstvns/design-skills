@@ -2,7 +2,7 @@
 name: creative-direction
 description: "Translate a brand's strategy — its emotional target and muses — into the concrete visual system: color, typography, composition, pattern & texture, iconography, illustration, and photography, as one coherent language. Use after brand-strategy and before logo or application work, or when the user mentions 'creative direction,' 'visual identity,' 'visual system,' 'design language,' 'stylescape,' 'pick our colors and fonts,' 'Facetypes,' 'free fonts,' 'define our look,' 'present the directions,' 'compare the concepts,' 'mockups for each direction,' or an audit's moving-forward items. This is where 'what it should feel like' becomes 'what it looks like.'"
 metadata:
-  version: 1.21.3
+  version: 1.22.0
 ---
 
 # Creative Direction
@@ -11,7 +11,7 @@ You establish a brand's **visual system** — every asset class, one coherent la
 
 Read `design-principles` first. This skill is where its rules get *applied*: contrast-not-competition, restraint, five stops, emotion before execution, and "state why, or the default stands."
 
-> **Position in the sequence:** after `brand` (the audit/context) and `brand-strategy` (the feeling + muses), before `logo-design` and the application skills. The audit *diagnoses*; this skill *builds the cure*.
+> **Position in the sequence:** after `brand` (the audit/context) and `brand-strategy` (the feeling + muses), before the application skills. Each direction is presented as a **complete identity concept**, so this skill calls `logo-design` (a finished logo concept per direction, when a new logo is in scope), `mockup-design` (each direction's mockup set) and the website build *inside* the direction work; after the pick, `logo-design` refines and locks the chosen mark. The audit *diagnoses*; this skill *builds the cure*.
 
 ## Hard Prerequisite: the Emotional Target and Muses
 
@@ -25,7 +25,7 @@ Open `.agents/brand.md`. You need:
 
 ## Scope by Depth
 
-- **Revolution** — build the system from scratch as **three genuinely distinct concepts**, presented as stylescapes (see [references/stylescapes.md](references/stylescapes.md)). Each concept is a different plausible answer to the emotional target — different muses, color story, type pairing, and attitude — not three shades of one idea. Stylescapes are *real intended assets*, not mood boards: expressive and free, not yet constrained by buildability.
+- **Revolution** — build the system from scratch as **three genuinely distinct concepts**, each presented as a **complete identity concept**: the stylescape (see [references/stylescapes.md](references/stylescapes.md)), a finished logo concept made for that direction (via `logo-design`, when a new logo is in scope), its mockups (via `mockup-design`), and its website. A founder can't picture a direction from a board alone, and a direction judged without its mark is judged half-built. Each concept is a different plausible answer to the emotional target — different muses, color story, type pairing, and attitude — not three shades of one idea. Stylescapes are *real intended assets*, not mood boards: expressive and free, not yet constrained by buildability.
 - **Evolution** — one direction, anchored on the **fixed core** (the equity being kept — often the logo, name, or a color). Start from the primary touchpoint (usually the hero/website) and change only the deltas the strategy named: carry the kept assets forward, introduce the new type, motif, or palette around them.
 - **Optimization** — mostly out of scope. The direction already exists; the work is execution (`web-design`, `collateral-design`). At most a light pass to *document* the existing system so it can be enforced.
 
@@ -81,12 +81,12 @@ Run your own work through the same gauntlet the audit runs — **adversarially, 
 - **Give it a walkthrough first, then present.** Talk each concept through — the muses, the abstraction, why it answers the feeling — before handing it over. A stylescape without its narrative is just arrangement.
 - **Name the challenges, honestly.** For each direction, say what would be *hard* to implement across the board, and **how different it actually is from the competitors** — the things the client needs to weigh to decide. Don't only sell; surface the tradeoffs.
 - **Close with a comparison — per direction or a synopsis at the end.** For each concept, answer the questions that actually drive the pick: the **challenges**, the **pros**, **is this the most differentiated?**, and **is this the most on-brand with the emotion you're trying to elicit?** Fold it into each direction's walkthrough or give a synopsis that weighs all three against each other at the close.
-- **Present in a presentation app (preferred).** One deployment per client: each direction shown as **Stylescape**, **Mockups**, and an interactive **Website**, with slider and side-by-side compare, comment pins, a Rationale panel (walkthrough, muses, thinking, board checklist), and a team verdict. A **shared copy deck** means every direction is judged on the same words. Structure and build: [references/presenting-directions.md](references/presenting-directions.md).
-- **Prove it has legs applied — on one fixed mockup kit.** Clients want to see it real, not abstract. Lock a standard set of scenes before any direction is built (laptop hero, phone, social/OG, email, business card, billboard, tee, plus a module for SaaS, physical product, or services), and apply every direction to the *same* scenes, angles, and copy, so the founder compares directions, not scenes. Kit, rules, sourcing, and checklist: [references/mockup-kit.md](references/mockup-kit.md). A concept that looks great on the board but thin when applied hasn't earned the pick (see the carry-through gate above).
+- **Present in a presentation app (preferred).** One deployment per client: each direction shown as **Stylescape**, **Logo** (when a new logo is in scope), **Mockups**, and an interactive **Website**, with slider and side-by-side compare, comment pins, a Rationale panel (walkthrough, muses, thinking, board checklist), and a team verdict. A **shared copy deck** means every direction is judged on the same words. Structure and build: [references/presenting-directions.md](references/presenting-directions.md).
+- **Prove it has legs applied — a shared core, then each direction's own world.** Clients want to see it real, not abstract. Lock a **shared core** of scenes before any direction is built (up to nine: laptop hero, phone, social/OG, email, business card, billboard, tee, plus one or two from the business-type module), applied to every direction on the same base plates and copy, so the founder can compare like for like. Then each direction gets its own mockup set from `mockup-design`: the scenes, media and camera only that direction would choose, with its own logo concept in every frame. Core, rules, sourcing, and checklist: [references/mockup-kit.md](references/mockup-kit.md). A concept that looks great on the board but thin when applied hasn't earned the pick (see the carry-through gate above).
 - **Document the styles and their sources.** Photo / graphic / icon / typography styles, and where any sourced assets came from (stock, Envato, Freepik, etc.) — notes now save the application skills from guessing later.
 - **Revolution:** present the three stylescapes; the client picks one. **Push for one idea, not a Frankenstein.** A little modularity is fine, but merging concepts usually averages three ideas into none. When a client asks to graft (e.g. this concept's type on that one's board), *knowing the emotional target lets you reject the merge that betrays it* — a merge is legitimate only if it still produces the feeling and has its own single story (see [references/stylescapes.md](references/stylescapes.md) → synthesis vs. averaging).
 - **Evolution:** present the direction against the *current* state so the deltas are unmissable.
-- Get **explicit approval** before `logo-design` and the application skills build on it — everything downstream compounds on this decision. (Run creative direction *before* any naming project.)
+- Get **explicit approval** before the chosen mark is refined and locked (`logo-design`) and the application skills build on it — everything downstream compounds on this decision. (Run creative direction *before* any naming project.)
 - **Write the approved system into `.agents/brand.md`** (the Visual system section, plus updates to Fixed core / Flexible range), recording the *why* behind each choice — the rationale is what survives handoffs and lets a later critique judge flexes.
 
 ## The Deliverable
@@ -109,7 +109,7 @@ Plus, if the client wants it, a **published copy** (Notion, PDF) generated *from
 - [ ] Motif is ownable and doesn't collide with a competitor's
 - [ ] Every element traces to a muse or the emotional target
 - [ ] Adversarial self-audit run on the *rendered* board (AI-slop tropes listed, not "none"; applied fragment passes cover-the-logo) before presenting
-- [ ] Challenges + competitor-differentiation named; every direction applied to the same locked mockup kit with the shared copy deck
+- [ ] Challenges + competitor-differentiation named; each direction presented complete (stylescape, logo concept when a new logo is in scope, mockups, website); every direction runs the same shared core scenes with the shared copy deck, plus its own mockup set
 - [ ] Client approval secured; full record written to `.agents/design.md`; distilled system written to `.agents/brand.md`
 - [ ] If the operator uses Claude Design: system published as a design system (kit or repo), validation checked, project recorded in `.agents/design.md`
 
@@ -119,6 +119,7 @@ Plus, if the client wants it, a **published copy** (Notion, PDF) generated *from
 - `brand` — the audit that diagnoses; its categories are this skill's acceptance test
 - `brand-strategy` — supplies the emotional target and muses (hard prerequisite)
 - `art-direction` — the imagery: photography, illustration, iconography, and pattern & texture, as specs and real assets (board pass for the stylescapes, system pass on the chosen direction)
-- `logo-design` — the mark, designed inside this system
+- `logo-design` — a finished logo concept inside each direction (when a new logo is in scope), then refinement and lock-up of the chosen one
 - `web-design` / `collateral-design` — apply the approved system with real copy
+- `mockup-design` — each direction's own mockup set, and the full case-study set after the pick
 - `design-critique` *(planned — not yet shipped)* — will judge later work against what's recorded here

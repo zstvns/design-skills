@@ -47,6 +47,7 @@ Skills read and write plain markdown in the *user's* project under `.agents/`. C
 | `.agents/assets/logo/` | `logo-design` | The locked logo *files*. Downstream skills place them; they never redraw the mark. |
 | `.agents/assets/design-system/` | `creative-direction` | The kit published to Claude Design via `/design-sync` when no site repo exists — `tokens.css`, licensed fonts, logo copies, rights-cleared imagery, preview cards. A published copy; `.agents/design.md` stays the source of truth. |
 | `.agents/foundations/` | `design-system` | One page per foundation (sections, mockups, edge cases, instructions for agents) plus `README.md` as the index. Mirrors the design file (Paper by default) and is checked against the project's tokens file, which stays the source of every value. |
+| `.agents/assets/mockups/` | `mockup-design` | The mockup set — house style, shot list, artwork sources (HTML), base plates, approved frames, and `manifest.md` (tool, model, prompt, cost, rights, alt text). Places the locked logo and the approved system; never redraws either. |
 | `.agents/assets/imagery/` | `art-direction` | The image library — anchors, approved assets per class, references, prompt packs, and `manifest.md` (source, rights, alt text). Application skills place from it and route new needs back. |
 | `.agents/product-marketing.md` | *external* | From the marketing-skills library. Read, never written. |
 

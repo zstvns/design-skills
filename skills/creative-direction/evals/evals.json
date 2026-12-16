@@ -73,16 +73,17 @@
     {
       "id": 6,
       "prompt": "Three designers have each built a stylescape for our client, a DTC coffee brand. Designer A put theirs on a billboard and a phone, B did packaging and a tote, C did a laptop site and an Instagram post, and each wrote their own headlines. The founder needs to pick one next week. How should we present them?",
-      "expected_output": "Should flag that the founder would be comparing scenes and copy, not directions, and fix it with a fixed mockup kit locked for the engagement: the core scenes (laptop homepage hero, phone, social/OG card, email, business card, billboard or poster, tee) plus the physical-product module (primary packaging, shelf or unboxing, product detail page), the same for all three. Every direction goes on the same base plates (same angle, crop, light, generated or sourced once via art-direction, never regenerated per direction), uses one shared copy deck slot by slot, and carries the same labelled placeholder mark. Should recommend the presentation app: one deployment for the client, each direction as Stylescape (16:10 board), Mockups (the kit), and an interactive Website, with slider and side-by-side compare, comment pins, a Rationale panel per direction (walkthrough video, client-call inspiration, muses, thinking, board checklist), and a team verdict with gains and trade-offs per direction and the team pick. Should run the per-direction mockup checklist before presenting and record the kit and deployment in .agents/design.md.",
+      "expected_output": "Should flag that the founder would be comparing scenes and copy, not directions, and fix it with a shared core mockup kit locked for the engagement: the core scenes (laptop homepage hero, phone, social/OG card, email, business card, billboard or poster, tee) plus one or two physical-product module scenes (primary packaging, shelf or unboxing, or a product detail page), the same for all three, capped at nine. Every direction goes on the same base plates (same angle, crop, light, generated or sourced once via art-direction, never regenerated per direction), uses one shared copy deck slot by slot, and carries its own logo concept (or the kept logo) in the same position at the same level of finish, never a polished mark against a placeholder. After the core, each direction adds an equal-sized set of its own scenes via mockup-design, where the designers' billboard, tote and Instagram ideas can live without replacing core scenes. Should recommend the presentation app: one deployment for the client, each direction as a complete identity concept (Stylescape 16:10 board, Logo concept when a new logo is in scope, Mockups = core then own set, interactive Website), with slider and side-by-side compare on the core, comment pins, a Rationale panel per direction, and a team verdict with gains and trade-offs per direction and the team pick. Should run the per-direction mockup checklist before presenting and record the core kit, own-set shot lists and deployment in .agents/design.md.",
       "assertions": [
         "Identifies that different scenes and different copy make the directions incomparable",
-        "Defines one locked mockup kit (core scenes + physical-product module) applied to every direction",
-        "Requires the same base plates, angles, and lighting; never regenerates scenes per direction",
-        "Requires a shared copy deck for every website and mockup",
-        "Uses one identical, labelled placeholder mark in Revolution work",
-        "Recommends the presentation app: Stylescape / Mockups / Website per direction, compare, comments, rationale, team verdict",
+        "Defines one locked shared core kit (core scenes + physical-product module) applied to every direction",
+        "Requires the same base plates, angles, and lighting on the core; never regenerates core scenes per direction",
+        "Requires a shared copy deck for every website and core mockup",
+        "Each direction carries its own logo concept (or the kept logo) at the same finish and position; no polished mark against a stand-in",
+        "Adds an equal-sized own set per direction after the core (via mockup-design), never replacing a core scene",
+        "Recommends the presentation app: each direction as a complete identity concept (Stylescape / Logo / Mockups / Website), compare, comments, rationale, team verdict",
         "Routes base-scene production to art-direction",
-        "Records the kit and deployment in .agents/design.md"
+        "Records the core kit, own sets and deployment in .agents/design.md"
       ],
       "files": []
     },
