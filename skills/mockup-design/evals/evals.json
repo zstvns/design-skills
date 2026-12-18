@@ -73,6 +73,21 @@
         "Marks any own-set copy not in the deck as proposed"
       ],
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Round two of the mockups for Harbor & Pine, a bookkeeping firm for independent shops, is due Friday. The client's notes from their walkthrough: the bumper sticker looks huge on the truck, they hated the shot with autumn leaves blowing past the shop window, two frames both show the same florist, and the billboard video just has the sign wobbling. They also want a new clip of the shop owner's phone showing our invoicing screen, and the brand mark animating for the opener. We use Flora. Plan the round.",
+      "expected_output": "Should map each note to its frame and fix the cause, not just the frame: state the sticker's real size and what it's next to (a standard bumper sticker, small relative to the tailgate); ban symbolic effects set-wide (no falling leaves anywhere, frame closer with nothing in the air) and write that rule into the house style or prompt log; replace the repeated florist with a different business so no subject repeats. For the billboard video, describe a motivated camera or world move (the camera pans with the road streaming past) instead of moving the sign. For the phone clip, never let the model animate the screen: a chroma-green screen plate, a locked camera, and the real invoicing screen recorded or built in code and keyed in with a perspective warp. For the opener, storyboard the mark's animation frame by frame for approval first, then build it in code from the stylescape's own easing and timing, rendered deterministically, not generated. Should batch the stills, review them as a contact sheet and re-run only failures, keep the artwork lock + scene + house style prompt structure, quote the video cost in dollars and wait for approval before spending, and show the round on one page with only the changed tiles tagged as updated.",
+      "assertions": [
+        "Fixes the sticker by stating real-world size and relation, not just re-rolling",
+        "Turns the falling-leaves note into a set-wide ban on symbolic effects and records it as a rule",
+        "Replaces the repeated subject so no business appears twice",
+        "Billboard video: the camera or the world moves, not the sign",
+        "Phone clip: chroma-green screen keyed with real, code-built or recorded screen content; the model never animates the UI",
+        "Mark animation is storyboarded for approval first, then built in code from the stylescape's own motion, not generated",
+        "Quotes the video cost in dollars and waits for approval before spending",
+        "Re-runs only the failed frames and shows the round with only the changed tiles tagged as updated"
+      ]
     }
   ]
 }

@@ -2,7 +2,7 @@
 name: mockup-design
 description: "Show a finished brand out in the world — a case-study or vision set of mockups that mixes flat brand plates, photoreal scenes, macro details, people and motion across every scale, from an enamel pin to a building wrap. Starts from one question (where would you love to see this brand?), turns sketches or a sentence into a shot list drawn from the positioning, builds the artwork in code (no Figma), places it on generated scenes with any image tool (Flora, Figma Weave, Higgsfield, ChatGPT, Gemini), and checks every line of type. Use for each direction inside creative direction, after the pick for the case study, or when the user mentions 'mockups,' 'brand mockups,' 'case study,' 'portfolio shots,' 'show the brand in real life,' 'see our brand in the world,' 'billboard mockup,' 'merch mockup,' 'put our logo on,' 'brand in context,' 'identity presentation,' 'campaign mockups,' or 'Nano Banana mockups.' Not the fixed comparison kit for choosing between directions (that's creative-direction)."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Mockup Design
@@ -43,7 +43,7 @@ Both routes run the same seven steps. The difference is how much of the working 
 
 Before any generation, write `.agents/assets/mockups/shot-list.md`: every frame in presentation order, each with its **lane** (flat, surface, object, shoot, 3D, motion), **scale rung** (macro, hand, body, room, street, architecture), **medium**, **camera** (angle, distance, crop), whether it **moves**, the scene in one line, and the copy-deck slot it uses. Order it as **idea → origin (if any) → parts → world → close**, and run the set checklist on the list ([references/presentation-patterns.md](references/presentation-patterns.md) → Set Checklist):
 
-- Flat, typographic and composite frames a third to a half; photoreal under about half; at least two macros; a 3D or digital close-up
+- Photo-in-context up to about 60%; flat, typographic and composite frames at least a quarter; standalone motion 10–20%; at least two macros; a 3D or digital close-up
 - At least one purely typographic frame, one composite (2-up to 4-up), one repetition field or product on the brand color
 - Human frames and digital frames both present; one planned wildcard that only this brand could pull off
 - Motion planned across the set, not one closing piece
@@ -51,6 +51,7 @@ Before any generation, write `.agents/assets/mockups/shot-list.md`: every frame 
 - At least four scale rungs, including macro and street-or-architecture
 - At least three subjects only this brand would make
 - Paid media carries a campaign line and an offer, not just the logo
+- No subject repeats; people cast believably for their work and varied in age, gender and skin tone across the set
 
 Those are the headline checks; the full list (believability, people, multiples, ordering) and the shorter **direction-set** list for 5–8 frames inside creative direction are in [references/presentation-patterns.md](references/presentation-patterns.md) → Set Checklist. Run the one that fits the context, here and again in Step 6.
 
@@ -58,11 +59,11 @@ Those are the headline checks; the full list (believability, people, multiples, 
 
 ## Step 3 — Write the House Style
 
-One block, written once: the fixed fidelity clause, the brand's world (hex anchors, grade, places, people, the category look to avoid), and the camera and light. Every generation starts with it. Template and examples: [references/production.md](references/production.md) → The House Style.
+One block, written once: the fixed fidelity clause, the brand's world (hex anchors, grade, places, people, the category look to avoid), and the camera and light. Every prompt is three blocks in the same order: the artwork lock, the scene (with the object's real size and the exact words allowed), the house style. Template and examples: [references/production.md](references/production.md) → The House Style.
 
 ## Step 4 — Build the Artwork in Code
 
-Every surface that carries the brand gets flat artwork first: HTML from the real tokens, licensed faces and the locked logo files, at the exact size of the surface it's going on. Flat-lane frames are finished here. **Show artwork flat for approval before placing it.** This is the step that replaces Figma.
+Every surface that carries the brand gets flat artwork first: HTML from the real tokens, licensed faces and the locked logo files, at the exact size of the surface it's going on, screenshotted to PNG. Finish it like a designer: balanced line breaks, no widows, hung quotes, one spelling convention. Flat-lane frames are finished here. **Show artwork flat for approval before placing it.** This is the step that replaces Figma.
 
 ## Step 5 — Generate by Lane
 
@@ -70,7 +71,9 @@ Every surface that carries the brand gets flat artwork first: HTML from the real
 - **Object:** flat art + house style + shot line; re-attach the flat art on later passes; check likeness.
 - **Shoot:** a photographer's brief → an LLM shot list with the bans (no extra products or screens, no stray words, specified hands) → batch → curate.
 - **3D:** the mark or product rendered as an object, from the flat mark plus a material brief, or built in code when it must turn; check the silhouette against the mark file.
-- **Motion:** most frames get a motion variant: flat frames animate in code, screens play real recordings, scenes become subtle loops. Route timing to `motion-design` and films to `product-film`; image-to-video only for ambient scene loops.
+- **Motion:** most frames get a motion variant. **Storyboard it frame by frame and get it approved before building.** Brand motion (the mark, type, UI, scrambles) is built in code from the stylescape's own easing, springs and timing, rendered deterministically. Generated video is only for photographic plates where the camera or the world moves, never just the sign; screens in video are chroma green and keyed with your own motion. Route timing to `motion-design` and films to `product-film`.
+
+**Work in rounds:** batch the generations, review the batch as a contact sheet, re-run only the failures, and log every prompt in `prompts.md`. **Quote video in dollars and wait for a yes** before spending; stills cost cents, video is where the money goes.
 
 Full method, the tool table by tier, model notes and failure modes: [references/production.md](references/production.md). **Edit before you regenerate:** when a frame is 80% right, ask for the specific fix.
 
@@ -84,11 +87,14 @@ Nothing enters the set unreviewed. For each frame, list what you find, then give
 - **Believability:** would this brand really be on this surface, at this size, in this place?
 - **Production:** could it actually be printed, stitched, wrapped or built as shown?
 
+**Turn one-off feedback into set-wide rules.** Map each remark (from a walkthrough or a comment) to its tile number before acting, and when a comment carries a rule ("no falling leaves"), write it into `house-style.md` so it applies to every frame.
+
 Then judge the **set**, not just the frames: lay the approved frames out in sequence and run the same set checklist again (direction set or case-study set). A set of good frames that's all one medium or one distance still fails.
 
 ## Step 7 — Present and File
 
 - **Present as a sequence**, the way a studio case study reads: a short headline in the brand's voice, one or two sentences of idea, the parts named, the frames in order, a closing line. In a presentation app if the project has one; otherwise one self-contained HTML page.
+- **Between rounds**, show the whole set on one review page with numbered tiles, and tag only what changed this round as Updated. Keep the page under the host's size cap (compressed thumbs and clips).
 - **Label it honestly.** Concept visualisations, AI-generated, not production proofs. Campaign lines not yet approved by the copy owner are marked as proposals.
 - **File it** under `.agents/assets/mockups/` (house style, shot list, artwork sources, base plates, approved frames, manifest with tool, model, prompt, cost, rights and alt text) and append a summary to `.agents/design.md` → Application Notes. Layout: [references/production.md](references/production.md) → Filing.
 
@@ -110,6 +116,7 @@ Then judge the **set**, not just the frames: lay the approved frames out in sequ
 - [ ] House style written once and used on every generation
 - [ ] All brand artwork built in code at the surface's aspect ratio and approved flat before placement
 - [ ] Surface frames generated base-plate-first and compared against the base plate
+- [ ] Motion storyboarded and approved before it's built; video cost quoted in dollars and approved before spending
 - [ ] Every frame reviewed with findings listed and one verdict; every glyph checked at 100%
 - [ ] Finished set re-checked as a set: media mix, scale ladder, believability, campaign lines
 - [ ] Presented as a sequence, labelled as concept and AI-generated; unapproved copy marked as proposed
