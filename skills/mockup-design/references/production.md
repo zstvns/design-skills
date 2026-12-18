@@ -56,7 +56,7 @@ When a frame works, expand it into a shoot instead of inventing new scenes one b
 3. Each line × house style × assets → one generation. Batch it.
 4. Curate hard. A batch of 16 to 100 is a contact sheet, not a delivery.
 
-**Bans to write into every brief:** no phones, screens, cards or products other than the ones supplied; no words or numbers anywhere except the supplied artwork; if a hand appears, say whose it is (age, job, a ring or a watch, the trade's detail) and keep the nails bare unless the job says otherwise.
+**Bans to write into every brief:** no phones, screens, cards or products other than the ones supplied; no words or numbers anywhere except the supplied artwork; if a hand appears, say whose it is (age, job, a ring or a watch, the detail their work leaves on a hand) and keep the nails bare unless the job says otherwise.
 
 ### 5. 3D
 
@@ -141,7 +141,7 @@ Observations, not rules; models change monthly.
 | Headline stretched or last line crushed | Artwork aspect ratio ≠ surface | Rebuild artwork to the base plate's ratio |
 | Type re-lettered, italicised or re-spaced | The model set type instead of placing it | Re-run with the fidelity clause; name the failure ("every line upright roman, letter for letter") |
 | Scene shifted between base plate and placement | Model regenerated the scene | Compare and redo; re-attach the base plate |
-| Hands look generated | Model default | Crop them out, or specify whose hand and the trade's detail on it |
+| Hands look generated | Model default | Crop them out, or specify whose hand and what their work leaves on it |
 | Invented UI on a phone or screen | No screenshot supplied | Supply a real screenshot, or ban screens |
 | Mascot drifts from the drawing | Model reinterprets | Re-attach the flat art; try the other model |
 | Surface nobody would brand | Scene picked for looks | Believability test (scene-ideation.md) |

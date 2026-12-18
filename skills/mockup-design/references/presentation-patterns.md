@@ -112,7 +112,7 @@ The surprising subjects are the memorable ones, and every one is traceable to wh
 - Any website shown in a mockup is a believable, modern, photo-led site, not a stub with a headline and a button.
 - No symbolic effects: falling leaves for change, a lightbulb for an idea, sparkles for magic. They read as too on the nose. Frame closer instead, with nothing in the air.
 
-**Never repeat a subject.** Across the whole set, no business, trade or person appears twice, down to the small details: two nametags with the same name, the same storefront in two frames. A repeat tells the viewer the world is a set.
+**Never repeat a subject.** Across the whole set, no customer, place or person appears twice, down to the small details: two nametags with the same name, the same storefront in two frames. A repeat tells the viewer the world is a set.
 
 ## 8. Campaigns, Not Logos, on Paid Media
 
@@ -133,7 +133,7 @@ Koto's Nubank and AWS keep the customer in the frame: a father and child at a ki
 - Fictional people only. Never a generated likeness of a real person.
 - Cast each person believably for their work and their setting: who actually runs this kind of business, in this kind of place.
 - Vary age, gender and skin tone across the set, and track it on the shot list so it's planned, not left to the model's default.
-- Hands carry the trade: flour on a baker's fingers, done nails on a cosmetologist, a wedding ring and a worn knuckle on a detailer. Bare nails are the default only when the job doesn't say otherwise.
+- Hands carry the person's work: flour on a baker's fingers, done nails on a cosmetologist, a wedding ring and a worn knuckle on a mechanic, ink on an architect's side of the hand. Bare nails are the default only when the job doesn't say otherwise.
 - In a series (the same phone in eight different hands), keep the phone, the framing and the light identical, so the hand alone tells you whose it is.
 
 ## 10. Show the System as Multiples
