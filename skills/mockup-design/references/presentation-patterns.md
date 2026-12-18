@@ -19,6 +19,8 @@ Every case study reads as an argument in order. The common spine:
 4. **The world.** Applications from small to large, flat plates interleaved.
 5. **The close.** The biggest frame: the building (Alpha Bank's branch), the event (AWS at the Sphere), the street (Oxford Street's billboard).
 
+A reliable shape: **open on the mark, moving; close on scale.** In between, walk the distances (macro → tabletop → mid → architectural → aerial) rather than staying at one.
+
 Write the sequence before you generate anything. A set built scene-by-scene ends as a pile.
 
 ## 2. Mix the Media, Deliberately
@@ -39,7 +41,7 @@ No studio shows an identity in one medium. The media, and what each proves:
 | **Product on brand color** — the product alone on a seamless field of the brand color | Ownership of the color; the product as icon | Little Caesars' pizza on orange, Vocation's bottle on green |
 | **Motion** — the mark animating, type setting itself, the pattern moving, a live screen, a hero film | It's alive | Throughout (see Motion Runs Through It, below) |
 
-**The ratio the best sets land on** (rough counts, not a formula): flat, typographic and composite frames together roughly a third to a half; photoreal the largest single share but rarely over half; at least two macros; at least one human-in-frame per three photos; at least one 3D or digital close-up; motion across much of the set. A set that is all photoreal (the commonest AI-mockup failure) reads as a stock-mockup pack, however good each image is.
+**The ratio the best sets land on** (rough counts, not a formula): photo-in-context the largest share, up to about 60%; flat, typographic and composite frames at least a quarter, often a third; standalone motion pieces 10–20%, on top of motion versions of other frames; at least two macros; at least one human-in-frame per three photos; at least one 3D or digital close-up. A 111-piece set a client approved landed at 59% photo, 29% flat and 13% motion. A set that is all photoreal (the commonest AI-mockup failure) reads as a stock-mockup pack, however good each image is.
 
 **Interleave.** Media alternate in runs of one to three. Alpha Bank goes photo → flat → macro → archival → flat. A run of eight photos in a row loses the system; a run of eight flat plates loses the world.
 
@@ -103,6 +105,15 @@ The surprising subjects are the memorable ones, and every one is traceable to wh
 
 **The believability test runs the other way:** would this brand actually be here? A billboard spanning a highway, a website-design sticker sealing a florist's bouquet, a logo hanging on a blade sign where no shop exists: each reads as a mockup, not the world. Ask who owns the surface and why the brand would be on it.
 
+**Realism over cleverness**, down to the props:
+
+- Props are what the real place has. A hardware store's pegboard doesn't have tape on it; a modern shop doesn't ring up on an antique register.
+- Paired pieces fit each other: the notecard fits its envelope, the sticker fits the bumper, the sleeve fits the cup.
+- Any website shown in a mockup is a believable, modern, photo-led site, not a stub with a headline and a button.
+- No symbolic effects: falling leaves for change, a lightbulb for an idea, sparkles for magic. They read as too on the nose. Frame closer instead, with nothing in the air.
+
+**Never repeat a subject.** Across the whole set, no business, trade or person appears twice, down to the small details: two nametags with the same name, the same storefront in two frames. A repeat tells the viewer the world is a set.
+
 ## 8. Campaigns, Not Logos, on Paid Media
 
 Out-of-home and ads carry a campaign line and a specific offer, not the logo alone:
@@ -115,7 +126,15 @@ Logo-only frames belong on things the brand owns: its signage, merch, stationery
 
 ## 9. Show the People It's For
 
-Koto's Nubank and AWS keep the customer in the frame: a father and child at a kitchen table, a builder at a laptop. The brand is shown working in their lives, not posed in front of them. Name who they are (age, job, setting) in the brief; keep hands specific (see production.md → Failure Modes).
+Koto's Nubank and AWS keep the customer in the frame: a father and child at a kitchen table, a builder at a laptop. The brand is shown working in their lives, not posed in front of them. Name who they are (age, job, setting) in the brief.
+
+**Casting:**
+
+- Fictional people only. Never a generated likeness of a real person.
+- Cast each person believably for their work and their setting: who actually runs this kind of business, in this kind of place.
+- Vary age, gender and skin tone across the set, and track it on the shot list so it's planned, not left to the model's default.
+- Hands carry the trade: flour on a baker's fingers, done nails on a cosmetologist, a wedding ring and a worn knuckle on a detailer. Bare nails are the default only when the job doesn't say otherwise.
+- In a series (the same phone in eight different hands), keep the phone, the framing and the light identical, so the hand alone tells you whose it is.
 
 ## 10. Show the System as Multiples
 
@@ -143,7 +162,7 @@ Run on the planned shot list and again on the finished set. **Inside creative di
 **Case-study set (after the pick):**
 
 - [ ] Ordered as idea → origin (if any) → parts → world → close
-- [ ] Flat, typographic and composite frames are a third to a half of the set; photoreal under about half; at least two macros; at least one 3D or digital close-up
+- [ ] Photo-in-context up to about 60%; flat, typographic and composite frames at least a quarter; standalone motion 10–20%; at least two macros; at least one 3D or digital close-up
 - [ ] At least one purely typographic frame, one composite (2-up to 4-up) and one repetition field or product-on-brand-color frame
 - [ ] Human frames and digital frames both present
 - [ ] Motion planned across the set (the mark, type, pattern, a live screen, scene loops), not one closing piece
@@ -153,5 +172,6 @@ Run on the planned shot list and again on the finished set. **Inside creative di
 - [ ] At least three subjects only this brand would make, each traced to the business or the positioning
 - [ ] Every scene passes believability: who owns this surface, and why is the brand on it?
 - [ ] Paid media carries a campaign line and an offer, not just the logo
-- [ ] The people it serves appear, in their context
+- [ ] The people it serves appear, in their context, cast believably and varied across the set
+- [ ] No subject repeats; no symbolic effects; props and paired pieces are real
 - [ ] One multiples frame showing the system at once
