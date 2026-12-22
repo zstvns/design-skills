@@ -4,6 +4,8 @@ The bar each class must clear lives in `creative-direction` → element-standard
 
 Every spec opens with its **one-paragraph style** (SKILL.md Step 1) and closes with its **never list**. The fields in between are the paragraph made precise.
 
+**Each never list inherits the direction's excluded materials** from the material boundary in `.agents/design.md` (`creative-direction` → stylescapes.md → The material boundary). Copy those exclusions onto Photography, Illustration, Iconography, and Pattern & Texture — a ruled-out material can show up as a photographed surface, a drawn object, an icon metaphor, or a texture. A polished image that uses a left-out material still fails.
+
 ## Photography
 
 | Field | What to specify |
@@ -17,7 +19,7 @@ Every spec opens with its **one-paragraph style** (SKILL.md Step 1) and closes w
 | **Palette anchors** | 2–4 hex values from the system that should dominate; what the action color may and may not do in an image. |
 | **Grade** | Highlights, shadows, saturation, temperature — and the treatment recipe it runs through. |
 | **Grain & texture** | Amount, size, whether it's in the image or added by the treatment. |
-| **Never** | E.g. eye contact with the camera, even lighting, laptops, handshakes, glossy HDR skin, staged diversity-team shots. |
+| **Never** | E.g. eye contact with the camera, even lighting, laptops, handshakes, glossy HDR skin, staged diversity-team shots. Plus every material the direction's boundary left out. |
 
 ## Illustration
 
@@ -32,7 +34,7 @@ Every spec opens with its **one-paragraph style** (SKILL.md Step 1) and closes w
 | **Figures** | If people appear: proportions, level of detail, whether faces have features. |
 | **Detail level** | How much is drawn vs. implied; what the minimum size is before detail drops out. |
 | **Product abstraction** | How the product's UI is distilled — what chrome is cut, what's kept, how real data is represented. |
-| **Never** | E.g. the big-limbed "corporate Memphis" figure, gradients-on-everything, 3D clay renders, mixed perspectives. |
+| **Never** | E.g. the big-limbed "corporate Memphis" figure, gradients-on-everything, 3D clay renders, mixed perspectives. Plus every material the direction's boundary left out. |
 
 ## Iconography
 
@@ -46,7 +48,7 @@ Every spec opens with its **one-paragraph style** (SKILL.md Step 1) and closes w
 | **Color** | Default (usually the text color); when color is allowed; never the action color unless it's an action. |
 | **Tiers** | Utility (UI) vs. storytelling (feature/marketing) — whether they differ, and how. |
 | **Metaphors** | One icon = one concept; the brand's canonical icon for each recurring idea. |
-| **Never** | E.g. mixing libraries, emoji as icons, two glyphs for one concept, multicolor icons in UI. |
+| **Never** | E.g. mixing libraries, emoji as icons, two glyphs for one concept, multicolor icons in UI. Plus every material the direction's boundary left out. |
 
 ## Pattern & Texture
 
@@ -60,7 +62,7 @@ Every spec opens with its **one-paragraph style** (SKILL.md Step 1) and closes w
 | **Texture library** | Each named texture (grain, paper, halftone, noise) with its values and the code that renders it — plus the system's one shader treatment, if the concept earns one (see Shader Treatments below). |
 | **Where it applies** | Surfaces and mediums — and which carry the motif without the logo or brand color present. |
 | **Where it doesn't** | E.g. never behind body text, never at full contrast, never animated except in X. |
-| **Never** | E.g. dot-grids as the default backdrop, a texture that collides with a competitor's. |
+| **Never** | E.g. dot-grids as the default backdrop, a texture that collides with a competitor's. Plus every material the direction's boundary left out. |
 
 ### Shader Treatments
 

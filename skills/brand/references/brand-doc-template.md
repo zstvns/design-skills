@@ -64,6 +64,8 @@ Who this must feel right *to*. (If `.agents/product-marketing.md` exists, link i
 **Textures / surface treatment:**
 **Motifs:**
 **Where they apply / don't:**
+**Material boundary:** (the materials that exist in this world, what each stands for)
+**Left out:** (at least one material deliberately excluded)
 
 ### Illustration
 **Style:**

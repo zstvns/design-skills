@@ -1,8 +1,8 @@
 ---
 name: art-direction
-description: "Turn the creative direction into the brand's actual imagery — photography, illustration, iconography, and pattern & texture, and how they combine. Implies each style from the brand strategy, finds real reference images on the web that fit the mood, writes a spec tight enough that two people would converge on it, then produces assets with whatever the operator has (ChatGPT or Gemini prompt packs, a connected generator like Flora, or treated free stock), reviews every result against the spec, and files an approved library. Use while building creative-direction stylescapes, whenever a page or piece needs on-brand imagery, or when the user mentions 'art direction,' 'photo style,' 'photography direction,' 'illustration style,' 'test our illustration style,' 'icon style,' 'image style,' 'find reference photos,' 'mood images,' 'what should our photos look like,' 'generate brand images,' 'ChatGPT image prompts,' 'make our images on-brand,' 'pattern,' 'texture,' 'which image generator,' or 'retouch in Photoshop.'"
+description: "Turn the creative direction into the brand's imagery — photography, illustration, iconography, and pattern & texture, and how they combine. Implies each style from the brand strategy, finds real reference images that fit the mood, writes a spec tight enough that two people would converge on it, then produces assets with whatever the operator has (ChatGPT or Gemini prompt packs, a connected generator like Flora, or treated free stock), reviews every result against the spec, and files an approved library. Use while building creative-direction stylescapes, whenever a page or piece needs on-brand imagery, or when the user mentions 'art direction,' 'photo style,' 'photography direction,' 'illustration style,' 'test our illustration style,' 'icon style,' 'image style,' 'find reference photos,' 'mood images,' 'what should our photos look like,' 'generate brand images,' 'ChatGPT image prompts,' 'make our images on-brand,' 'pattern,' 'texture,' 'material boundary,' 'which image generator,' or 'retouch in Photoshop.'"
 metadata:
-  version: 1.6.0
+  version: 1.7.0
 ---
 
 # Art Direction
@@ -25,6 +25,7 @@ Open `.agents/brand.md` and, for a system pass, `.agents/design.md`. You need:
 
 - The **Emotional Target** and the **Muses** with their stealable cues — if missing, stop and route to `brand-strategy`. An image style chosen without them is stock-photo taste.
 - For a system pass, the **chosen direction** in `.agents/design.md` — if there isn't one, route to `creative-direction`. Don't art-direct a system that hasn't been picked.
+- The direction's **material boundary** — on a board pass, each concept's; on a system pass, the chosen one's — in `.agents/design.md`. If a board pass has no boundary yet, write it with `creative-direction` before generating. Imagery without a material world fills with whatever the generator likes. On a system pass with no boundary recorded (an existing brand, or an Optimization), document the existing system's boundary from the materials it already uses, plus at least one it leaves out, into `.agents/design.md` and `.agents/brand.md` before generating.
 - The **Toolkit** — what the operator can generate with, and their tier. If it's missing, run the capture step from `brand` (detect what's connected; ask once about tools they run by hand) and write it back.
 
 ## Two Depths
@@ -39,6 +40,7 @@ Before you search or generate anything, write each style in plain words, derived
 > *Photography:* "Working hands and materials, close and unposed. Hard window light from one side, deep shadow, nothing lit evenly. Warm highlights, cool blacks, visible grain. Never a face looking at the camera."
 
 - **Trace every sentence to a muse cue or a feeling.** "Hard side light" because the muse is a machinist's workshop at dusk; "never a face to camera" because the target is *quiet competence*, not *friendly*. Untraceable lines are defaults — cut them.
+- **Stay inside the material boundary.** Subjects, props, and surfaces come from the materials that world allows. A left-out material doesn't enter the paragraph because it would photograph well.
 - **"None" is a valid answer, stated explicitly.** A brand with no photography or no illustration says so, with the reason — otherwise every future deck fills the vacuum with mismatched stock (see `creative-direction` → element-standards.md).
 - **Name what the category does, and step out of it.** If every competitor runs bright, diverse-team-around-a-laptop stock, that's the lane you're leaving — say so in the paragraph.
 
@@ -58,7 +60,7 @@ Turn the agreed paragraph and the picked references into a spec tight enough tha
 
 - **Specifics, not adjectives.** "Moody" is not a spec; "single hard source at 45°, shadows held at 10–15% luminance, no fill light" is.
 - **Palette anchors in hex**, from the system's color roles. The action color stays out of imagery unless the spec says exactly where it may appear.
-- **A never list per class** — the things that would instantly pull an image out of the brand world. It's often the most useful part of the spec.
+- **A never list per class** — the things that would instantly pull an image out of the brand world. It's often the most useful part of the spec. **Each never list inherits the direction's excluded materials** from its material boundary (`creative-direction` → stylescapes.md). A material the world ruled out is on every class's never list, even when a candidate image looks polished.
 - **Combination rules** — which classes share a surface, what layers over what, how icons relate to the illustration's line, where texture unifies everything, and which class leads in which medium.
 - **The treatment recipe** — the one grade every image runs through, whatever its source. Write it as values (duotone stops, grain amount, contrast curve), and implement it once in code: an ImageMagick or `sharp` script for files, an SVG filter or CSS for the web. Show it as a before→after.
 - **A shader treatment only if the concept earns it** — halftone, pencil or ink, CRT, bokeh, built in custom code with a static fallback. One per system, traced to a muse, inside the palette, never on the logo: [references/style-specs.md](references/style-specs.md) → Shader Treatments.
@@ -105,7 +107,7 @@ The method is tool-agnostic: Flora is the default only because it's listed first
 
 ## Step 7 — Review Every Image Against the Spec
 
-**Nothing enters the library unreviewed.** Look at each image — actually look — and check it rule by rule against its class spec and the never list, then against [references/imagery-slop.md](references/imagery-slop.md) — the tells that mark an image as generic or AI-made.
+**Nothing enters the library unreviewed.** Look at each image — actually look — and check it rule by rule against its class spec and the never list (including the materials the direction's boundary left out), then against [references/imagery-slop.md](references/imagery-slop.md) — the tells that mark an image as generic or AI-made.
 
 - **List what you find**, per image. "Looks on-brand" is a reflex, not a review; "clean" counts as unassessed.
 - **Give one verdict per image:** **approve** · **edit** (with the exact edit prompt) · **re-prompt** (what to change in the prompt and why) · **reject**.
@@ -115,7 +117,7 @@ The method is tool-agnostic: Flora is the default only because it's listed first
 
 - **Run every approved image through the treatment recipe.** Mixed sources — generated, stock, shot — only read as one world after one grade.
 - **File it:** `.agents/assets/imagery/approved/<photography|illustration|icons|texture>/`, and add a line to `.agents/assets/imagery/manifest.md` — file, class, source or tool, prompt (or source URL), rights, **alt text**, date, intended use, and whether it's AI-generated (keep the original with its Content Credentials).
-- **Record the spec** as the **Art Direction** section of `.agents/design.md` (living record — see its template), and the distilled lines into the Photography, Illustration, Iconography, and Pattern & Texture fields of `.agents/brand.md`.
+- **Record the spec** as the **Art Direction** section of `.agents/design.md` (living record — see its template), and the distilled lines into the Photography, Illustration, Iconography, and Pattern & Texture fields of `.agents/brand.md`. When distilling to `.agents/brand.md`, never overwrite the Material boundary / Left out lines.
 
 ## Rules That Don't Bend
 
@@ -134,11 +136,11 @@ The method is tool-agnostic: Flora is the default only because it's listed first
 
 ## Non-Negotiables
 
-- [ ] Emotional target, muses, and (system pass) the chosen direction read first — or routed upstream
+- [ ] Emotional target, muses, and (system pass) the chosen direction read first — or routed upstream; a missing material boundary is written or documented before generating
 - [ ] Toolkit read; production path matches the tier, and the tier is stated honestly
 - [ ] Each style written in plain words and traced to a muse or the feeling; "none" stated explicitly where it applies
 - [ ] Web references shown per class, captioned, with a near-miss; picks recorded; every reference marked reference-only or usable
-- [ ] Spec per class with hex anchors, a never list, combination rules, and one treatment recipe
+- [ ] Spec per class with hex anchors, a never list (inheriting the direction's excluded materials), combination rules, and one treatment recipe
 - [ ] Style tested on a sheet — varied subjects, hard cases, sizes, run twice — and approved on the sheet (illustration always)
 - [ ] Every image reviewed against its spec and the imagery-slop list — findings listed, one verdict each, judged in place
 - [ ] No logo or brand type in generated images; no fabricated people or product; no reference-only image shipped
@@ -148,7 +150,7 @@ The method is tool-agnostic: Flora is the default only because it's listed first
 
 - `design-principles` — the craft beliefs every spec traces to
 - `brand-strategy` — supplies the emotional target and the muses (hard prerequisite)
-- `creative-direction` — decides the direction and the motif; calls this skill for the board pass and for the base plates of its shared core mockup kit (creative-direction → mockup-kit.md); its element-standards.md sets the bar each class must clear
+- `creative-direction` — decides the direction, the motif, and the material boundary; calls this skill for the board pass and for the base plates of its shared core mockup kit (creative-direction → mockup-kit.md); its element-standards.md sets the bar each class must clear. Each class's never list inherits that direction's excluded materials.
 - `logo-design` — the locked mark placed over imagery, never generated into it; its geometry seeds the pattern
 - `web-design` / `collateral-design` — draw imagery from the approved library; route back here for anything new
 - `motion-design` — motion character for any generated video or animated asset; sets the timing before a Premiere or After Effects cut and reviews it after

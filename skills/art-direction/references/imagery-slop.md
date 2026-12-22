@@ -33,6 +33,7 @@ The imagery-specific complement to `design-principles` → ai-slop.md (which cov
 - **Illustration technique drift** — a different line weight, a second perspective, an extra color.
 - **Icon stroke or corner mismatch** against the chosen set or against the body type.
 - **Never-list violations** — check each item on the class's never list explicitly.
+- **Out-of-boundary material** — a material the direction's material boundary ruled out, however polished the frame. The never list inherited that exclusion; treat it as a reject, not a near-miss.
 
 ## Shader Tells — a treatment the concept didn't earn
 

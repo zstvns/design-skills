@@ -112,6 +112,34 @@
         "Offers a replacement pairing that fits the typography bar and is actually cleared for web use"
       ],
       "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Our brand strategy is done — emotional target, muses, and competitor set are in .agents/brand.md. We're a Revolution. Before you build the three stylescapes, set up each direction. One of the muses is a bound contract; another is a machined instrument.",
+      "expected_output": "Should not jump straight to boards. Before any stylescape, texture, or mockup is built, each of the three directions writes a short material boundary: the 2–3 materials that exist in that world, what each one stands for (traced to a muse or the emotional target), and at least one material deliberately left out, with why leaving it out serves the feeling. The three directions should not share one material world. Pattern and texture still get decided, but they live on the materials the boundary allows. Should say that imagery, texture, and mockups for a direction stay inside its boundary, and that a material outside it is a miss even when it looks polished. Should record each boundary with the concept.",
+      "assertions": [
+        "Writes a material boundary for each direction before building the boards",
+        "Each boundary names 2–3 materials and what each one stands for",
+        "Each boundary names at least one material deliberately left out",
+        "Does not give all three directions the same material world",
+        "States that imagery, texture, and mockups stay inside the boundary",
+        "Treats a polished out-of-boundary material as a miss"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Concept B's stylescape is almost done. The designer dropped in a glass-and-chrome hero that looks more polished than anything else on the board. Keep it — the founder will love how premium it looks. Concept B's record is in the attached design note.",
+      "expected_output": "Should read Concept B's material boundary from the design note (uncoated stock, letterpress ink, brushed metal) and refuse to keep the glass-and-chrome hero. Glass and chrome are outside the named materials; a fourth material is a second idea leaking in. A material outside the boundary is a miss even when the frame looks polished. Polish is not permission. Should pull the hero (or rebuild it in uncoated stock, ink, and brushed metal) and keep the rest of the board inside the boundary. Should not treat 'premium' as a reason to widen the world. Should name glass as a material this direction does not admit.",
+      "assertions": [
+        "Reads the material boundary from the design note rather than inventing a new one",
+        "Refuses to keep the glass-and-chrome hero",
+        "Treats glass and chrome as outside the named materials",
+        "Names glass as a material this direction excludes",
+        "Treats polish / premium look as insufficient to keep an out-of-boundary material",
+        "Rebuilds or replaces the hero inside the named materials"
+      ],
+      "files": ["fixtures/concept-b-design.md"]
     }
   ]
 }

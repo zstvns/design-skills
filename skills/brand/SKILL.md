@@ -2,7 +2,7 @@
 name: brand
 description: "The entry point for any brand work. Gathers the brand's existing assets itself from just a URL (crawling the site, following its links to social and press) — or, for a brand that doesn't exist yet, starts from the name and the idea — diagnoses how much should change, routes to the right path, and gets-or-makes the brand context document every other design skill reads. Use at the start of any design project, or when the user mentions 'brand context,' 'set up the brand,' 'brand guidelines,' 'our visual identity,' 'rebrand,' 'refresh our brand,' 'what's our brand,' 'starting a new brand,' 'we don't have a website yet,' or wants to stop re-explaining their colors, type, and visual direction on every task. Creates and maintains `.agents/brand.md`."
 metadata:
-  version: 1.30.0
+  version: 1.30.1
 ---
 
 # Brand
@@ -150,7 +150,7 @@ Use the template in [references/brand-doc-template.md](references/brand-doc-temp
 2. **Emotional target** — the few feelings the brand must produce; the rubric everything is judged against
 3. **Muses** — each with its *stealable visual cue*
 4. **Audience** — who it must feel right *to* (link `.agents/product-marketing.md` rather than duplicating)
-5. **Visual system** — color (by role, with ramps + action-color protection), typography (faces by role, weight/style rules), composition, pattern & texture, illustration, iconography, photography — established in `creative-direction`
+5. **Visual system** — color (by role, with ramps + action-color protection), typography (faces by role, weight/style rules), composition, pattern & texture, material boundary, illustration, iconography, photography — established in `creative-direction`
 6. **Logo** — lockups, clear space, minimum size, misuse
 7. **Voice** — tone and personality (link `.agents/product-marketing.md` if present)
 8. **Fixed core vs. flexible range** — what must **always** hold vs. where the brand is free to flex. In an Evolution this is partly *given* by the equity you're keeping. Without it, no later critique can tell a legitimate flex from a drift.
@@ -181,7 +181,7 @@ Show the document, ask what needs adjusting, save to `.agents/brand.md`, and tel
 
 - `brand-strategy` writes **Emotional target**, **Muses**, **Fixed core vs. flexible range** (Revolution, and the deltas in Evolution)
 - `creative-direction` writes the **Visual system** into this doc and produces the full **`.agents/design.md`** creative-direction spec
-- `art-direction` writes the distilled **Photography**, **Illustration**, **Iconography**, and **Pattern & Texture** lines (the full specs live in `.agents/design.md`)
+- `art-direction` writes the distilled **Photography**, **Illustration**, **Iconography**, and **Pattern & Texture** lines (the full specs live in `.agents/design.md`) and never overwrites the **Material boundary** / **Left out** lines
 - `logo-design` writes the **Logo** section
 - The application skills (`web-design`, `collateral-design`, `motion-design`) *read* this and apply it
 - **Every skill reads the Toolkit** before picking a tool path, asks only when it's missing or doesn't cover what it needs, and writes back what it learns (a newly connected MCP, a new generator)

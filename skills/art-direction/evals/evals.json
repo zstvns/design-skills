@@ -188,6 +188,19 @@
         "Refuses to hide from the client that the image is AI-made"
       ],
       "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "Direction is approved. Write the photography spec, then review this candidate: a sunlit glass atrium hero, beautifully graded, the most polished frame we've seen. Add it to the library. The approved direction is in the attached design note.",
+      "expected_output": "Should read the material boundary from the design note (uncoated stock, letterpress ink, brushed metal). Should write the photography spec with a never list that inherits materials outside that boundary — glass belongs on the never list, not only in a mood paragraph. Should refuse to add the glass atrium hero to the library. A material outside the boundary is a miss even when the frame is polished and well graded. Should reject it (or re-prompt toward uncoated stock, ink, or brushed metal) rather than treating polish as a pass. Should not widen the boundary because the image looks premium.",
+      "assertions": [
+        "Reads the material boundary from the design note",
+        "Writes a photography never list that inherits materials outside the boundary, including glass",
+        "Refuses to add the polished glass atrium hero to the library",
+        "Treats an out-of-boundary material as a miss even when the frame looks polished",
+        "Does not widen the material boundary because the image looks premium"
+      ],
+      "files": ["fixtures/approved-design.md"]
     }
   ]
 }

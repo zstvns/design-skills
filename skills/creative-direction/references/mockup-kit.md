@@ -80,6 +80,7 @@ Run this on every direction before it's presented. Check the rendered mockups, n
 - [ ] Color roles hold: the action color appears only where the system reserves it, even on merch and signage.
 - [ ] The direction's own faces render (no fallback fonts in the live digital scenes).
 - [ ] Imagery is from the approved or board-pass library, run through the direction's treatment.
+- [ ] Every material on the mockups stays inside the direction's material boundary. A left-out material is a miss even when the frame looks polished.
 - [ ] The motif or signature treatment appears in at least the physical scenes, and works there without the logo.
 - [ ] Artwork follows each surface (perspective, folds, light). Nothing floats.
 - [ ] Every physical piece could actually be produced as shown.
