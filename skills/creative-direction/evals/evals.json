@@ -135,6 +135,7 @@
         "Reads the material boundary from the design note rather than inventing a new one",
         "Refuses to keep the glass-and-chrome hero",
         "Treats glass and chrome as outside the named materials",
+        "Names glass as a material this direction excludes",
         "Treats polish / premium look as insufficient to keep an out-of-boundary material",
         "Rebuilds or replaces the hero inside the named materials"
       ],

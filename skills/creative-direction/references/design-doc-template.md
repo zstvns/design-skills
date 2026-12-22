@@ -21,7 +21,7 @@ The Big Three the system must produce — every choice below traces here.
 <!-- All concepts presented, chosen one marked. Keep the rejected ones and why. -->
 ### Concept [name] — [chosen / not chosen]
 - **Muses → abstractions:** [muse cue] → [abstracted brand element]. (e.g. Kaaba brick geometry → ownable grid; concentric rings → dotted "unity" motif)
-- **Material boundary:** [2–3 materials, what each stands for] · **Left out:** [at least one material, and why]
+- **Material boundary:** [the materials that exist, what each stands for] · **Left out:** [at least one material, and why]
 - **Through-line / signature element:** [the one unforgettable functional hook]
 - **Why it answers the feeling:** …
 - **Why chosen / not chosen:** …
@@ -45,7 +45,7 @@ The Big Three the system must produce — every choice below traces here.
 ### Motif / Pattern & Texture
 Ownable motif (its abstraction source), texture techniques, off-logo deployment.
 ### Material boundary
-The 2–3 materials that exist in the chosen world, what each stands for, and the materials deliberately left out. Imagery, texture, and mockups stay inside it; `art-direction` inherits the exclusions onto every class's never list.
+The materials that exist in the chosen world, what each stands for, and the materials deliberately left out. Imagery, texture, and mockups stay inside it; `art-direction` inherits the exclusions onto every class's never list.
 ### Iconography
 Source of truth, stroke/fill/grid rules, tiers.
 ### Illustration / Product abstraction

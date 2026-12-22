@@ -39,6 +39,8 @@ For each direction, name:
 - **The 2–3 materials that exist in this world**, and what each one stands for. Trace each to a muse or the emotional target. A world of uncoated stock, letterpress ink, and brushed metal can stand for the contract, the record, and the instrument. A fourth material is usually a second idea leaking in.
 - **At least one material deliberately left out**, and why leaving it out serves the feeling. What's left out matters as much as what's kept. Paper, ink, and metal that also admit glass, chrome, and neon are a catalog, not a world. Glass is a common exclusion when the feeling is weight, record, or craft — name the exclusion that *this* direction needs, don't copy a list.
 
+A material can be physical (stock, metal, fabric) or a graphic or light surface (a flat untextured ground, vector line, pixel grid, screen light, gradient field). A deliberately minimal or graphic world may name one or two; never invent a physical material to reach three.
+
 Then hold the line:
 
 - **Imagery, texture, and mockups for that direction stay inside the boundary.** A material outside it counts as a miss even when the frame looks polished. Polish is not permission.
@@ -160,4 +162,4 @@ Before presenting, audit the **rendered board**, not the concept in your head. T
 
 - Develop the chosen concept into the full element spec ([element-standards.md](element-standards.md)).
 - Run the adversarial self-audit above one more time on the developed system.
-- Record the system and its rationale in `.agents/brand.md`, then proceed to `logo-design`.
+- Record the system and its rationale in `.agents/brand.md`, including the chosen material boundary and the materials left out, then proceed to `logo-design`.

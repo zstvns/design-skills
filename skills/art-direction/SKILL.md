@@ -25,7 +25,7 @@ Open `.agents/brand.md` and, for a system pass, `.agents/design.md`. You need:
 
 - The **Emotional Target** and the **Muses** with their stealable cues — if missing, stop and route to `brand-strategy`. An image style chosen without them is stock-photo taste.
 - For a system pass, the **chosen direction** in `.agents/design.md` — if there isn't one, route to `creative-direction`. Don't art-direct a system that hasn't been picked.
-- The direction's **material boundary** — on a board pass, each concept's; on a system pass, the chosen one's — in `.agents/design.md`. If a board pass has no boundary yet, write it with `creative-direction` before generating. Imagery without a material world fills with whatever the generator likes.
+- The direction's **material boundary** — on a board pass, each concept's; on a system pass, the chosen one's — in `.agents/design.md`. If a board pass has no boundary yet, write it with `creative-direction` before generating. Imagery without a material world fills with whatever the generator likes. On a system pass with no boundary recorded (an existing brand, or an Optimization), document the existing system's boundary from the materials it already uses, plus at least one it leaves out, into `.agents/design.md` and `.agents/brand.md` before generating.
 - The **Toolkit** — what the operator can generate with, and their tier. If it's missing, run the capture step from `brand` (detect what's connected; ask once about tools they run by hand) and write it back.
 
 ## Two Depths
@@ -117,7 +117,7 @@ The method is tool-agnostic: Flora is the default only because it's listed first
 
 - **Run every approved image through the treatment recipe.** Mixed sources — generated, stock, shot — only read as one world after one grade.
 - **File it:** `.agents/assets/imagery/approved/<photography|illustration|icons|texture>/`, and add a line to `.agents/assets/imagery/manifest.md` — file, class, source or tool, prompt (or source URL), rights, **alt text**, date, intended use, and whether it's AI-generated (keep the original with its Content Credentials).
-- **Record the spec** as the **Art Direction** section of `.agents/design.md` (living record — see its template), and the distilled lines into the Photography, Illustration, Iconography, and Pattern & Texture fields of `.agents/brand.md`.
+- **Record the spec** as the **Art Direction** section of `.agents/design.md` (living record — see its template), and the distilled lines into the Photography, Illustration, Iconography, and Pattern & Texture fields of `.agents/brand.md`. When distilling to `.agents/brand.md`, never overwrite the Material boundary / Left out lines.
 
 ## Rules That Don't Bend
 
@@ -136,7 +136,7 @@ The method is tool-agnostic: Flora is the default only because it's listed first
 
 ## Non-Negotiables
 
-- [ ] Emotional target, muses, and (system pass) the chosen direction read first — or routed upstream
+- [ ] Emotional target, muses, and (system pass) the chosen direction read first — or routed upstream; a missing material boundary is written or documented before generating
 - [ ] Toolkit read; production path matches the tier, and the tier is stated honestly
 - [ ] Each style written in plain words and traced to a muse or the feeling; "none" stated explicitly where it applies
 - [ ] Web references shown per class, captioned, with a near-miss; picks recorded; every reference marked reference-only or usable
