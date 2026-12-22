@@ -33,7 +33,7 @@ ILLUSTRATION: [technique] · [line weight + terminals] · [shape language] ·
 
 TEXTURE: [materials, scale, contrast range]
 
-NEVER: no text, letters, numbers, logos, or watermarks. [Class never lists.]
+NEVER: no text, letters, numbers, logos, or watermarks. [Class never lists.] [Materials the direction's boundary left out.]
 
 Attached images are the style to match — match their light, palette, grain, and
 technique, not their subject.
@@ -125,7 +125,7 @@ Same spec, same anchors, same review — you run it yourself.
 
 ## Tier 0 — Claude Only
 
-- **Stock, chosen against the spec.** Turn the spec into search terms (the light, the subject, the crop) and search Unsplash, Pexels, and public-domain collections. Pick against the spec and the never list, not against "nice." Record the license.
+- **Stock, chosen against the spec.** Turn the spec into search terms (the light, the subject, the crop) and search Unsplash, Pexels, and public-domain collections. Pick against the spec and the never list, including the materials the direction's boundary left out, not against "nice." Record the license.
 - **Treat everything.** The grade is what makes free stock read as this brand's.
 - **Draw what code draws well** — texture, pattern, geometric illustration, diagrams, product abstractions in SVG.
 - **Be honest about the gap.** No generated photography at this tier. If the spec calls for images stock can't supply, write the prompt pack anyway and say which tier would produce them.

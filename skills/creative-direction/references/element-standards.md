@@ -36,6 +36,7 @@ The per-element detail behind `creative-direction`. For Pattern & Texture, Icono
 - The motif must work **without the logo and without the brand color** — tonal, abstracted, croppable, scalable. That's what makes it a passive cohesion tool across ads, decks, social, and email.
 - Check collisions: a motif that reads as a competitor's mark or texture is counterproductive (a rain-like pattern in a category with a rain-mark rival).
 - Define usage: where it appears, at what contrast (subtle backdrop, not a fight with the text — the blown-out-pattern failure), and where it must *not* appear.
+- **Write the material boundary with the motif.** Pattern and texture are how a surface looks; the boundary is which materials exist in the world. Name the 2–3 materials, what each stands for, and at least one left out — before the board is built ([stylescapes.md](stylescapes.md) → The material boundary). A texture or mockup that introduces a left-out material fails this bar even when it looks finished.
 
 ## Iconography
 

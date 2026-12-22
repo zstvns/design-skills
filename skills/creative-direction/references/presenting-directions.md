@@ -35,7 +35,7 @@ Each direction has a **Rationale** panel (a modal from the direction's tabs) tha
 - **From the client call:** the inspiration the direction was built on: what the founder said, quoted, so they can see their own words in it.
 - **Muses:** the reference images with captions, next to what each became (reference → abstracted element).
 - **Thinking process:** the author's reasoning: what they tried, what they cut, the hard part.
-- **Board checklist:** the stylescape anatomy (hero line, treated imagery, type specimen, color roles, motif, icon set, applied mockups, the product's real work, depth) checked against the board, with anything **missing** flagged. It's an internal quality gate before it's a client-facing one: nothing gets presented with a gap showing.
+- **Board checklist:** the stylescape anatomy (hero line, treated imagery, type specimen, color roles, motif, icon set, applied mockups, the product's real work, depth) checked against the board, with anything **missing** flagged. Also check the direction's material boundary: the materials on the board and in the mockups stay inside it, including the one left out. It's an internal quality gate before it's a client-facing one: nothing gets presented with a gap showing.
 
 ## The Team Verdict
 
