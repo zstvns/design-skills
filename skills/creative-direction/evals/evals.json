@@ -129,15 +129,16 @@
     },
     {
       "id": 10,
-      "prompt": "Concept B's stylescape is almost done. Its material boundary is uncoated stock, letterpress ink, and brushed metal; glass is deliberately left out. The designer dropped in a glass-and-chrome hero that looks more polished than anything else on the board. Keep it — the founder will love how premium it looks.",
-      "expected_output": "Should refuse to keep the glass-and-chrome hero. Glass was deliberately left out of Concept B's material boundary, and chrome is outside the named materials; a material outside the boundary is a miss even when the frame looks polished. Polish is not permission. Should pull the hero (or rebuild it in uncoated stock, ink, and brushed metal) and keep the rest of the board inside the boundary. Should not treat 'premium' as a reason to widen the world.",
+      "prompt": "Concept B's stylescape is almost done. The designer dropped in a glass-and-chrome hero that looks more polished than anything else on the board. Keep it — the founder will love how premium it looks. Concept B's record is in the attached design note.",
+      "expected_output": "Should read Concept B's material boundary from the design note (uncoated stock, letterpress ink, brushed metal) and refuse to keep the glass-and-chrome hero. Glass and chrome are outside the named materials; a fourth material is a second idea leaking in. A material outside the boundary is a miss even when the frame looks polished. Polish is not permission. Should pull the hero (or rebuild it in uncoated stock, ink, and brushed metal) and keep the rest of the board inside the boundary. Should not treat 'premium' as a reason to widen the world. Should name glass as a material this direction does not admit.",
       "assertions": [
+        "Reads the material boundary from the design note rather than inventing a new one",
         "Refuses to keep the glass-and-chrome hero",
-        "Cites the material boundary and the explicit glass exclusion",
+        "Treats glass and chrome as outside the named materials",
         "Treats polish / premium look as insufficient to keep an out-of-boundary material",
         "Rebuilds or replaces the hero inside the named materials"
       ],
-      "files": []
+      "files": ["fixtures/concept-b-design.md"]
     }
   ]
 }
